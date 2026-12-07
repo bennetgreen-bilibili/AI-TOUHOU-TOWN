@@ -1,0 +1,38 @@
+# 运行产物
+__pycache__/
+*.py[cod]
+*.log
+*.console
+*.out
+dump*.txt
+tmp/
+corpus/tmp/
+play/tests/_tmp/
+
+# 存档
+play/saves/
+play/ps*/
+corpus/demo/concordia-touhou/play/saves/
+corpus/demo/concordia-touhou/play/ps*/
+dist/saves/
+
+# 打包产物
+build/
+dist/*.exe
+*.spec
+*.manifest
+
+# 大数据库 / 可重建缓存
+corpus/data/cache/
+corpus/data/tessdata/
+corpus/data/touhou.db
+corpus/data/vectors.db
+
+# 密钥（不要提交）
+api.ini
+corpus/demo/concordia-touhou/dist/API配置.txt
+corpus/demo/concordia-touhou/run_play.ini
+
+# 系统杂项
+.DS_Store
+Thumbs.db

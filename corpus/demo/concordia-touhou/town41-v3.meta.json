@@ -1,0 +1,29 @@
+{
+  "model": "qwen3.5:4b",
+  "days": 1,
+  "cast": [
+    "博丽灵梦",
+    "雾雨魔理沙",
+    "十六夜咲夜",
+    "东风谷早苗",
+    "蕾米莉亚·斯卡蕾特",
+    "八云紫"
+  ],
+  "clock": "15min/96slots",
+  "act_every_slots": 4,
+  "travel_min": 884,
+  "late": 0,
+  "calls": 142,
+  "fallbacks": 0,
+  "events": 1,
+  "talks": 14,
+  "lines": 32,
+  "actions": 98,
+  "promises": 0,
+  "kept": 0,
+  "kept_late": 0,
+  "broken": 0,
+  "prompt_avg": 522.8,
+  "prompt_max": 686,
+  "secs": 65.0
+}

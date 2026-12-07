@@ -1,0 +1,25 @@
+{
+  "model": "qwen3.5:4b",
+  "days": 3,
+  "cast": [
+    "博丽灵梦",
+    "雾雨魔理沙",
+    "十六夜咲夜",
+    "东风谷早苗"
+  ],
+  "clock": "15min/96slots",
+  "act_every_slots": 4,
+  "calls": 279,
+  "fallbacks": 1,
+  "events": 3,
+  "talks": 22,
+  "lines": 61,
+  "actions": 205,
+  "moves": 58,
+  "promises": 0,
+  "kept": 0,
+  "broken": 0,
+  "prompt_avg": 539.0,
+  "prompt_max": 811,
+  "secs": 146.1
+}

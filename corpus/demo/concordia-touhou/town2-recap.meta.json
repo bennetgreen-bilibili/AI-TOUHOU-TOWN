@@ -1,0 +1,13 @@
+{
+  "model": "qwen3.5:4b",
+  "fallback_model": "qwen35-4b-abliterated:latest",
+  "compress": "recap",
+  "prompt_avg": 436.6,
+  "prompt_max": 949,
+  "prompts": 207,
+  "calls": 208,
+  "fallbacks": 1,
+  "talks": 25,
+  "secs": 95.7,
+  "days": 7
+}

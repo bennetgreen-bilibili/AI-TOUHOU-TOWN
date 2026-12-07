@@ -1,0 +1,14 @@
+{
+  "model": "qwen35-4b-abliterated:latest",
+  "calls": 119,
+  "secs": 63.2,
+  "in_tok": 46974,
+  "out_tok": 3054,
+  "days": 7,
+  "agents": [
+    "博丽灵梦",
+    "雾雨魔理沙",
+    "十六夜咲夜",
+    "东风谷早苗"
+  ]
+}

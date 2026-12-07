@@ -1,0 +1,836 @@
+{
+ "博丽灵梦": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "雾雨魔理沙": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "十六夜咲夜": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "大妖精": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "小恶魔": {
+  "status": "present",
+  "race": "恶魔",
+  "note": "",
+  "subtype": ""
+ },
+ "帕秋莉·诺蕾姬": {
+  "status": "present",
+  "race": "魔女、魔法使",
+  "note": "",
+  "subtype": ""
+ },
+ "琪露诺": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "红美铃": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "芙兰朵露·斯卡蕾特": {
+  "status": "present",
+  "race": "吸血鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "蕾米莉亚·斯卡蕾特": {
+  "status": "present",
+  "race": "吸血鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "露米娅": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "八云紫": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "八云蓝": {
+  "status": "present",
+  "race": "妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "梅露兰·普莉兹姆利巴": {
+  "status": "spirit",
+  "race": "骚灵",
+  "note": "",
+  "subtype": "poltergeist"
+ },
+ "橙": {
+  "status": "present",
+  "race": "妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "爱丽丝·玛格特洛依德": {
+  "status": "present",
+  "race": "魔法使",
+  "note": "",
+  "subtype": ""
+ },
+ "莉莉卡·普莉兹姆利巴": {
+  "status": "spirit",
+  "race": "骚灵",
+  "note": "",
+  "subtype": "poltergeist"
+ },
+ "莉莉霍瓦特": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "蕾拉·普莉兹姆利巴": {
+  "status": "gone",
+  "race": "",
+  "note": "人类少女，普莉兹利巴家四姐妹中的妹妹。家族因事故崩坏；妖妖梦登场的三个骚灵与人类四姐妹「全くの別人」（ZUN 邮件答复），本人并非现役角色，早已不在。",
+  "subtype": ""
+ },
+ "蕾蒂·霍瓦特洛克": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "西行寺幽幽子": {
+  "status": "spirit",
+  "race": "亡灵",
+  "note": "",
+  "subtype": "undead"
+ },
+ "露娜萨·普莉兹姆利巴": {
+  "status": "spirit",
+  "race": "骚灵",
+  "note": "",
+  "subtype": "poltergeist"
+ },
+ "魂魄妖忌": {
+  "status": "gone",
+  "race": "",
+  "note": "妖梦的祖父、西行寺家前代庭师兼剑术老师；护卫之职由妖梦接替后即退场，此后官方未再提及，生死与去向均无记载。",
+  "subtype": ""
+ },
+ "魂魄妖梦": {
+  "status": "present",
+  "race": "人类与幽灵的混血、半人半灵",
+  "note": "",
+  "subtype": "half"
+ },
+ "伊吹萃香": {
+  "status": "present",
+  "race": "鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "上白泽慧音": {
+  "status": "present",
+  "race": "半白泽、兽人",
+  "note": "",
+  "subtype": ""
+ },
+ "八意永琳": {
+  "status": "present",
+  "race": "月人",
+  "note": "",
+  "subtype": ""
+ },
+ "因幡天为": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "米斯蒂娅·萝蕾拉": {
+  "status": "present",
+  "race": "夜雀、妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "莉格露·奈特巴格": {
+  "status": "present",
+  "race": "妖虫、妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "蓬莱山辉夜": {
+  "status": "present",
+  "race": "月人",
+  "note": "",
+  "subtype": ""
+ },
+ "藤原妹红": {
+  "status": "present",
+  "race": "人类、不死人",
+  "note": "不死人，不会死但仍是活人",
+  "subtype": ""
+ },
+ "铃仙·优昙华院·因幡": {
+  "status": "present",
+  "race": "月兔、妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "四季映姬·夜摩仙那度": {
+  "status": "present",
+  "race": "阎魔大人、阎魔",
+  "note": "",
+  "subtype": ""
+ },
+ "小野塚小町": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "无名的读书妖怪": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "梅蒂欣·梅兰可莉": {
+  "status": "present",
+  "race": "人偶、妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "森近霖之助": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "风见幽香": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "射命丸文": {
+  "status": "present",
+  "race": "鸦天狗、天狗",
+  "note": "",
+  "subtype": ""
+ },
+ "稗田阿求": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "东风谷早苗": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "八坂神奈子": {
+  "status": "present",
+  "race": "神明、神灵",
+  "note": "",
+  "subtype": ""
+ },
+ "河城荷取": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "洩矢诹访子": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "犬走椛": {
+  "status": "present",
+  "race": "白狼天狗",
+  "note": "",
+  "subtype": ""
+ },
+ "秋穰子": {
+  "status": "present",
+  "race": "丰收之神、八百万之神",
+  "note": "",
+  "subtype": ""
+ },
+ "秋静叶": {
+  "status": "present",
+  "race": "红叶之神、八百万之神",
+  "note": "",
+  "subtype": ""
+ },
+ "键山雏": {
+  "status": "present",
+  "race": "厄神",
+  "note": "",
+  "subtype": ""
+ },
+ "斯塔萨菲雅": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "桑尼米尔克": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "露娜切露德": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "茨木华扇": {
+  "status": "present",
+  "race": "仙人",
+  "note": "仙人，仍在修行",
+  "subtype": ""
+ },
+ "Reisen": {
+  "status": "present",
+  "race": "月兔、妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "大鲶鱼": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "嫦娥": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "比那名居天子": {
+  "status": "present",
+  "race": "落魄天人",
+  "note": "天人，已非普通人类",
+  "subtype": ""
+ },
+ "永江衣玖": {
+  "status": "present",
+  "race": "妖怪（龙宫使者）、龙宫使者",
+  "note": "龙宫使者，活着的妖怪",
+  "subtype": ""
+ },
+ "绵月丰姬": {
+  "status": "present",
+  "race": "月人、月之民",
+  "note": "",
+  "subtype": ""
+ },
+ "绵月依姬": {
+  "status": "present",
+  "race": "月人",
+  "note": "",
+  "subtype": ""
+ },
+ "古明地恋": {
+  "status": "present",
+  "race": "觉",
+  "note": "",
+  "subtype": ""
+ },
+ "古明地觉": {
+  "status": "present",
+  "race": "觉",
+  "note": "",
+  "subtype": ""
+ },
+ "星熊勇仪": {
+  "status": "present",
+  "race": "鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "水桥帕露西": {
+  "status": "present",
+  "race": "桥姬、妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "火焰猫燐": {
+  "status": "present",
+  "race": "火车、妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "灵乌路空": {
+  "status": "present",
+  "race": "地狱鸦with八咫乌、地狱鸦",
+  "note": "",
+  "subtype": ""
+ },
+ "琪斯美": {
+  "status": "present",
+  "race": "钓瓶落",
+  "note": "",
+  "subtype": ""
+ },
+ "黑谷山女": {
+  "status": "present",
+  "race": "土蜘蛛、妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "云居一轮": {
+  "status": "present",
+  "race": "妖怪",
+  "note": "",
+  "subtype": ""
+ },
+ "圣白莲": {
+  "status": "present",
+  "race": "魔法使",
+  "note": "",
+  "subtype": ""
+ },
+ "多多良小伞": {
+  "status": "present",
+  "race": "伞妖（星莲船）、唐伞妖怪（神灵庙）、付丧神（人妖名鉴）",
+  "note": "",
+  "subtype": ""
+ },
+ "娜兹玲": {
+  "status": "present",
+  "race": "妖怪鼠（星莲船）、妖兽（人妖名鉴）",
+  "note": "",
+  "subtype": ""
+ },
+ "寅丸星": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "封兽鵺": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "村纱水蜜": {
+  "status": "spirit",
+  "race": "船幽灵",
+  "note": "",
+  "subtype": "ghost"
+ },
+ "姬海棠果": {
+  "status": "present",
+  "race": "鸦天狗（文花帖DS）、天狗（人妖名鉴）",
+  "note": "",
+  "subtype": ""
+ },
+ "丰聪耳神子": {
+  "status": "spirit",
+  "race": "圣人（神灵庙）、圣人（※尸解仙）（人妖名鉴）",
+  "note": "",
+  "subtype": "shikaisen"
+ },
+ "二岩猯藏": {
+  "status": "present",
+  "race": "妖怪狸、妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "宫古芳香": {
+  "status": "present",
+  "race": "僵尸",
+  "note": "",
+  "subtype": ""
+ },
+ "幽谷响子": {
+  "status": "present",
+  "race": "山彦（神灵庙）、妖兽（人妖名鉴）",
+  "note": "",
+  "subtype": ""
+ },
+ "物部布都": {
+  "status": "spirit",
+  "race": "人类？（自称尸解仙的道士）",
+  "note": "",
+  "subtype": "shikaisen"
+ },
+ "苏我屠自古": {
+  "status": "spirit",
+  "race": "亡灵",
+  "note": "",
+  "subtype": "undead"
+ },
+ "霍青娥": {
+  "status": "present",
+  "race": "邪仙",
+  "note": "",
+  "subtype": ""
+ },
+ "本居小铃": {
+  "status": "present",
+  "race": "人类",
+  "note": "",
+  "subtype": ""
+ },
+ "秦心": {
+  "status": "present",
+  "race": "面灵气",
+  "note": "",
+  "subtype": ""
+ },
+ "九十九八桥": {
+  "status": "present",
+  "race": "付丧神",
+  "note": "",
+  "subtype": ""
+ },
+ "九十九弁弁": {
+  "status": "present",
+  "race": "付丧神",
+  "note": "",
+  "subtype": ""
+ },
+ "今泉影狼": {
+  "status": "present",
+  "race": "狼女",
+  "note": "",
+  "subtype": ""
+ },
+ "堀川雷鼓": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "少名针妙丸": {
+  "status": "present",
+  "race": "小人",
+  "note": "",
+  "subtype": ""
+ },
+ "若鹭姬": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "赤蛮奇": {
+  "status": "present",
+  "race": "辘轳首",
+  "note": "",
+  "subtype": ""
+ },
+ "鬼人正邪": {
+  "status": "present",
+  "race": "天邪鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "宇佐见堇子": {
+  "status": "present",
+  "race": "女高中生、人类",
+  "note": "",
+  "subtype": ""
+ },
+ "克劳恩皮丝": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "哆来咪·苏伊特": {
+  "status": "present",
+  "race": "貘",
+  "note": "",
+  "subtype": ""
+ },
+ "清兰": {
+  "status": "present",
+  "race": "月兔（绀珠传）、妖兽（人妖名鉴）",
+  "note": "",
+  "subtype": ""
+ },
+ "稀神探女": {
+  "status": "present",
+  "race": "月之民、月人",
+  "note": "",
+  "subtype": ""
+ },
+ "纯狐": {
+  "status": "spirit",
+  "race": "神灵",
+  "note": "",
+  "subtype": "divine_spirit"
+ },
+ "赫卡提亚·拉碧斯拉祖利": {
+  "status": "present",
+  "race": "神明",
+  "note": "",
+  "subtype": ""
+ },
+ "铃瑚": {
+  "status": "present",
+  "race": "月兔、妖兽",
+  "note": "",
+  "subtype": ""
+ },
+ "依神女苑": {
+  "status": "present",
+  "race": "疫病神",
+  "note": "",
+  "subtype": ""
+ },
+ "依神紫苑": {
+  "status": "present",
+  "race": "贫穷神",
+  "note": "",
+  "subtype": ""
+ },
+ "丁礼田舞": {
+  "status": "present",
+  "race": "人类（？）",
+  "note": "",
+  "subtype": ""
+ },
+ "坂田合欢": {
+  "status": "present",
+  "race": "山姥 (mǔ)",
+  "note": "",
+  "subtype": ""
+ },
+ "尔子田里乃": {
+  "status": "present",
+  "race": "人类（？）",
+  "note": "",
+  "subtype": ""
+ },
+ "摩多罗隐岐奈": {
+  "status": "present",
+  "race": "秘神",
+  "note": "",
+  "subtype": ""
+ },
+ "爱塔妮缇拉尔瓦": {
+  "status": "present",
+  "race": "妖精",
+  "note": "",
+  "subtype": ""
+ },
+ "矢田寺成美": {
+  "status": "present",
+  "race": "魔法使（地藏）",
+  "note": "",
+  "subtype": ""
+ },
+ "高丽野阿吽": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "吉吊八千慧": {
+  "status": "present",
+  "race": "吉吊、妖怪（吉吊）",
+  "note": "",
+  "subtype": ""
+ },
+ "埴安神袿姬": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "庭渡久侘歌": {
+  "status": "present",
+  "race": "神明、八百万之神",
+  "note": "",
+  "subtype": ""
+ },
+ "戎璎花": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "杖刀偶磨弓": {
+  "status": "present",
+  "race": "埴轮",
+  "note": "",
+  "subtype": ""
+ },
+ "牛崎润美": {
+  "status": "present",
+  "race": "牛鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "骊驹早鬼": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "饕餮尤魔": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "天弓千亦": {
+  "status": "present",
+  "race": "神明",
+  "note": "",
+  "subtype": ""
+ },
+ "姬虫百百世": {
+  "status": "present",
+  "race": "大蜈蚣",
+  "note": "",
+  "subtype": ""
+ },
+ "山城高岭": {
+  "status": "present",
+  "race": "山童",
+  "note": "",
+  "subtype": ""
+ },
+ "玉造魅须丸": {
+  "status": "present",
+  "race": "神明",
+  "note": "",
+  "subtype": ""
+ },
+ "菅牧典": {
+  "status": "present",
+  "race": "管狐",
+  "note": "",
+  "subtype": ""
+ },
+ "豪德寺三花": {
+  "status": "present",
+  "race": "招财猫",
+  "note": "",
+  "subtype": ""
+ },
+ "饭纲丸龙": {
+  "status": "present",
+  "race": "大天狗",
+  "note": "",
+  "subtype": ""
+ },
+ "驹草山如": {
+  "status": "present",
+  "race": "山女郎",
+  "note": "",
+  "subtype": ""
+ },
+ "宫出口瑞灵": {
+  "status": "spirit",
+  "race": "怨灵",
+  "note": "",
+  "subtype": "onryo"
+ },
+ "奥野田美宵": {
+  "status": "present",
+  "race": "座敷童子",
+  "note": "",
+  "subtype": ""
+ },
+ "三头慧之子": {
+  "status": "present",
+  "race": "不死的山犬",
+  "note": "",
+  "subtype": ""
+ },
+ "天火人血枪": {
+  "status": "present",
+  "race": "天火人",
+  "note": "",
+  "subtype": ""
+ },
+ "孙美天": {
+  "status": "present",
+  "race": "猿神",
+  "note": "",
+  "subtype": ""
+ },
+ "日白残无": {
+  "status": "present",
+  "race": "人鬼",
+  "note": "",
+  "subtype": ""
+ },
+ "豫母都日狭美": {
+  "status": "present",
+  "race": "黄泉丑女",
+  "note": "",
+  "subtype": ""
+ },
+ "封兽魑魅": {
+  "status": "present",
+  "race": "魑魅",
+  "note": "",
+  "subtype": ""
+ },
+ "尘塚姥芽": {
+  "status": "present",
+  "race": "",
+  "note": "",
+  "subtype": ""
+ },
+ "渡里贝子": {
+  "status": "present",
+  "race": "蜃",
+  "note": "",
+  "subtype": ""
+ },
+ "磐永阿梨夜": {
+  "status": "present",
+  "race": "石之女神",
+  "note": "",
+  "subtype": ""
+ },
+ "维缦·浅间": {
+  "status": "present",
+  "race": "古神人",
+  "note": "",
+  "subtype": ""
+ },
+ "道神驯子": {
+  "status": "present",
+  "race": "道祖神",
+  "note": "",
+  "subtype": ""
+ }
+}

@@ -1,0 +1,16 @@
+# 幻想乡日常 —— API 配置（纯文本，改完保存，重新启动游戏）
+# 键名写英文或中文都行；等号、冒号都可以；不用加引号。
+# 只填前三行就能用大模型。
+
+# 模型名（例：deepseek-chat、qwen-plus、gpt-4o-mini）
+模型=
+# API 地址（要能拼成 /chat/completions，例：https://api.deepseek.com/v1）
+API地址=
+# 密钥
+密钥=
+
+# ---- 本地兜底（不填就用默认值） ----
+# 本地模型（Ollama 里的名字，例：qwen35-4b-abliterated:latest）
+本地模型=
+# Ollama 地址
+Ollama地址=

@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5:4b",
+  "compress": "recap(routine)",
+  "days": 7,
+  "calls": 158,
+  "fallbacks": 0,
+  "events": 7,
+  "talks": 18,
+  "prompt_avg": 559.3,
+  "prompt_max": 1058,
+  "secs": 88.7
+}

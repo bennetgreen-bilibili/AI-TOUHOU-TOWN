@@ -1,0 +1,9 @@
+{
+  "model": "qwen3.5:4b",
+  "fallback_model": "qwen35-4b-abliterated:latest",
+  "calls": 282,
+  "fallbacks": 7,
+  "talks": 24,
+  "secs": 174.5,
+  "days": 7
+}
