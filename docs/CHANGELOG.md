@@ -1676,3 +1676,4 @@ v26 只让关系在数值上动，v27 让它在世界里动起来、并且看得
 - 门禁：40 项测试 + 7 天黄金基线零 diff + UI 三档零 diff + 假模型/纯规则冒烟全部通过。
 - 修复 `.gitignore` 锚定：`**/play/tests/_tmp/`、`**/play/gate-report.json`、`**/play/saves/`，运行产物不再入库。
 - 已用拆分后代码重打包 `dist/幻想乡日常.exe`（9.71 MB）并用假模型冒烟通过。
+- exe 启动修复：打包加 `--runtime-tmpdir .`，onefile 改在 exe 同目录解压，解决默认 `%TEMP%` 下「Could not create temporary directory!」启动失败；`build_exe.bat` 已同步。
