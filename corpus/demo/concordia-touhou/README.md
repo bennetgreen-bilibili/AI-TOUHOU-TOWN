@@ -84,11 +84,14 @@ PLAY_LOCAL_MODEL=qwen35-4b-abliterated:latest
 ```text
 play/
   run_play.py     主循环、指令、重问、存档
-  world.py        世界状态 + 四不变量 + 变化落地 + 地图/状态卡
+  world.py        门面：状态、存取（schema v1）、核心规则入口
+  core/           解耦模块：clock/actor/travel/object/schedule/relation/view/rule
   gm.py           主持人：prompt、一次调用、JSON 抽取、拒答识别、规则兜底
   ui.py           终端界面（中文双宽）
   make_world.py   由地图/日程/关系数据生成 playdata_world.json
-  test_play.py    自检（211 项，0 调用）
+  test_play.py    历史自检（211 项，0 调用）
+  tests/          test_legacy（34 项包装）+ test_tracing + test_save_schema
+  tools/          gate / runner / golden / validate / ui_snapshot
   phrases.json    动作词条库（575 条）
 ```
 
@@ -104,9 +107,10 @@ play/
 | [`docs/IMPROVE-PLAN.md`](../../../docs/IMPROVE-PLAN.md) | 流程改进方案 |
 | [`CORPUS.md`](../../CORPUS.md) | 语料库结构、管线、边界 |
 
-## 已知限制（v27）
+## 已知限制（v0.30）
 
-- 单大类 `world.py`（82 KB）待拆分；存档无版本迁移。
-- UI 只有一种终端宽度，80/100/120 下靠手调。
+- `world.py` 已拆成 `core/` 8 个模块（机械搬运，行为零变化）；exe 仍是拆分前构建，待重打包（B-021）。
+- 存档有 `schema_version=1` 与迁移入口；旧 v0 存档仍可直接读。
+- UI 已有 3 地点 × 3 宽度快照门禁，但配色/小屏仍未做响应式。
 - 无主线：玩家自由行动，但缺战斗、支线模板等「风险/目标」来源（B4 处理）。
-- 真机验证依赖模型调用；正在补 `--trace` / `--replay` 与黄金快照（B2）。
+- 真机验证依赖模型调用；已有 `--trace` / `--replay` 与 7 天黄金基线。

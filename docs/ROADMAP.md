@@ -17,21 +17,21 @@
 
 **问题**：改一行代码，能否 30 秒内知道有没有改坏？
 
-- pytest 化现有 211 项自检
-- `--trace` / `--replay`（不联网复现）
-- 7 天固定 seed 黄金快照（世界状态 + UI 三档宽度）
-- `tools/gate.py` 一键门禁 + `tools/validate.py` 数据校验
-- 默认本地模型冒烟（0 成本）
-- 交付：`make check` 全绿；同 trace 重放一致
+- [x] 测试 runner + `play/tests/`（34 项旧自检包装 + trace/replay + 存档）
+- [x] `--trace` / `--replay`（不联网复现）
+- [x] 7 天固定 seed 黄金快照（世界状态 + UI 三档宽度）
+- [x] `tools/gate.py` 一键门禁 + `tools/validate.py` 数据校验
+- [ ] 默认本地模型冒烟（0 成本；B4 一起路由）
+- 交付：`python play/tools/gate.py` 全绿；同 trace 重放一致（已完成）
 
 ## M3 解耦（B3，3–5 天）
 
 **问题**：改一个功能，能否只动一个模块？
 
-- `play/core/`：clock / travel / schedule / relations / events / objects / state
-- `World` 保留门面，逻辑下沉为纯函数
-- `schema/world.schema.json` + 存档 `schema_version` + 迁移
-- 交付：黄金快照零 diff；旧档可读；模块依赖单向
+- [x] `play/core/`：clock / actor / travel / object / schedule / relation / view / rule + `_shared`
+- [x] `World` 保留门面（161 行），逻辑按 mixin 下沉
+- [x] 存档 `schema_version=1` + `migrate_save()`（v0 可读、未来版本拒绝）
+- 交付：黄金快照零 diff（已达成）；旧档可读（已达成）；世界 JSON schema 未单独落盘
 
 ## M4 自由玩法（B4，约 1 周）
 

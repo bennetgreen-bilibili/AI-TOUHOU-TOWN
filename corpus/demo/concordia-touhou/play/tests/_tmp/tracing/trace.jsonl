@@ -1,2 +1,0 @@
-{"which": "big", "messages": [{"role": "user", "content": "a"}], "text": "答复一", "err": ""}
-{"which": "local", "messages": [], "text": null, "err": "boom"}

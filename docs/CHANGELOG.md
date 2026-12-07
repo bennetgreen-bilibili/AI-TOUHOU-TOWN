@@ -1667,3 +1667,12 @@ v26 只让关系在数值上动，v27 让它在世界里动起来、并且看得
 - 新增 `play/tracing.py` 与 `--trace/--replay/--seed`：模型调用 JSONL 录制、顺序回放，不联网。
 - `test_play.py` 临时目录改为 `play/tests/_tmp/legacy/`，不再依赖系统临时目录。
 - 门禁全绿：`python play/tools/gate.py`。
+
+## 2026-12-08 · B3 解耦与存档版本（v0.30.0）
+
+- `world.py` 1,700+ 行单类拆成 `play/core/` 8 个 mixin + `_shared.py`，`world.py` 缩为约 160 行门面；外部 API 不变。
+- 存档加 `schema_version=1`：新档为 `{"schema_version":1,"world":{...}}`；旧 v0 档直接读；未来版本拒绝并提示。
+- 新增 `play/tests/test_save_schema.py`（3 项：新档往返、v0 旧档、未来版本拒绝）。
+- 门禁：40 项测试 + 7 天黄金基线零 diff + UI 三档零 diff + 假模型/纯规则冒烟全部通过。
+- 修复 `.gitignore` 锚定：`**/play/tests/_tmp/`、`**/play/gate-report.json`、`**/play/saves/`，运行产物不再入库。
+- 已知遗留：`dist/幻想乡日常.exe` 仍是拆分前构建（B-021）。

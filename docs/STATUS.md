@@ -1,7 +1,7 @@
 # STATUS — AI TOUHOU TOWN
 
 > 一页说清「做到哪、下一步做什么」。每次会话开始读这一页；结束前更新。
-> 最近更新：2026-12-08（B1 工程基线）
+> 最近更新：2026-12-08（B3 解耦与存档版本）
 
 ## 一句话
 
@@ -17,13 +17,19 @@
 
 ## 当前批次
 
+**B3 解耦与存档版本**（已完成，2026-12-08）
+
+- [x] `world.py` 拆成 `core/` 8 个 mixin（clock/actor/travel/object/schedule/relation/view/rule）+ `_shared.py`
+- [x] `world.py` 1,700+ 行 → 约 160 行门面；外部 API 不变
+- [x] 存档 `schema_version=1` + `migrate_save()`：v0 旧档可读，未来版本拒绝
+- [x] 门禁全绿：40 项测试 + 黄金基线零 diff + UI 三档零 diff + 假模型/纯规则冒烟
+- [x] 修复 `.gitignore` 锚定，`play/tests/_tmp/`、`gate-report.json`、`saves/` 不再入库
+- [ ] B-021：用新代码重打包 exe（留待下一批）
+
 **B2 可测性**（已完成，2026-12-08）
 
-- [x] `play/tools/gate.py` 统一门禁：单测 → 数据检查 → 7 天黄金基线 → 三档 UI 快照 → 假模型/纯规则冒烟
-- [x] 37 项测试全过（34 项旧自检包装 + 3 项 trace/replay）
-- [x] seed=17 的 7 天黄金基线 `play/tests/golden/world_7d.json`
-- [x] 3 地点 × 3 宽度（80/100/120）界面快照
-- [x] 世界数据校验 0 问题（44 地点 / 139 人物 / 230 物体 / 2,230 关系）
+- [x] `play/tools/gate.py` 统一门禁；37 项测试（34 旧自检包装 + 3 trace/replay）
+- [x] seed=17 的 7 天黄金基线、3 地点 × 3 宽度 UI 快照、世界数据校验 0 问题
 - [x] `--trace/--replay/--seed` 模型调用录制回放
 
 ## 已知 P0/P1
@@ -31,14 +37,14 @@
 | ID | 问题 | 归属 |
 |---|---|---|
 | B-005 | `test_play.py` 依赖系统临时目录，受限环境直接崩 | B2 已完成 |
-| B-006 | 存档无 `schema_version`，世界数据重生成后旧档不可读 | B3 |
-| B-007 | `world.py` 82 KB / 1,700+ 行单类，改动牵全身 | B3 |
+| B-006 | 存档无 `schema_version`，世界数据重生成后旧档不可读 | B3 已完成 |
+| B-007 | `world.py` 82 KB / 1,700+ 行单类，改动牵全身 | B3 已完成 |
 | B-010 | UI 只有一种宽度，80/100/120 下溢出靠手调 | B2 已完成 |
 | B-011 | 无固定 seed 的 7 天黄金基线，回归靠肉眼 | B2 已完成 |
 
 ## 下一步
 
-1. B3：`play/core/` 拆分（clock/travel/schedule/relations/objects/events）+ 存档 v1 迁移，全程用黄金基线护航。
+1. B-021：用拆分后的代码重打包 `dist/幻想乡日常.exe` 并冒烟。
 2. B4：自由玩法（无主线）+ 战斗系统 + 支线模板（AI 组装），见 ROADMAP M4。
 
 ## 约定

@@ -7,11 +7,11 @@ __pycache__/
 dump*.txt
 tmp/
 corpus/tmp/
-play/tests/_tmp/
+**/play/tests/_tmp/
 
 # 存档
-play/saves/
-play/ps*/
+**/play/saves/
+**/play/ps*/
 corpus/demo/concordia-touhou/play/saves/
 corpus/demo/concordia-touhou/play/ps*/
 dist/saves/
@@ -41,4 +41,4 @@ Thumbs.db
 **/dist/saves/
 
 # 生成物
-play/gate-report.json
+**/play/gate-report.json
