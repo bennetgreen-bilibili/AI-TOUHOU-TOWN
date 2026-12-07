@@ -1,0 +1,29 @@
+{
+ "next": 4,
+ "entries": [
+  {
+   "file": "auto\\auto_0001.json",
+   "kind": "auto",
+   "label": "看看周围",
+   "ts": "2026-12-08 01:31:24",
+   "clock": "第 1 天 08:03",
+   "place": "博丽神社·廊下"
+  },
+  {
+   "file": "auto\\auto_0002.json",
+   "kind": "auto",
+   "label": "跟博丽灵梦说话",
+   "ts": "2026-12-08 01:31:24",
+   "clock": "第 1 天 08:07",
+   "place": "博丽神社·廊下"
+  },
+  {
+   "file": "auto\\auto_0003.json",
+   "kind": "auto",
+   "label": "去人类村落",
+   "ts": "2026-12-08 01:31:24",
+   "clock": "第 1 天 08:10",
+   "place": "博丽神社·廊下"
+  }
+ ]
+}

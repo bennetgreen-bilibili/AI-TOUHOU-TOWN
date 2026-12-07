@@ -1655,3 +1655,15 @@ v26 只让关系在数值上动，v27 让它在世界里动起来、并且看得
 - README 拆分：本文件保存 v1–v27 原文，README 只保留当前设计说明。
 - 64 个调试日志/控制台/输出文件归档到 `archive/logs/`。
 - 下一批：B2 可测性（pytest、gate、黄金快照、trace/replay）。
+
+## 2026-12-08 · B2 可测性（v0.29.0）
+
+- 新增 `play/tools/gate.py`：单测 → 数据检查 → 7 天黄金基线 → 三档 UI 快照 → 假模型/纯规则冒烟。
+- 新增 `play/tools/runner.py`：不依赖 pytest，收集 `play/tests/test_*.py` 的 `test_*`。
+- 新增 `play/tests/test_legacy.py`（34 项旧自检包装）与 `play/tests/test_tracing.py`（3 项），共 37 项。
+- 新增 `play/tools/golden.py`：seed=17 推进 7 天（672 次 advance），比对 `play/tests/golden/world_7d.json`。
+- 新增 `play/tools/ui_snapshot.py`：3 地点 × 3 宽度（80/100/120）界面快照。
+- 新增 `play/tools/validate.py`：44 地点 / 139 人物 / 230 物体 / 2,230 关系引用完整性检查，0 问题。
+- 新增 `play/tracing.py` 与 `--trace/--replay/--seed`：模型调用 JSONL 录制、顺序回放，不联网。
+- `test_play.py` 临时目录改为 `play/tests/_tmp/legacy/`，不再依赖系统临时目录。
+- 门禁全绿：`python play/tools/gate.py`。

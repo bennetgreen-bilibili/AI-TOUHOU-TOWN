@@ -1,0 +1,813 @@
+{
+ "next": 6,
+ "entries": [
+  {
+   "file": "auto/fake_003.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_004.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_005.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_006.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_007.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_008.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_009.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_010.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_011.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_012.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_013.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_014.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_015.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_016.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_017.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_018.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_019.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_020.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_021.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_022.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_023.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_024.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_025.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_026.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_027.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_028.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_029.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_030.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_031.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_032.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_033.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_034.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_035.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_036.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_037.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_038.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_039.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_040.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_041.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_042.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_043.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_044.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_045.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_046.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_047.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_048.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_049.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_050.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_051.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_052.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_053.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_054.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_055.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_056.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_057.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_058.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_059.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_060.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_061.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_062.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_063.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_064.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_065.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_066.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_067.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_068.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_069.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_070.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_071.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_072.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_073.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_074.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_075.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_076.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_077.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_078.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_079.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_080.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_081.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_082.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_083.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_084.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_085.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_086.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_087.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_088.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_089.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_090.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_091.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_092.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_093.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_094.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_095.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_096.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_097.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_098.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto/fake_099.json",
+   "kind": "auto",
+   "label": "旧",
+   "ts": "t",
+   "clock": "第1天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto\\auto_0002.json",
+   "kind": "auto",
+   "label": "第一百零一次",
+   "ts": "2026-12-08 01:31:44",
+   "clock": "第 1 天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "manual\\manual_测试手动档_0003.json",
+   "kind": "manual",
+   "label": "测试手动档",
+   "ts": "2026-12-08 01:31:44",
+   "clock": "第 1 天 08:00",
+   "place": "博丽神社·境内"
+  },
+  {
+   "file": "auto\\auto_0004.json",
+   "kind": "auto",
+   "label": "倒杯茶",
+   "ts": "2026-12-08 01:31:44",
+   "clock": "第 1 天 08:03",
+   "place": "博丽神社·廊下"
+  },
+  {
+   "file": "auto\\auto_0005.json",
+   "kind": "auto",
+   "label": "去廊下",
+   "ts": "2026-12-08 01:31:44",
+   "clock": "第 1 天 08:07",
+   "place": "博丽神社·廊下"
+  }
+ ]
+}

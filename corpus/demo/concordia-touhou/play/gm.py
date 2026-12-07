@@ -17,6 +17,8 @@ import time
 import urllib.error
 import urllib.request
 
+import tracing
+
 OLLAMA = os.environ.get("OLLAMA_BASE", "http://127.0.0.1:11434")
 DEFAULT_LOCAL = os.environ.get("PLAY_LOCAL_MODEL", "qwen35-4b-abliterated:latest")
 
@@ -179,7 +181,7 @@ def _post(url, payload, key="", timeout=90):
         return json.loads(r.read().decode("utf-8"))
 
 
-def chat(cfg, messages, which="big", max_tokens=700, temperature=None):
+def _chat(cfg, messages, which="big", max_tokens=700, temperature=None):
     """一次 chat completion。which=big 走 API，local 走 Ollama。"""
     temperature = cfg.temperature if temperature is None else temperature
     if which == "big":
@@ -228,6 +230,20 @@ def chat(cfg, messages, which="big", max_tokens=700, temperature=None):
         return None, msg
     cfg.calls["big" if which == "big" else "local"] += 1
     return text, ""
+
+
+def chat(cfg, messages, which="big", max_tokens=700, temperature=None):
+    """带录制/回放的 chat()：--replay 时按顺序返回记录，不联网。"""
+    hit = tracing.replay(which)
+    if hit is not None:
+        text, err = hit
+        cfg.calls[which] = cfg.calls.get(which, 0) + 1
+        if text is None and err:
+            cfg.last_error = err
+        return text, err
+    text, err = _chat(cfg, messages, which, max_tokens, temperature)
+    tracing.record(which, messages, text, err)
+    return text, err
 
 
 def ping(cfg, max_tokens=8):

@@ -18,7 +18,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-TMP = tempfile.mkdtemp(prefix="playtest_")
+# 测试临时目录放在项目内，不依赖系统 temp（受限环境/CI 也能跑）
+TMP = os.path.join(HERE, "tests", "_tmp", "legacy")
+shutil.rmtree(TMP, ignore_errors=True)
+os.makedirs(os.path.join(TMP, "saves"), exist_ok=True)
 os.environ["PLAY_SAVE_DIR"] = os.path.join(TMP, "saves")
 
 import gm as G

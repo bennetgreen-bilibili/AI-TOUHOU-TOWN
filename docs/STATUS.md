@@ -17,29 +17,29 @@
 
 ## 当前批次
 
-**B1 工程基线**（进行中）
+**B2 可测性**（已完成，2026-12-08）
 
-- [x] git 仓库 + `.gitignore` + 基线提交 `v0.27.0-baseline`
-- [x] `docs/` 五件套（本页 + ROADMAP/BACKLOG/DECISIONS/CHANGELOG）
-- [x] README 拆分（README 只留设计说明，v1–v27 原文进 CHANGELOG）
-- [x] 56 个调试日志归档到 `archive/logs/`
-- [ ] B1 提交 + `v0.28.0` tag
+- [x] `play/tools/gate.py` 统一门禁：单测 → 数据检查 → 7 天黄金基线 → 三档 UI 快照 → 假模型/纯规则冒烟
+- [x] 37 项测试全过（34 项旧自检包装 + 3 项 trace/replay）
+- [x] seed=17 的 7 天黄金基线 `play/tests/golden/world_7d.json`
+- [x] 3 地点 × 3 宽度（80/100/120）界面快照
+- [x] 世界数据校验 0 问题（44 地点 / 139 人物 / 230 物体 / 2,230 关系）
+- [x] `--trace/--replay/--seed` 模型调用录制回放
 
 ## 已知 P0/P1
 
 | ID | 问题 | 归属 |
 |---|---|---|
-| B-005 | `test_play.py` 依赖系统临时目录，受限环境直接崩 | B2 |
+| B-005 | `test_play.py` 依赖系统临时目录，受限环境直接崩 | B2 已完成 |
 | B-006 | 存档无 `schema_version`，世界数据重生成后旧档不可读 | B3 |
 | B-007 | `world.py` 82 KB / 1,700+ 行单类，改动牵全身 | B3 |
-| B-010 | UI 只有一种宽度，80/100/120 下溢出靠手调 | B2 |
-| B-011 | 无固定 seed 的 7 天黄金基线，回归靠肉眼 | B2 |
+| B-010 | UI 只有一种宽度，80/100/120 下溢出靠手调 | B2 已完成 |
+| B-011 | 无固定 seed 的 7 天黄金基线，回归靠肉眼 | B2 已完成 |
 
 ## 下一步
 
-1. B2：`play/tests/` + `tools/gate.py` + `tools/golden.py` + `--trace/--replay`，把 211 项自检迁到 pytest。
-2. B3：`play/core/` 拆分（travel/relations/events/objects/state）+ 存档 v1 迁移。
-3. B4：自由玩法（无主线）+ 战斗系统 + 支线模板（AI 组装），见 ROADMAP M4。
+1. B3：`play/core/` 拆分（clock/travel/schedule/relations/objects/events）+ 存档 v1 迁移，全程用黄金基线护航。
+2. B4：自由玩法（无主线）+ 战斗系统 + 支线模板（AI 组装），见 ROADMAP M4。
 
 ## 约定
 

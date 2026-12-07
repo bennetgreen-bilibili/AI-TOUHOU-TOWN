@@ -39,3 +39,6 @@ Thumbs.db
 
 # 运行时存档（任意 dist 下）
 **/dist/saves/
+
+# 生成物
+play/gate-report.json

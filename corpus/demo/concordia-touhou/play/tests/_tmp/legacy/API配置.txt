@@ -1,0 +1,9 @@
+# 幻想乡日常 —— API 配置（这个文件不会随更新被覆盖）
+# 改完保存，重新启动游戏即可。键名可以写英文，也可以写中文。
+# 只需填前三行就能用：模型 / API地址 / 密钥
+
+模型=my-model
+API地址=https://example.com/v1
+密钥=sk-abc123
+本地模型=qwen35-4b-abliterated
+Ollama地址=

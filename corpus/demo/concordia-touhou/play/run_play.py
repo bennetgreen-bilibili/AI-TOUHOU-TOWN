@@ -22,6 +22,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gm                                                    # noqa: E402
+import tracing                                               # noqa: E402
 import ui as ui_mod                                          # noqa: E402
 import world as world_mod                                    # noqa: E402
 
@@ -503,6 +504,7 @@ def run(args):
         global CONFIG_TXT
         CONFIG_TXT = os.path.abspath(args.config)
     load_ini()
+    tracing.configure(getattr(args, "trace", "") or "", getattr(args, "replay", "") or "")
     if args.list:
         w = world_mod.World.load(args.data) if args.data else world_mod.World()
         names = sorted(w.d["actors"])
@@ -510,7 +512,8 @@ def run(args):
         print("、".join(names))
         return 0
     world = world_mod.World.load(args.data) if args.data else (
-        world_mod.World.load(args.load) if args.load else world_mod.World())
+        world_mod.World.load(args.load) if args.load else
+        world_mod.World(seed=getattr(args, "seed", 17)))
     if args.as_name:
         name = world._actor_name(args.as_name)
         if not world.actor(name):
@@ -625,12 +628,17 @@ def main():
     p.add_argument("--turns", type=int, default=0)
     p.add_argument("--temp", type=float, default=0.8)
     p.add_argument("--timeout", type=int, default=90)
+    p.add_argument("--seed", type=int, default=17, help="世界随机种子（回放/快照用）")
+    p.add_argument("--trace", default="", help="把模型调用录到 jsonl（录制）")
+    p.add_argument("--replay", default="", help="按 jsonl 回放模型调用，不联网（回放）")
     args = p.parse_args()
     try:
         return run(args)
     except KeyboardInterrupt:
         print("\n下次见。")
         return 0
+    finally:
+        tracing.close()
 
 
 if __name__ == "__main__":

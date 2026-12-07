@@ -1,0 +1,5601 @@
+{
+ "actors": {
+  "Reisen": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "月之都",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "月面"
+  },
+  "丁礼田舞": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "广场"
+  },
+  "三头慧之子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 80,
+   "sub": "广场"
+  },
+  "上白泽慧音": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "寺子屋",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "教室"
+  },
+  "东风谷早苗": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "守矢神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "丰聪耳神子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "神灵庙",
+   "satiety": 0,
+   "spirit": 78,
+   "sub": "本殿"
+  },
+  "九十九八桥": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想乡上空",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "云海"
+  },
+  "九十九弁弁": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想乡上空",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "云海"
+  },
+  "二岩猯藏": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "山脚"
+  },
+  "云居一轮": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "本堂"
+  },
+  "今泉影狼": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "迷途竹林",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "竹林小径"
+  },
+  "伊吹萃香": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 80,
+   "sub": "山脚"
+  },
+  "依神女苑": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 80,
+   "sub": "本堂"
+  },
+  "依神紫苑": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "博丽神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "克劳恩皮丝": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "博丽神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "八云紫": {
+   "awake": true,
+   "body": 74,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想乡上空",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "云海"
+  },
+  "八云蓝": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想乡上空",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "云海"
+  },
+  "八坂神奈子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "守矢神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "八意永琳": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "迷途竹林",
+   "satiety": 0,
+   "spirit": 88,
+   "sub": "竹林小径"
+  },
+  "十六夜咲夜": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 2,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 59,
+   "sub": "大门"
+  },
+  "博丽灵梦": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 2,
+   "mood": -100,
+   "place": "魔法森林",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "林间小路"
+  },
+  "古明地恋": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "广场"
+  },
+  "古明地觉": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 88,
+   "sub": "广场"
+  },
+  "吉吊八千慧": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "山脚"
+  },
+  "哆来咪·苏伊特": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "广场"
+  },
+  "四季映姬·夜摩仙那度": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "彼岸",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "花海"
+  },
+  "因幡天为": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "迷途竹林",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "竹林小径"
+  },
+  "圣白莲": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 2,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "本堂"
+  },
+  "坂田合欢": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "山脚"
+  },
+  "埴安神袿姬": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 65,
+   "sub": "广场"
+  },
+  "堀川雷鼓": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想乡上空",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "云海"
+  },
+  "多多良小伞": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "本堂"
+  },
+  "大妖精": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "雾之湖",
+   "satiety": 0,
+   "spirit": 58,
+   "sub": "湖畔"
+  },
+  "大鲶鱼": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "广场"
+  },
+  "天弓千亦": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 68,
+   "sub": "广场"
+  },
+  "天火人血枪": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 67,
+   "sub": "广场"
+  },
+  "奥野田美宵": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "广场"
+  },
+  "姬海棠果": {
+   "awake": true,
+   "body": 74,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 80,
+   "sub": "山脚"
+  },
+  "姬虫百百世": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "山脚"
+  },
+  "娜兹玲": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 78,
+   "sub": "山脚"
+  },
+  "嫦娥": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "月之都",
+   "satiety": 0,
+   "spirit": 78,
+   "sub": "月面"
+  },
+  "孙美天": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "山脚"
+  },
+  "宇佐见堇子": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 62,
+   "sub": "广场"
+  },
+  "宫出口瑞灵": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "博丽神社",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "境内"
+  },
+  "宫古芳香": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺墓地",
+   "satiety": 0,
+   "spirit": 84,
+   "sub": "墓地"
+  },
+  "寅丸星": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "本堂"
+  },
+  "封兽魑魅": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "山脚"
+  },
+  "封兽鵺": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "广场"
+  },
+  "射命丸文": {
+   "awake": true,
+   "body": 74,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "山脚"
+  },
+  "小恶魔": {
+   "awake": true,
+   "body": 54,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 70,
+   "sub": "大门"
+  },
+  "小野塚小町": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "广场"
+  },
+  "少名针妙丸": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "博丽神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "尔子田里乃": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "广场"
+  },
+  "尘塚姥芽": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 65,
+   "sub": "山脚"
+  },
+  "山城高岭": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 85,
+   "sub": "山脚"
+  },
+  "帕秋莉·诺蕾姬": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "大门"
+  },
+  "幽谷响子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "命莲寺",
+   "satiety": 0,
+   "spirit": 88,
+   "sub": "本堂"
+  },
+  "庭渡久侘歌": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "山脚"
+  },
+  "戎璎花": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 86,
+   "sub": "广场"
+  },
+  "摩多罗隐岐奈": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "广场"
+  },
+  "斯塔萨菲雅": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 75,
+   "sub": "广场"
+  },
+  "无名的读书妖怪": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "广场"
+  },
+  "日白残无": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 86,
+   "sub": "广场"
+  },
+  "星熊勇仪": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "旧都",
+   "satiety": 0,
+   "spirit": 75,
+   "sub": "街道"
+  },
+  "本居小铃": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 68,
+   "sub": "广场"
+  },
+  "村纱水蜜": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "白玉楼",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "走廊"
+  },
+  "杖刀偶磨弓": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 80,
+   "sub": "广场"
+  },
+  "桑尼米尔克": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "广场"
+  },
+  "梅蒂欣·梅兰可莉": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "山脚"
+  },
+  "梅露兰·普莉兹姆利巴": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幽明结界",
+   "satiety": 0,
+   "spirit": 76,
+   "sub": "结界口"
+  },
+  "森近霖之助": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 70,
+   "sub": "广场"
+  },
+  "橙": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "广场"
+  },
+  "比那名居天子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "天界",
+   "satiety": 0,
+   "spirit": 85,
+   "sub": "云上平台"
+  },
+  "水桥帕露西": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "山脚"
+  },
+  "永江衣玖": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 77,
+   "sub": "广场"
+  },
+  "河城荷取": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "广场"
+  },
+  "洩矢诹访子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "山脚"
+  },
+  "清兰": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "广场"
+  },
+  "渡里贝子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "广场"
+  },
+  "火焰猫燐": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 87,
+   "sub": "广场"
+  },
+  "灵乌路空": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "广场"
+  },
+  "爱丽丝·玛格特洛依德": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 2,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 74,
+   "sub": "广场"
+  },
+  "爱塔妮缇拉尔瓦": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 56,
+   "sub": "山脚"
+  },
+  "牛崎润美": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "广场"
+  },
+  "物部布都": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 68,
+   "sub": "广场"
+  },
+  "犬走椛": {
+   "awake": true,
+   "body": 74,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 70,
+   "sub": "广场"
+  },
+  "玉造魅须丸": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 88,
+   "sub": "广场"
+  },
+  "琪斯美": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幻想风穴",
+   "satiety": 0,
+   "spirit": 86,
+   "sub": "风穴口"
+  },
+  "琪露诺": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "雾之湖",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "湖畔"
+  },
+  "矢田寺成美": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "魔法森林",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "林间小路"
+  },
+  "磐永阿梨夜": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 70,
+   "sub": "广场"
+  },
+  "秋穰子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 84,
+   "sub": "山脚"
+  },
+  "秋静叶": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 65,
+   "sub": "山脚"
+  },
+  "秦心": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "广场"
+  },
+  "稀神探女": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 88,
+   "sub": "广场"
+  },
+  "稗田阿求": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "寺子屋",
+   "satiety": 0,
+   "spirit": 61,
+   "sub": "教室"
+  },
+  "米斯蒂娅·萝蕾拉": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 75,
+   "sub": "广场"
+  },
+  "红美铃": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 68,
+   "sub": "大门"
+  },
+  "纯狐": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 84,
+   "sub": "广场"
+  },
+  "维缦·浅间": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "广场"
+  },
+  "绵月丰姬": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "广场"
+  },
+  "绵月依姬": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "月之都",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "月面"
+  },
+  "芙兰朵露·斯卡蕾特": {
+   "awake": false,
+   "body": 32,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "大门"
+  },
+  "苏我屠自古": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "白玉楼",
+   "satiety": 0,
+   "spirit": 77,
+   "sub": "走廊"
+  },
+  "若鹭姬": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "雾之湖",
+   "satiety": 0,
+   "spirit": 65,
+   "sub": "湖畔"
+  },
+  "茨木华扇": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "广场"
+  },
+  "莉格露·奈特巴格": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "山脚"
+  },
+  "莉莉卡·普莉兹姆利巴": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幽明结界",
+   "satiety": 0,
+   "spirit": 64,
+   "sub": "结界口"
+  },
+  "莉莉霍瓦特": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 71,
+   "sub": "广场"
+  },
+  "菅牧典": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 63,
+   "sub": "广场"
+  },
+  "蓬莱山辉夜": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "迷途竹林",
+   "satiety": 0,
+   "spirit": 70,
+   "sub": "竹林小径"
+  },
+  "蕾拉·普莉兹姆利巴": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 86,
+   "sub": "广场"
+  },
+  "蕾米莉亚·斯卡蕾特": {
+   "awake": false,
+   "body": 32,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "红魔馆",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "大门"
+  },
+  "蕾蒂·霍瓦特洛克": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 68,
+   "sub": "山脚"
+  },
+  "藤原妹红": {
+   "awake": true,
+   "body": 52,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "迷途竹林",
+   "satiety": 0,
+   "spirit": 79,
+   "sub": "竹林小径"
+  },
+  "西行寺幽幽子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "白玉楼",
+   "satiety": 0,
+   "spirit": 76,
+   "sub": "走廊"
+  },
+  "豪德寺三花": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "山脚"
+  },
+  "豫母都日狭美": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "广场"
+  },
+  "赤蛮奇": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 82,
+   "sub": "广场"
+  },
+  "赫卡提亚·拉碧斯拉祖利": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "广场"
+  },
+  "道神驯子": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 81,
+   "sub": "广场"
+  },
+  "铃仙·优昙华院·因幡": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "永远亭",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "诊室"
+  },
+  "铃瑚": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "广场"
+  },
+  "键山雏": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 87,
+   "sub": "广场"
+  },
+  "雾雨魔理沙": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 2,
+   "mood": -100,
+   "place": "魔法森林",
+   "satiety": 0,
+   "spirit": 86,
+   "sub": "林间小路"
+  },
+  "霍青娥": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "神灵庙",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "本殿"
+  },
+  "露娜切露德": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "广场"
+  },
+  "露娜萨·普莉兹姆利巴": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "幽明结界",
+   "satiety": 0,
+   "spirit": 63,
+   "sub": "结界口"
+  },
+  "露米娅": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "山脚"
+  },
+  "风见幽香": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "太阳花田",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "花田"
+  },
+  "饕餮尤魔": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 78,
+   "sub": "广场"
+  },
+  "饭纲丸龙": {
+   "awake": true,
+   "body": 74,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 73,
+   "sub": "山脚"
+  },
+  "驹草山如": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "妖怪之山",
+   "satiety": 0,
+   "spirit": 66,
+   "sub": "山脚"
+  },
+  "骊驹早鬼": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 75,
+   "sub": "广场"
+  },
+  "高丽野阿吽": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "博丽神社",
+   "satiety": 0,
+   "spirit": 100,
+   "sub": "境内"
+  },
+  "鬼人正邪": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 72,
+   "sub": "广场"
+  },
+  "魂魄妖忌": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "白玉楼",
+   "satiety": 0,
+   "spirit": 83,
+   "sub": "走廊"
+  },
+  "魂魄妖梦": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "白玉楼",
+   "satiety": 0,
+   "spirit": 95,
+   "sub": "走廊"
+  },
+  "黑谷山女": {
+   "awake": false,
+   "body": 98,
+   "bun": null,
+   "drunk": 0,
+   "items": 1,
+   "mood": -100,
+   "place": "人类村落",
+   "satiety": 0,
+   "spirit": 69,
+   "sub": "广场"
+  }
+ },
+ "facts": {
+  "kinds": {
+   "ambient": 20,
+   "chat": 371,
+   "visit": 9
+  },
+  "n": 400,
+  "tail": [
+   {
+    "k": "chat",
+    "t": "芙兰朵露·斯卡蕾特和蕾米莉亚·斯卡蕾特凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "河城荷取和犬走椛凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "八意永琳和今泉影狼凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "因幡天为和今泉影狼凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "圣白莲和依神女苑凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "克劳恩皮丝和宫出口瑞灵凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "琪露诺和若鹭姬凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "古明地觉和火焰猫燐凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "西行寺幽幽子和魂魄妖忌凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "因幡天为和今泉影狼凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "少名针妙丸和克劳恩皮丝凑在一起说了会儿话"
+   },
+   {
+    "k": "ambient",
+    "t": "西行寺幽幽子在庭园里修剪了一整排枯枝"
+   },
+   {
+    "k": "ambient",
+    "t": "多多良小伞一个人坐了很久"
+   },
+   {
+    "k": "ambient",
+    "t": "东风谷早苗在御柱上系了新的注连绳"
+   },
+   {
+    "k": "ambient",
+    "t": "小恶魔在后厨试做新点心，厨房飘出焦味"
+   },
+   {
+    "k": "chat",
+    "t": "十六夜咲夜和帕秋莉·诺蕾姬凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "十六夜咲夜和帕秋莉·诺蕾姬凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "小恶魔和帕秋莉·诺蕾姬凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "十六夜咲夜和小恶魔凑在一起说了会儿话"
+   },
+   {
+    "k": "chat",
+    "t": "小恶魔和帕秋莉·诺蕾姬凑在一起说了会儿话"
+   }
+  ]
+ },
+ "feuds": {},
+ "log_n": 0,
+ "minutes": 10560,
+ "objects": {
+  "三途川:河岸:树": {
+   "place": "三途川",
+   "state": {},
+   "sub": "河岸"
+  },
+  "三途川:河岸:石灯笼": {
+   "place": "三途川",
+   "state": {
+    "lit": false
+   },
+   "sub": "河岸"
+  },
+  "三途川:渡船:树": {
+   "place": "三途川",
+   "state": {},
+   "sub": "渡船"
+  },
+  "三途川:渡船:石灯笼": {
+   "place": "三途川",
+   "state": {
+    "lit": false
+   },
+   "sub": "渡船"
+  },
+  "中有之道:河岸:树": {
+   "place": "中有之道",
+   "state": {},
+   "sub": "河岸"
+  },
+  "中有之道:河岸:石灯笼": {
+   "place": "中有之道",
+   "state": {
+    "lit": false
+   },
+   "sub": "河岸"
+  },
+  "中有之道:渡口:三途川的岸": {
+   "place": "中有之道",
+   "state": {},
+   "sub": "渡口"
+  },
+  "中有之道:渡口:渡船": {
+   "place": "中有之道",
+   "state": {},
+   "sub": "渡口"
+  },
+  "九天瀑布:崖边:树": {
+   "place": "九天瀑布",
+   "state": {},
+   "sub": "崖边"
+  },
+  "九天瀑布:崖边:石灯笼": {
+   "place": "九天瀑布",
+   "state": {
+    "lit": false
+   },
+   "sub": "崖边"
+  },
+  "九天瀑布:瀑布:树": {
+   "place": "九天瀑布",
+   "state": {},
+   "sub": "瀑布"
+  },
+  "九天瀑布:瀑布:石灯笼": {
+   "place": "九天瀑布",
+   "state": {
+    "lit": false
+   },
+   "sub": "瀑布"
+  },
+  "人类村落:广场:告示板": {
+   "place": "人类村落",
+   "state": {},
+   "sub": "广场"
+  },
+  "人类村落:广场:水井": {
+   "place": "人类村落",
+   "state": {
+    "water": true
+   },
+   "sub": "广场"
+  },
+  "人类村落:广场:石凳": {
+   "place": "人类村落",
+   "state": {},
+   "sub": "广场"
+  },
+  "人类村落:村口:木牌": {
+   "place": "人类村落",
+   "state": {},
+   "sub": "村口"
+  },
+  "人类村落:水井旁:木桶": {
+   "place": "人类村落",
+   "state": {},
+   "sub": "水井旁"
+  },
+  "人类村落:水井旁:水井": {
+   "place": "人类村落",
+   "state": {
+    "water": true
+   },
+   "sub": "水井旁"
+  },
+  "人类村落:集市:下酒菜": {
+   "place": "人类村落",
+   "state": {
+    "left": 3
+   },
+   "sub": "集市"
+  },
+  "人类村落:集市:团子摊": {
+   "place": "人类村落",
+   "state": {
+    "left": 8
+   },
+   "sub": "集市"
+  },
+  "人类村落:集市:摊位": {
+   "place": "人类村落",
+   "state": {
+    "goods": "干货"
+   },
+   "sub": "集市"
+  },
+  "人类村落:集市:竹筐": {
+   "place": "人类村落",
+   "state": {},
+   "sub": "集市"
+  },
+  "人类村落:集市:饭团": {
+   "place": "人类村落",
+   "state": {
+    "left": 6
+   },
+   "sub": "集市"
+  },
+  "再思之道:小道:树": {
+   "place": "再思之道",
+   "state": {},
+   "sub": "小道"
+  },
+  "再思之道:小道:石灯笼": {
+   "place": "再思之道",
+   "state": {
+    "lit": false
+   },
+   "sub": "小道"
+  },
+  "再思之道:树下:树": {
+   "place": "再思之道",
+   "state": {},
+   "sub": "树下"
+  },
+  "再思之道:树下:石灯笼": {
+   "place": "再思之道",
+   "state": {
+    "lit": false
+   },
+   "sub": "树下"
+  },
+  "冥界:冥界原野:树": {
+   "place": "冥界",
+   "state": {},
+   "sub": "冥界原野"
+  },
+  "冥界:冥界原野:石灯笼": {
+   "place": "冥界",
+   "state": {
+    "lit": false
+   },
+   "sub": "冥界原野"
+  },
+  "冥界:白玉楼前:树": {
+   "place": "冥界",
+   "state": {},
+   "sub": "白玉楼前"
+  },
+  "冥界:白玉楼前:石灯笼": {
+   "place": "冥界",
+   "state": {
+    "lit": false
+   },
+   "sub": "白玉楼前"
+  },
+  "冥界:阶梯:树": {
+   "place": "冥界",
+   "state": {},
+   "sub": "阶梯"
+  },
+  "冥界:阶梯:石灯笼": {
+   "place": "冥界",
+   "state": {
+    "lit": false
+   },
+   "sub": "阶梯"
+  },
+  "博丽神社:仓库:旧书堆": {
+   "place": "博丽神社",
+   "state": {
+    "books": 20
+   },
+   "sub": "仓库"
+  },
+  "博丽神社:仓库:木箱": {
+   "place": "博丽神社",
+   "state": {},
+   "sub": "仓库"
+  },
+  "博丽神社:境内:扫帚": {
+   "place": "博丽神社",
+   "state": {
+    "worn": 10
+   },
+   "sub": "境内"
+  },
+  "博丽神社:境内:水缸": {
+   "place": "博丽神社",
+   "state": {
+    "water": 60
+   },
+   "sub": "境内"
+  },
+  "博丽神社:境内:石灯笼": {
+   "place": "博丽神社",
+   "state": {
+    "lit": false
+   },
+   "sub": "境内"
+  },
+  "博丽神社:境内:赛钱箱": {
+   "place": "博丽神社",
+   "state": {
+    "money": 120
+   },
+   "sub": "境内"
+  },
+  "博丽神社:廊下:供果": {
+   "place": "博丽神社",
+   "state": {
+    "left": 2
+   },
+   "sub": "廊下"
+  },
+  "博丽神社:廊下:矮桌": {
+   "place": "博丽神社",
+   "state": {
+    "clean": true
+   },
+   "sub": "廊下"
+  },
+  "博丽神社:廊下:茶壶": {
+   "place": "博丽神社",
+   "state": {
+    "hot": false,
+    "water": 0
+   },
+   "sub": "廊下"
+  },
+  "博丽神社:廊下:茶杯": {
+   "place": "博丽神社",
+   "state": {
+    "dirty": false,
+    "filled": 0
+   },
+   "sub": "廊下"
+  },
+  "博丽神社:廊下:酒坛": {
+   "place": "博丽神社",
+   "state": {
+    "remaining": 6
+   },
+   "sub": "廊下"
+  },
+  "命莲寺:墓地:墓碑": {
+   "place": "命莲寺",
+   "state": {},
+   "sub": "墓地"
+  },
+  "命莲寺:墓地:扫帚": {
+   "place": "命莲寺",
+   "state": {
+    "worn": 20
+   },
+   "sub": "墓地"
+  },
+  "命莲寺:本堂:蒲团": {
+   "place": "命莲寺",
+   "state": {},
+   "sub": "本堂"
+  },
+  "命莲寺:本堂:香炉": {
+   "place": "命莲寺",
+   "state": {
+    "lit": false
+   },
+   "sub": "本堂"
+  },
+  "命莲寺墓地:墓地:灯台": {
+   "place": "命莲寺墓地",
+   "state": {
+    "lit": true
+   },
+   "sub": "墓地"
+  },
+  "命莲寺墓地:墓地:矮桌": {
+   "place": "命莲寺墓地",
+   "state": {},
+   "sub": "墓地"
+  },
+  "命莲寺墓地:墓碑间:灯台": {
+   "place": "命莲寺墓地",
+   "state": {
+    "lit": true
+   },
+   "sub": "墓碑间"
+  },
+  "命莲寺墓地:墓碑间:矮桌": {
+   "place": "命莲寺墓地",
+   "state": {},
+   "sub": "墓碑间"
+  },
+  "地灵殿:回廊:灯台": {
+   "place": "地灵殿",
+   "state": {
+    "lit": true
+   },
+   "sub": "回廊"
+  },
+  "地灵殿:回廊:矮桌": {
+   "place": "地灵殿",
+   "state": {},
+   "sub": "回廊"
+  },
+  "地灵殿:殿内:火炉": {
+   "place": "地灵殿",
+   "state": {
+    "fuel": 20,
+    "lit": true
+   },
+   "sub": "殿内"
+  },
+  "地灵殿:殿内:石柱": {
+   "place": "地灵殿",
+   "state": {},
+   "sub": "殿内"
+  },
+  "天界:云上平台:云台": {
+   "place": "天界",
+   "state": {},
+   "sub": "云上平台"
+  },
+  "天界:云上平台:天界的桃树": {
+   "place": "天界",
+   "state": {
+    "fruit": 12
+   },
+   "sub": "云上平台"
+  },
+  "天界:天界庭院:树": {
+   "place": "天界",
+   "state": {},
+   "sub": "天界庭院"
+  },
+  "天界:天界庭院:石灯笼": {
+   "place": "天界",
+   "state": {
+    "lit": false
+   },
+   "sub": "天界庭院"
+  },
+  "太阳花田:小屋:灯台": {
+   "place": "太阳花田",
+   "state": {
+    "lit": true
+   },
+   "sub": "小屋"
+  },
+  "太阳花田:小屋:矮桌": {
+   "place": "太阳花田",
+   "state": {},
+   "sub": "小屋"
+  },
+  "太阳花田:花田:向日葵": {
+   "place": "太阳花田",
+   "state": {},
+   "sub": "花田"
+  },
+  "太阳花田:花田:蜂箱": {
+   "place": "太阳花田",
+   "state": {
+    "honey": 4
+   },
+   "sub": "花田"
+  },
+  "妖怪之山:山脚:石阶": {
+   "place": "妖怪之山",
+   "state": {},
+   "sub": "山脚"
+  },
+  "妖怪之山:山脚:鸟居": {
+   "place": "妖怪之山",
+   "state": {},
+   "sub": "山脚"
+  },
+  "妖怪之山:山道:树": {
+   "place": "妖怪之山",
+   "state": {},
+   "sub": "山道"
+  },
+  "妖怪之山:山道:石灯笼": {
+   "place": "妖怪之山",
+   "state": {
+    "lit": false
+   },
+   "sub": "山道"
+  },
+  "妖怪兽道:兽道:树": {
+   "place": "妖怪兽道",
+   "state": {},
+   "sub": "兽道"
+  },
+  "妖怪兽道:兽道:石灯笼": {
+   "place": "妖怪兽道",
+   "state": {
+    "lit": false
+   },
+   "sub": "兽道"
+  },
+  "妖怪兽道:岔路口:树": {
+   "place": "妖怪兽道",
+   "state": {},
+   "sub": "岔路口"
+  },
+  "妖怪兽道:岔路口:石灯笼": {
+   "place": "妖怪兽道",
+   "state": {
+    "lit": false
+   },
+   "sub": "岔路口"
+  },
+  "妖怪狸森林:林间:树": {
+   "place": "妖怪狸森林",
+   "state": {},
+   "sub": "林间"
+  },
+  "妖怪狸森林:林间:石灯笼": {
+   "place": "妖怪狸森林",
+   "state": {
+    "lit": false
+   },
+   "sub": "林间"
+  },
+  "妖怪狸森林:空地:树": {
+   "place": "妖怪狸森林",
+   "state": {},
+   "sub": "空地"
+  },
+  "妖怪狸森林:空地:石灯笼": {
+   "place": "妖怪狸森林",
+   "state": {
+    "lit": false
+   },
+   "sub": "空地"
+  },
+  "守矢神社:境内:注连绳": {
+   "place": "守矢神社",
+   "state": {},
+   "sub": "境内"
+  },
+  "守矢神社:境内:赛钱箱": {
+   "place": "守矢神社",
+   "state": {
+    "money": 40
+   },
+   "sub": "境内"
+  },
+  "守矢神社:大殿:神龛": {
+   "place": "守矢神社",
+   "state": {},
+   "sub": "大殿"
+  },
+  "守矢神社:大殿:酒坛": {
+   "place": "守矢神社",
+   "state": {
+    "remaining": 1
+   },
+   "sub": "大殿"
+  },
+  "寺子屋:廊下:灯台": {
+   "place": "寺子屋",
+   "state": {
+    "lit": true
+   },
+   "sub": "廊下"
+  },
+  "寺子屋:廊下:矮桌": {
+   "place": "寺子屋",
+   "state": {},
+   "sub": "廊下"
+  },
+  "寺子屋:教室:书架": {
+   "place": "寺子屋",
+   "state": {
+    "books": 40
+   },
+   "sub": "教室"
+  },
+  "寺子屋:教室:书桌": {
+   "place": "寺子屋",
+   "state": {
+    "books": 6
+   },
+   "sub": "教室"
+  },
+  "寺子屋:教室:黑板": {
+   "place": "寺子屋",
+   "state": {},
+   "sub": "教室"
+  },
+  "幻想乡上空:云海:树": {
+   "place": "幻想乡上空",
+   "state": {},
+   "sub": "云海"
+  },
+  "幻想乡上空:云海:石灯笼": {
+   "place": "幻想乡上空",
+   "state": {
+    "lit": false
+   },
+   "sub": "云海"
+  },
+  "幻想乡上空:高天:树": {
+   "place": "幻想乡上空",
+   "state": {},
+   "sub": "高天"
+  },
+  "幻想乡上空:高天:石灯笼": {
+   "place": "幻想乡上空",
+   "state": {
+    "lit": false
+   },
+   "sub": "高天"
+  },
+  "幻想风穴:洞内:树": {
+   "place": "幻想风穴",
+   "state": {},
+   "sub": "洞内"
+  },
+  "幻想风穴:洞内:石灯笼": {
+   "place": "幻想风穴",
+   "state": {
+    "lit": false
+   },
+   "sub": "洞内"
+  },
+  "幻想风穴:风穴口:树": {
+   "place": "幻想风穴",
+   "state": {},
+   "sub": "风穴口"
+  },
+  "幻想风穴:风穴口:石灯笼": {
+   "place": "幻想风穴",
+   "state": {
+    "lit": false
+   },
+   "sub": "风穴口"
+  },
+  "幽明结界:结界内:树": {
+   "place": "幽明结界",
+   "state": {},
+   "sub": "结界内"
+  },
+  "幽明结界:结界内:石灯笼": {
+   "place": "幽明结界",
+   "state": {
+    "lit": false
+   },
+   "sub": "结界内"
+  },
+  "幽明结界:结界口:树": {
+   "place": "幽明结界",
+   "state": {},
+   "sub": "结界口"
+  },
+  "幽明结界:结界口:石灯笼": {
+   "place": "幽明结界",
+   "state": {
+    "lit": false
+   },
+   "sub": "结界口"
+  },
+  "彼岸:河岸:树": {
+   "place": "彼岸",
+   "state": {},
+   "sub": "河岸"
+  },
+  "彼岸:河岸:石灯笼": {
+   "place": "彼岸",
+   "state": {
+    "lit": false
+   },
+   "sub": "河岸"
+  },
+  "彼岸:花海:树": {
+   "place": "彼岸",
+   "state": {},
+   "sub": "花海"
+  },
+  "彼岸:花海:石灯笼": {
+   "place": "彼岸",
+   "state": {
+    "lit": false
+   },
+   "sub": "花海"
+  },
+  "无名之丘:丘顶:树": {
+   "place": "无名之丘",
+   "state": {},
+   "sub": "丘顶"
+  },
+  "无名之丘:丘顶:石灯笼": {
+   "place": "无名之丘",
+   "state": {
+    "lit": false
+   },
+   "sub": "丘顶"
+  },
+  "无名之丘:花丛:树": {
+   "place": "无名之丘",
+   "state": {},
+   "sub": "花丛"
+  },
+  "无名之丘:花丛:石灯笼": {
+   "place": "无名之丘",
+   "state": {
+    "lit": false
+   },
+   "sub": "花丛"
+  },
+  "旧地狱:焦土:树": {
+   "place": "旧地狱",
+   "state": {},
+   "sub": "焦土"
+  },
+  "旧地狱:焦土:石灯笼": {
+   "place": "旧地狱",
+   "state": {
+    "lit": false
+   },
+   "sub": "焦土"
+  },
+  "旧地狱:街口:树": {
+   "place": "旧地狱",
+   "state": {},
+   "sub": "街口"
+  },
+  "旧地狱:街口:石灯笼": {
+   "place": "旧地狱",
+   "state": {
+    "lit": false
+   },
+   "sub": "街口"
+  },
+  "旧都:街道:灯笼": {
+   "place": "旧都",
+   "state": {
+    "lit": true
+   },
+   "sub": "街道"
+  },
+  "旧都:街道:石阶": {
+   "place": "旧都",
+   "state": {},
+   "sub": "街道"
+  },
+  "旧都:酒馆:矮桌": {
+   "place": "旧都",
+   "state": {},
+   "sub": "酒馆"
+  },
+  "旧都:酒馆:酒坛": {
+   "place": "旧都",
+   "state": {
+    "remaining": 5
+   },
+   "sub": "酒馆"
+  },
+  "月之都:宫殿外:灯台": {
+   "place": "月之都",
+   "state": {
+    "lit": true
+   },
+   "sub": "宫殿外"
+  },
+  "月之都:宫殿外:矮桌": {
+   "place": "月之都",
+   "state": {},
+   "sub": "宫殿外"
+  },
+  "月之都:月面:树": {
+   "place": "月之都",
+   "state": {},
+   "sub": "月面"
+  },
+  "月之都:月面:石灯笼": {
+   "place": "月之都",
+   "state": {
+    "lit": false
+   },
+   "sub": "月面"
+  },
+  "梦境世界:梦境:树": {
+   "place": "梦境世界",
+   "state": {},
+   "sub": "梦境"
+  },
+  "梦境世界:梦境:石灯笼": {
+   "place": "梦境世界",
+   "state": {
+    "lit": false
+   },
+   "sub": "梦境"
+  },
+  "梦境世界:梦的岔路:树": {
+   "place": "梦境世界",
+   "state": {},
+   "sub": "梦的岔路"
+  },
+  "梦境世界:梦的岔路:石灯笼": {
+   "place": "梦境世界",
+   "state": {
+    "lit": false
+   },
+   "sub": "梦的岔路"
+  },
+  "永远亭:庭院:灯台": {
+   "place": "永远亭",
+   "state": {
+    "lit": true
+   },
+   "sub": "庭院"
+  },
+  "永远亭:庭院:矮桌": {
+   "place": "永远亭",
+   "state": {},
+   "sub": "庭院"
+  },
+  "永远亭:病房:屏风": {
+   "place": "永远亭",
+   "state": {},
+   "sub": "病房"
+  },
+  "永远亭:病房:病床": {
+   "place": "永远亭",
+   "state": {
+    "occupied": false
+   },
+   "sub": "病房"
+  },
+  "永远亭:病房:药碗": {
+   "place": "永远亭",
+   "state": {},
+   "sub": "病房"
+  },
+  "永远亭:药房:药柜": {
+   "place": "永远亭",
+   "state": {
+    "meds": 80
+   },
+   "sub": "药房"
+  },
+  "永远亭:药房:药碾": {
+   "place": "永远亭",
+   "state": {},
+   "sub": "药房"
+  },
+  "永远亭:诊室:水盆": {
+   "place": "永远亭",
+   "state": {
+    "water": true
+   },
+   "sub": "诊室"
+  },
+  "永远亭:诊室:药柜": {
+   "place": "永远亭",
+   "state": {
+    "meds": 40
+   },
+   "sub": "诊室"
+  },
+  "永远亭:诊室:诊台": {
+   "place": "永远亭",
+   "state": {
+    "occupied": false
+   },
+   "sub": "诊室"
+  },
+  "玄武涧:岩上:树": {
+   "place": "玄武涧",
+   "state": {},
+   "sub": "岩上"
+  },
+  "玄武涧:岩上:石灯笼": {
+   "place": "玄武涧",
+   "state": {
+    "lit": false
+   },
+   "sub": "岩上"
+  },
+  "玄武涧:溪谷:树": {
+   "place": "玄武涧",
+   "state": {},
+   "sub": "溪谷"
+  },
+  "玄武涧:溪谷:石灯笼": {
+   "place": "玄武涧",
+   "state": {
+    "lit": false
+   },
+   "sub": "溪谷"
+  },
+  "玛格特洛依德邸:工房:人偶架": {
+   "place": "玛格特洛依德邸",
+   "state": {
+    "dolls": 6
+   },
+   "sub": "工房"
+  },
+  "玛格特洛依德邸:工房:工作台": {
+   "place": "玛格特洛依德邸",
+   "state": {
+    "books": 3
+   },
+   "sub": "工房"
+  },
+  "玛格特洛依德邸:里屋:灯台": {
+   "place": "玛格特洛依德邸",
+   "state": {
+    "lit": true
+   },
+   "sub": "里屋"
+  },
+  "玛格特洛依德邸:里屋:矮桌": {
+   "place": "玛格特洛依德邸",
+   "state": {},
+   "sub": "里屋"
+  },
+  "白玉楼:客厅:屏风": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "客厅"
+  },
+  "白玉楼:客厅:矮桌": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "客厅"
+  },
+  "白玉楼:客厅:茶具": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "客厅"
+  },
+  "白玉楼:庭院:樱花树": {
+   "place": "白玉楼",
+   "state": {
+    "bloom": true
+   },
+   "sub": "庭院"
+  },
+  "白玉楼:庭院:石碑": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "庭院"
+  },
+  "白玉楼:藏书房:书架": {
+   "place": "白玉楼",
+   "state": {
+    "books": 400
+   },
+   "sub": "藏书房"
+  },
+  "白玉楼:藏书房:书案": {
+   "place": "白玉楼",
+   "state": {
+    "books": 12
+   },
+   "sub": "藏书房"
+  },
+  "白玉楼:藏书房:墨砚": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "藏书房"
+  },
+  "白玉楼:走廊:树": {
+   "place": "白玉楼",
+   "state": {},
+   "sub": "走廊"
+  },
+  "白玉楼:走廊:石灯笼": {
+   "place": "白玉楼",
+   "state": {
+    "lit": false
+   },
+   "sub": "走廊"
+  },
+  "神灵庙:庭院:树": {
+   "place": "神灵庙",
+   "state": {},
+   "sub": "庭院"
+  },
+  "神灵庙:庭院:石灯笼": {
+   "place": "神灵庙",
+   "state": {
+    "lit": false
+   },
+   "sub": "庭院"
+  },
+  "神灵庙:本殿:灯台": {
+   "place": "神灵庙",
+   "state": {
+    "lit": true
+   },
+   "sub": "本殿"
+  },
+  "神灵庙:本殿:矮桌": {
+   "place": "神灵庙",
+   "state": {},
+   "sub": "本殿"
+  },
+  "稗田邸:书房:书架": {
+   "place": "稗田邸",
+   "state": {
+    "books": 80
+   },
+   "sub": "书房"
+  },
+  "稗田邸:书房:书案": {
+   "place": "稗田邸",
+   "state": {
+    "books": 12
+   },
+   "sub": "书房"
+  },
+  "稗田邸:书房:墨笔": {
+   "place": "稗田邸",
+   "state": {},
+   "sub": "书房"
+  },
+  "稗田邸:客厅:书架": {
+   "place": "稗田邸",
+   "state": {
+    "books": 60
+   },
+   "sub": "客厅"
+  },
+  "稗田邸:客厅:矮桌": {
+   "place": "稗田邸",
+   "state": {},
+   "sub": "客厅"
+  },
+  "稗田邸:客厅:茶具": {
+   "place": "稗田邸",
+   "state": {},
+   "sub": "客厅"
+  },
+  "稗田邸:庭院:庭木": {
+   "place": "稗田邸",
+   "state": {},
+   "sub": "庭院"
+  },
+  "稗田邸:庭院:石灯笼": {
+   "place": "稗田邸",
+   "state": {
+    "lit": false
+   },
+   "sub": "庭院"
+  },
+  "红魔馆:图书馆:书架": {
+   "place": "红魔馆",
+   "state": {
+    "books": 300
+   },
+   "sub": "图书馆"
+  },
+  "红魔馆:图书馆:书桌": {
+   "place": "红魔馆",
+   "state": {
+    "books": 20
+   },
+   "sub": "图书馆"
+  },
+  "红魔馆:图书馆:灯台": {
+   "place": "红魔馆",
+   "state": {
+    "lit": true
+   },
+   "sub": "图书馆"
+  },
+  "红魔馆:地下书库:封蜡书": {
+   "place": "红魔馆",
+   "state": {
+    "sealed": true
+   },
+   "sub": "地下书库"
+  },
+  "红魔馆:地下书库:旧书架": {
+   "place": "红魔馆",
+   "state": {
+    "books": 900
+   },
+   "sub": "地下书库"
+  },
+  "红魔馆:地下书库:禁书柜": {
+   "place": "红魔馆",
+   "state": {
+    "locked": true
+   },
+   "sub": "地下书库"
+  },
+  "红魔馆:地下室:石棺": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "地下室"
+  },
+  "红魔馆:地下室:酒坛": {
+   "place": "红魔馆",
+   "state": {
+    "remaining": 2
+   },
+   "sub": "地下室"
+  },
+  "红魔馆:大厅:吊灯": {
+   "place": "红魔馆",
+   "state": {
+    "lit": true
+   },
+   "sub": "大厅"
+  },
+  "红魔馆:大厅:肖像画": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "大厅"
+  },
+  "红魔馆:大厅:长桌": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "大厅"
+  },
+  "红魔馆:大小姐的卧室:大床": {
+   "place": "红魔馆",
+   "state": {
+    "occupied": false
+   },
+   "sub": "大小姐的卧室"
+  },
+  "红魔馆:大小姐的卧室:棺木": {
+   "place": "红魔馆",
+   "state": {
+    "lid": "half"
+   },
+   "sub": "大小姐的卧室"
+  },
+  "红魔馆:大小姐的卧室:镜子": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "大小姐的卧室"
+  },
+  "红魔馆:大门:门灯": {
+   "place": "红魔馆",
+   "state": {
+    "lit": true
+   },
+   "sub": "大门"
+  },
+  "红魔馆:大门:门环": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "大门"
+  },
+  "红魔馆:走廊:烛台": {
+   "place": "红魔馆",
+   "state": {
+    "lit": true
+   },
+   "sub": "走廊"
+  },
+  "红魔馆:走廊:画框": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "走廊"
+  },
+  "红魔馆:钟楼:大钟": {
+   "place": "红魔馆",
+   "state": {
+    "stopped": false
+   },
+   "sub": "钟楼"
+  },
+  "红魔馆:钟楼:铜齿轮": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "钟楼"
+  },
+  "红魔馆:门厅:挂钟": {
+   "place": "红魔馆",
+   "state": {
+    "stopped": true
+   },
+   "sub": "门厅"
+  },
+  "红魔馆:门厅:红毯": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "门厅"
+  },
+  "红魔馆:门厅:衣帽架": {
+   "place": "红魔馆",
+   "state": {},
+   "sub": "门厅"
+  },
+  "虹龙洞:洞内:树": {
+   "place": "虹龙洞",
+   "state": {},
+   "sub": "洞内"
+  },
+  "虹龙洞:洞内:石灯笼": {
+   "place": "虹龙洞",
+   "state": {
+    "lit": false
+   },
+   "sub": "洞内"
+  },
+  "虹龙洞:洞口:树": {
+   "place": "虹龙洞",
+   "state": {},
+   "sub": "洞口"
+  },
+  "虹龙洞:洞口:石灯笼": {
+   "place": "虹龙洞",
+   "state": {
+    "lit": false
+   },
+   "sub": "洞口"
+  },
+  "赛之河原:石堆:树": {
+   "place": "赛之河原",
+   "state": {},
+   "sub": "石堆"
+  },
+  "赛之河原:石堆:石灯笼": {
+   "place": "赛之河原",
+   "state": {
+    "lit": false
+   },
+   "sub": "石堆"
+  },
+  "赛之河原:石滩:树": {
+   "place": "赛之河原",
+   "state": {},
+   "sub": "石滩"
+  },
+  "赛之河原:石滩:石灯笼": {
+   "place": "赛之河原",
+   "state": {
+    "lit": false
+   },
+   "sub": "石滩"
+  },
+  "辉针城:城下:灯台": {
+   "place": "辉针城",
+   "state": {
+    "lit": true
+   },
+   "sub": "城下"
+  },
+  "辉针城:城下:矮桌": {
+   "place": "辉针城",
+   "state": {},
+   "sub": "城下"
+  },
+  "辉针城:城中:灯台": {
+   "place": "辉针城",
+   "state": {
+    "lit": true
+   },
+   "sub": "城中"
+  },
+  "辉针城:城中:矮桌": {
+   "place": "辉针城",
+   "state": {},
+   "sub": "城中"
+  },
+  "迷途竹林:竹屋:灯台": {
+   "place": "迷途竹林",
+   "state": {
+    "lit": true
+   },
+   "sub": "竹屋"
+  },
+  "迷途竹林:竹屋:矮桌": {
+   "place": "迷途竹林",
+   "state": {},
+   "sub": "竹屋"
+  },
+  "迷途竹林:竹林小径:树": {
+   "place": "迷途竹林",
+   "state": {},
+   "sub": "竹林小径"
+  },
+  "迷途竹林:竹林小径:石灯笼": {
+   "place": "迷途竹林",
+   "state": {
+    "lit": false
+   },
+   "sub": "竹林小径"
+  },
+  "铃奈庵:后屋:灯台": {
+   "place": "铃奈庵",
+   "state": {
+    "lit": true
+   },
+   "sub": "后屋"
+  },
+  "铃奈庵:后屋:矮桌": {
+   "place": "铃奈庵",
+   "state": {},
+   "sub": "后屋"
+  },
+  "铃奈庵:店内:书架": {
+   "place": "铃奈庵",
+   "state": {
+    "books": 120
+   },
+   "sub": "店内"
+  },
+  "铃奈庵:店内:柜台": {
+   "place": "铃奈庵",
+   "state": {
+    "open": true
+   },
+   "sub": "店内"
+  },
+  "铃奈庵:店内:灯台": {
+   "place": "铃奈庵",
+   "state": {
+    "lit": true
+   },
+   "sub": "店内"
+  },
+  "间歇泉:泉边:树": {
+   "place": "间歇泉",
+   "state": {},
+   "sub": "泉边"
+  },
+  "间歇泉:泉边:石灯笼": {
+   "place": "间歇泉",
+   "state": {
+    "lit": false
+   },
+   "sub": "泉边"
+  },
+  "间歇泉:温泉:树": {
+   "place": "间歇泉",
+   "state": {},
+   "sub": "温泉"
+  },
+  "间歇泉:温泉:石灯笼": {
+   "place": "间歇泉",
+   "state": {
+    "lit": false
+   },
+   "sub": "温泉"
+  },
+  "雾之湖:冰面:树": {
+   "place": "雾之湖",
+   "state": {},
+   "sub": "冰面"
+  },
+  "雾之湖:冰面:石灯笼": {
+   "place": "雾之湖",
+   "state": {
+    "lit": false
+   },
+   "sub": "冰面"
+  },
+  "雾之湖:湖畔:小船": {
+   "place": "雾之湖",
+   "state": {},
+   "sub": "湖畔"
+  },
+  "雾之湖:湖畔:芦苇": {
+   "place": "雾之湖",
+   "state": {},
+   "sub": "湖畔"
+  },
+  "雾雨邸:客厅:矮桌": {
+   "place": "雾雨邸",
+   "state": {},
+   "sub": "客厅"
+  },
+  "雾雨邸:客厅:魔法炉": {
+   "place": "雾雨邸",
+   "state": {
+    "fuel": 30,
+    "lit": true
+   },
+   "sub": "客厅"
+  },
+  "雾雨邸:房间:灯台": {
+   "place": "雾雨邸",
+   "state": {
+    "lit": true
+   },
+   "sub": "房间"
+  },
+  "雾雨邸:房间:矮桌": {
+   "place": "雾雨邸",
+   "state": {},
+   "sub": "房间"
+  },
+  "香霖堂:仓库:旧书堆": {
+   "place": "香霖堂",
+   "state": {
+    "books": 60
+   },
+   "sub": "仓库"
+  },
+  "香霖堂:仓库:木箱": {
+   "place": "香霖堂",
+   "state": {},
+   "sub": "仓库"
+  },
+  "香霖堂:店面:柜台": {
+   "place": "香霖堂",
+   "state": {
+    "open": true
+   },
+   "sub": "店面"
+  },
+  "香霖堂:店面:茶壶": {
+   "place": "香霖堂",
+   "state": {
+    "hot": false,
+    "water": 1
+   },
+   "sub": "店面"
+  },
+  "香霖堂:店面:货架": {
+   "place": "香霖堂",
+   "state": {
+    "books": 30
+   },
+   "sub": "店面"
+  },
+  "魔法森林:林间小路:树": {
+   "place": "魔法森林",
+   "state": {},
+   "sub": "林间小路"
+  },
+  "魔法森林:林间小路:蘑菇圈": {
+   "place": "魔法森林",
+   "state": {},
+   "sub": "林间小路"
+  },
+  "魔法森林:空地:树": {
+   "place": "魔法森林",
+   "state": {},
+   "sub": "空地"
+  },
+  "魔法森林:空地:石灯笼": {
+   "place": "魔法森林",
+   "state": {
+    "lit": false
+   },
+   "sub": "空地"
+  },
+  "魔界:入口:树": {
+   "place": "魔界",
+   "state": {},
+   "sub": "入口"
+  },
+  "魔界:入口:石灯笼": {
+   "place": "魔界",
+   "state": {
+    "lit": false
+   },
+   "sub": "入口"
+  },
+  "魔界:荒野:树": {
+   "place": "魔界",
+   "state": {},
+   "sub": "荒野"
+  },
+  "魔界:荒野:石灯笼": {
+   "place": "魔界",
+   "state": {
+    "lit": false
+   },
+   "sub": "荒野"
+  }
+ },
+ "pairs": {
+  "Reisen|克劳恩皮丝": 21,
+  "Reisen|八意永琳": 19,
+  "Reisen|哆来咪·苏伊特": 82,
+  "Reisen|嫦娥": 80,
+  "Reisen|清兰": 100,
+  "Reisen|稀神探女": 46,
+  "Reisen|纯狐": 42,
+  "Reisen|绵月丰姬": 65,
+  "Reisen|绵月依姬": 63,
+  "Reisen|蓬莱山辉夜": 20,
+  "Reisen|铃瑚": 97,
+  "丁礼田舞|三头慧之子": 2,
+  "丁礼田舞|丰聪耳神子": 2,
+  "丁礼田舞|二岩猯藏": 2,
+  "丁礼田舞|古明地恋": 2,
+  "丁礼田舞|古明地觉": 2,
+  "丁礼田舞|吉吊八千慧": 2,
+  "丁礼田舞|哆来咪·苏伊特": 2,
+  "丁礼田舞|埴安神袿姬": 2,
+  "丁礼田舞|大鲶鱼": 2,
+  "丁礼田舞|天弓千亦": 2,
+  "丁礼田舞|天火人血枪": 2,
+  "丁礼田舞|奥野田美宵": 2,
+  "丁礼田舞|娜兹玲": 2,
+  "丁礼田舞|宇佐见堇子": 2,
+  "丁礼田舞|封兽鵺": 2,
+  "丁礼田舞|小野塚小町": 2,
+  "丁礼田舞|尔子田里乃": 2,
+  "丁礼田舞|戎璎花": 2,
+  "丁礼田舞|摩多罗隐岐奈": 2,
+  "丁礼田舞|斯塔萨菲雅": 2,
+  "丁礼田舞|无名的读书妖怪": 2,
+  "丁礼田舞|日白残无": 2,
+  "丁礼田舞|本居小铃": 2,
+  "丁礼田舞|村纱水蜜": 2,
+  "丁礼田舞|杖刀偶磨弓": 2,
+  "丁礼田舞|桑尼米尔克": 2,
+  "丁礼田舞|梅蒂欣·梅兰可莉": 2,
+  "丁礼田舞|森近霖之助": 2,
+  "丁礼田舞|橙": 2,
+  "丁礼田舞|水桥帕露西": 2,
+  "丁礼田舞|永江衣玖": 2,
+  "丁礼田舞|河城荷取": 2,
+  "丁礼田舞|清兰": 2,
+  "丁礼田舞|渡里贝子": 2,
+  "丁礼田舞|火焰猫燐": 2,
+  "丁礼田舞|灵乌路空": 2,
+  "丁礼田舞|爱丽丝·玛格特洛依德": 2,
+  "丁礼田舞|爱塔妮缇拉尔瓦": 2,
+  "丁礼田舞|牛崎润美": 2,
+  "丁礼田舞|物部布都": 2,
+  "丁礼田舞|犬走椛": 2,
+  "丁礼田舞|玉造魅须丸": 2,
+  "丁礼田舞|磐永阿梨夜": 2,
+  "丁礼田舞|秦心": 2,
+  "丁礼田舞|维缦·浅间": 2,
+  "丁礼田舞|绵月丰姬": 2,
+  "丁礼田舞|苏我屠自古": 2,
+  "丁礼田舞|茨木华扇": 2,
+  "丁礼田舞|莉格露·奈特巴格": 2,
+  "丁礼田舞|莉莉霍瓦特": 2,
+  "丁礼田舞|菅牧典": 2,
+  "丁礼田舞|蕾拉·普莉兹姆利巴": 2,
+  "丁礼田舞|蕾蒂·霍瓦特洛克": 2,
+  "丁礼田舞|豫母都日狭美": 2,
+  "丁礼田舞|赤蛮奇": 2,
+  "丁礼田舞|赫卡提亚·拉碧斯拉祖利": 2,
+  "丁礼田舞|道神驯子": 2,
+  "丁礼田舞|铃瑚": 2,
+  "丁礼田舞|键山雏": 2,
+  "丁礼田舞|露娜切露德": 2,
+  "丁礼田舞|饕餮尤魔": 2,
+  "丁礼田舞|骊驹早鬼": 2,
+  "丁礼田舞|鬼人正邪": 2,
+  "三头慧之子|丰聪耳神子": 2,
+  "三头慧之子|二岩猯藏": 2,
+  "三头慧之子|古明地恋": 2,
+  "三头慧之子|古明地觉": 2,
+  "三头慧之子|吉吊八千慧": 2,
+  "三头慧之子|哆来咪·苏伊特": 2,
+  "三头慧之子|埴安神袿姬": 2,
+  "三头慧之子|大鲶鱼": 2,
+  "三头慧之子|天弓千亦": 2,
+  "三头慧之子|天火人血枪": 2,
+  "三头慧之子|奥野田美宵": 2,
+  "三头慧之子|娜兹玲": 2,
+  "三头慧之子|宇佐见堇子": 2,
+  "三头慧之子|封兽鵺": 2,
+  "三头慧之子|小野塚小町": 2,
+  "三头慧之子|尔子田里乃": 2,
+  "三头慧之子|戎璎花": 2,
+  "三头慧之子|摩多罗隐岐奈": 2,
+  "三头慧之子|斯塔萨菲雅": 2,
+  "三头慧之子|无名的读书妖怪": 2,
+  "三头慧之子|日白残无": 2,
+  "三头慧之子|本居小铃": 2,
+  "三头慧之子|村纱水蜜": 2,
+  "三头慧之子|杖刀偶磨弓": 2,
+  "三头慧之子|桑尼米尔克": 2,
+  "三头慧之子|梅蒂欣·梅兰可莉": 2,
+  "三头慧之子|森近霖之助": 2,
+  "三头慧之子|橙": 2,
+  "三头慧之子|水桥帕露西": 2,
+  "三头慧之子|永江衣玖": 2,
+  "三头慧之子|河城荷取": 2,
+  "三头慧之子|清兰": 2,
+  "三头慧之子|渡里贝子": 2,
+  "三头慧之子|火焰猫燐": 2,
+  "三头慧之子|灵乌路空": 2,
+  "三头慧之子|爱丽丝·玛格特洛依德": 2,
+  "三头慧之子|爱塔妮缇拉尔瓦": 2,
+  "三头慧之子|牛崎润美": 2,
+  "三头慧之子|物部布都": 2,
+  "三头慧之子|犬走椛": 2,
+  "三头慧之子|玉造魅须丸": 2,
+  "三头慧之子|磐永阿梨夜": 2,
+  "三头慧之子|秦心": 2,
+  "三头慧之子|维缦·浅间": 2,
+  "三头慧之子|绵月丰姬": 2,
+  "三头慧之子|苏我屠自古": 2,
+  "三头慧之子|茨木华扇": 2,
+  "三头慧之子|莉格露·奈特巴格": 2,
+  "三头慧之子|莉莉霍瓦特": 2,
+  "三头慧之子|菅牧典": 2,
+  "三头慧之子|蕾拉·普莉兹姆利巴": 2,
+  "三头慧之子|蕾蒂·霍瓦特洛克": 2,
+  "三头慧之子|豫母都日狭美": 2,
+  "三头慧之子|赤蛮奇": 2,
+  "三头慧之子|赫卡提亚·拉碧斯拉祖利": 2,
+  "三头慧之子|道神驯子": 2,
+  "三头慧之子|铃瑚": 2,
+  "三头慧之子|键山雏": 2,
+  "三头慧之子|露娜切露德": 2,
+  "三头慧之子|饕餮尤魔": 2,
+  "三头慧之子|骊驹早鬼": 2,
+  "三头慧之子|鬼人正邪": 2,
+  "上白泽慧音|东风谷早苗": 12,
+  "上白泽慧音|伊吹萃香": 12,
+  "上白泽慧音|博丽灵梦": 12,
+  "上白泽慧音|本居小铃": 12,
+  "上白泽慧音|稗田阿求": 40,
+  "上白泽慧音|藤原妹红": 37,
+  "东风谷早苗|八坂神奈子": 100,
+  "东风谷早苗|博丽灵梦": 12,
+  "东风谷早苗|洩矢诹访子": 37,
+  "丰聪耳神子|二岩猯藏": 2,
+  "丰聪耳神子|古明地恋": 2,
+  "丰聪耳神子|古明地觉": 2,
+  "丰聪耳神子|吉吊八千慧": 2,
+  "丰聪耳神子|哆来咪·苏伊特": 2,
+  "丰聪耳神子|埴安神袿姬": 2,
+  "丰聪耳神子|大鲶鱼": 2,
+  "丰聪耳神子|天弓千亦": 2,
+  "丰聪耳神子|天火人血枪": 2,
+  "丰聪耳神子|奥野田美宵": 2,
+  "丰聪耳神子|娜兹玲": 2,
+  "丰聪耳神子|宇佐见堇子": 2,
+  "丰聪耳神子|封兽鵺": 2,
+  "丰聪耳神子|小野塚小町": 2,
+  "丰聪耳神子|尔子田里乃": 2,
+  "丰聪耳神子|戎璎花": 2,
+  "丰聪耳神子|摩多罗隐岐奈": 2,
+  "丰聪耳神子|斯塔萨菲雅": 2,
+  "丰聪耳神子|无名的读书妖怪": 2,
+  "丰聪耳神子|日白残无": 2,
+  "丰聪耳神子|本居小铃": 2,
+  "丰聪耳神子|村纱水蜜": 2,
+  "丰聪耳神子|杖刀偶磨弓": 2,
+  "丰聪耳神子|桑尼米尔克": 2,
+  "丰聪耳神子|梅蒂欣·梅兰可莉": 2,
+  "丰聪耳神子|森近霖之助": 2,
+  "丰聪耳神子|橙": 2,
+  "丰聪耳神子|水桥帕露西": 2,
+  "丰聪耳神子|永江衣玖": 2,
+  "丰聪耳神子|河城荷取": 2,
+  "丰聪耳神子|清兰": 2,
+  "丰聪耳神子|渡里贝子": 2,
+  "丰聪耳神子|火焰猫燐": 2,
+  "丰聪耳神子|灵乌路空": 2,
+  "丰聪耳神子|爱丽丝·玛格特洛依德": 2,
+  "丰聪耳神子|爱塔妮缇拉尔瓦": 2,
+  "丰聪耳神子|牛崎润美": 2,
+  "丰聪耳神子|物部布都": 2,
+  "丰聪耳神子|犬走椛": 2,
+  "丰聪耳神子|玉造魅须丸": 2,
+  "丰聪耳神子|磐永阿梨夜": 2,
+  "丰聪耳神子|秦心": 2,
+  "丰聪耳神子|维缦·浅间": 2,
+  "丰聪耳神子|绵月丰姬": 2,
+  "丰聪耳神子|苏我屠自古": 2,
+  "丰聪耳神子|茨木华扇": 2,
+  "丰聪耳神子|莉格露·奈特巴格": 2,
+  "丰聪耳神子|莉莉霍瓦特": 2,
+  "丰聪耳神子|菅牧典": 2,
+  "丰聪耳神子|蕾拉·普莉兹姆利巴": 2,
+  "丰聪耳神子|蕾蒂·霍瓦特洛克": 2,
+  "丰聪耳神子|豫母都日狭美": 2,
+  "丰聪耳神子|赤蛮奇": 2,
+  "丰聪耳神子|赫卡提亚·拉碧斯拉祖利": 2,
+  "丰聪耳神子|道神驯子": 2,
+  "丰聪耳神子|铃瑚": 2,
+  "丰聪耳神子|键山雏": 2,
+  "丰聪耳神子|露娜切露德": 2,
+  "丰聪耳神子|饕餮尤魔": 2,
+  "丰聪耳神子|骊驹早鬼": 2,
+  "丰聪耳神子|鬼人正邪": 2,
+  "九十九八桥|九十九弁弁": 86,
+  "九十九八桥|堀川雷鼓": 96,
+  "九十九弁弁|堀川雷鼓": 100,
+  "二岩猯藏|古明地恋": 2,
+  "二岩猯藏|古明地觉": 2,
+  "二岩猯藏|吉吊八千慧": 2,
+  "二岩猯藏|哆来咪·苏伊特": 2,
+  "二岩猯藏|埴安神袿姬": 2,
+  "二岩猯藏|大鲶鱼": 2,
+  "二岩猯藏|天弓千亦": 2,
+  "二岩猯藏|天火人血枪": 2,
+  "二岩猯藏|奥野田美宵": 2,
+  "二岩猯藏|娜兹玲": 2,
+  "二岩猯藏|宇佐见堇子": 2,
+  "二岩猯藏|封兽鵺": 2,
+  "二岩猯藏|小野塚小町": 2,
+  "二岩猯藏|尔子田里乃": 2,
+  "二岩猯藏|戎璎花": 2,
+  "二岩猯藏|摩多罗隐岐奈": 2,
+  "二岩猯藏|斯塔萨菲雅": 2,
+  "二岩猯藏|无名的读书妖怪": 2,
+  "二岩猯藏|日白残无": 2,
+  "二岩猯藏|本居小铃": 2,
+  "二岩猯藏|村纱水蜜": 2,
+  "二岩猯藏|杖刀偶磨弓": 2,
+  "二岩猯藏|桑尼米尔克": 2,
+  "二岩猯藏|梅蒂欣·梅兰可莉": 2,
+  "二岩猯藏|森近霖之助": 2,
+  "二岩猯藏|橙": 2,
+  "二岩猯藏|水桥帕露西": 2,
+  "二岩猯藏|永江衣玖": 2,
+  "二岩猯藏|河城荷取": 2,
+  "二岩猯藏|清兰": 2,
+  "二岩猯藏|渡里贝子": 2,
+  "二岩猯藏|火焰猫燐": 2,
+  "二岩猯藏|灵乌路空": 2,
+  "二岩猯藏|爱丽丝·玛格特洛依德": 2,
+  "二岩猯藏|爱塔妮缇拉尔瓦": 2,
+  "二岩猯藏|牛崎润美": 2,
+  "二岩猯藏|物部布都": 2,
+  "二岩猯藏|犬走椛": 2,
+  "二岩猯藏|玉造魅须丸": 2,
+  "二岩猯藏|磐永阿梨夜": 2,
+  "二岩猯藏|秦心": 2,
+  "二岩猯藏|维缦·浅间": 2,
+  "二岩猯藏|绵月丰姬": 2,
+  "二岩猯藏|苏我屠自古": 2,
+  "二岩猯藏|茨木华扇": 2,
+  "二岩猯藏|莉格露·奈特巴格": 2,
+  "二岩猯藏|莉莉霍瓦特": 2,
+  "二岩猯藏|菅牧典": 2,
+  "二岩猯藏|蕾拉·普莉兹姆利巴": 2,
+  "二岩猯藏|蕾蒂·霍瓦特洛克": 2,
+  "二岩猯藏|豫母都日狭美": 2,
+  "二岩猯藏|赤蛮奇": 2,
+  "二岩猯藏|赫卡提亚·拉碧斯拉祖利": 2,
+  "二岩猯藏|道神驯子": 2,
+  "二岩猯藏|铃瑚": 2,
+  "二岩猯藏|键山雏": 2,
+  "二岩猯藏|露娜切露德": 2,
+  "二岩猯藏|饕餮尤魔": 2,
+  "二岩猯藏|骊驹早鬼": 2,
+  "二岩猯藏|鬼人正邪": 2,
+  "云居一轮|依神女苑": 81,
+  "云居一轮|圣白莲": 81,
+  "云居一轮|多多良小伞": 85,
+  "云居一轮|宫古芳香": 77,
+  "云居一轮|寅丸星": 88,
+  "云居一轮|幽谷响子": 92,
+  "云居一轮|霍青娥": 100,
+  "今泉影狼|八意永琳": 70,
+  "今泉影狼|因幡天为": 99,
+  "今泉影狼|蓬莱山辉夜": 100,
+  "今泉影狼|藤原妹红": 14,
+  "伊吹萃香|八云紫": 21,
+  "伊吹萃香|博丽灵梦": 12,
+  "伊吹萃香|魂魄妖梦": 12,
+  "依神女苑|圣白莲": 61,
+  "依神女苑|多多良小伞": 51,
+  "依神女苑|宫古芳香": 72,
+  "依神女苑|寅丸星": 77,
+  "依神女苑|幽谷响子": 56,
+  "依神女苑|霍青娥": 78,
+  "依神紫苑|克劳恩皮丝": 89,
+  "依神紫苑|博丽灵梦": 12,
+  "依神紫苑|大鲶鱼": 61,
+  "依神紫苑|奥野田美宵": 61,
+  "依神紫苑|宫出口瑞灵": 25,
+  "依神紫苑|少名针妙丸": 92,
+  "依神紫苑|茨木华扇": 70,
+  "依神紫苑|高丽野阿吽": 100,
+  "克劳恩皮丝|八意永琳": 21,
+  "克劳恩皮丝|博丽灵梦": 8,
+  "克劳恩皮丝|哆来咪·苏伊特": 30,
+  "克劳恩皮丝|嫦娥": 20,
+  "克劳恩皮丝|宫出口瑞灵": 38,
+  "克劳恩皮丝|少名针妙丸": 64,
+  "克劳恩皮丝|清兰": 23,
+  "克劳恩皮丝|稀神探女": 23,
+  "克劳恩皮丝|纯狐": 20,
+  "克劳恩皮丝|绵月丰姬": 24,
+  "克劳恩皮丝|绵月依姬": 18,
+  "克劳恩皮丝|蓬莱山辉夜": 21,
+  "克劳恩皮丝|铃瑚": 21,
+  "克劳恩皮丝|高丽野阿吽": 60,
+  "八云紫|八云蓝": 72,
+  "八云紫|博丽灵梦": -15,
+  "八云紫|西行寺幽幽子": 38,
+  "八云紫|魂魄妖梦": 13,
+  "八云蓝|博丽灵梦": -15,
+  "八云蓝|梅露兰·普莉兹姆利巴": 89,
+  "八云蓝|橙": 37,
+  "八云蓝|莉莉卡·普莉兹姆利巴": 97,
+  "八云蓝|露娜萨·普莉兹姆利巴": 91,
+  "八坂神奈子|洩矢诹访子": 32,
+  "八意永琳|哆来咪·苏伊特": 20,
+  "八意永琳|因幡天为": 75,
+  "八意永琳|嫦娥": 16,
+  "八意永琳|清兰": 23,
+  "八意永琳|稀神探女": 18,
+  "八意永琳|纯狐": 16,
+  "八意永琳|绵月丰姬": 26,
+  "八意永琳|绵月依姬": 20,
+  "八意永琳|蓬莱山辉夜": 100,
+  "八意永琳|藤原妹红": 19,
+  "八意永琳|铃仙·优昙华院·因幡": 33,
+  "八意永琳|铃瑚": 21,
+  "十六夜咲夜|博丽灵梦": 12,
+  "十六夜咲夜|小恶魔": 68,
+  "十六夜咲夜|帕秋莉·诺蕾姬": 100,
+  "十六夜咲夜|红美铃": 100,
+  "十六夜咲夜|芙兰朵露·斯卡蕾特": 53,
+  "十六夜咲夜|蕾米莉亚·斯卡蕾特": 100,
+  "十六夜咲夜|雾雨魔理沙": -15,
+  "博丽灵梦|古明地觉": 12,
+  "博丽灵梦|大鲶鱼": 12,
+  "博丽灵梦|奥野田美宵": 12,
+  "博丽灵梦|宫出口瑞灵": 8,
+  "博丽灵梦|射命丸文": -15,
+  "博丽灵梦|少名针妙丸": 8,
+  "博丽灵梦|本居小铃": 12,
+  "博丽灵梦|橙": 12,
+  "博丽灵梦|琪露诺": 12,
+  "博丽灵梦|稗田阿求": 12,
+  "博丽灵梦|米斯蒂娅·萝蕾拉": 12,
+  "博丽灵梦|茨木华扇": 12,
+  "博丽灵梦|蕾米莉亚·斯卡蕾特": -15,
+  "博丽灵梦|雾雨魔理沙": 30,
+  "博丽灵梦|露米娅": 12,
+  "博丽灵梦|高丽野阿吽": 8,
+  "古明地恋|古明地觉": 56,
+  "古明地恋|吉吊八千慧": 2,
+  "古明地恋|哆来咪·苏伊特": 2,
+  "古明地恋|埴安神袿姬": 2,
+  "古明地恋|大鲶鱼": 2,
+  "古明地恋|天弓千亦": 2,
+  "古明地恋|天火人血枪": 2,
+  "古明地恋|奥野田美宵": 2,
+  "古明地恋|娜兹玲": 2,
+  "古明地恋|宇佐见堇子": 2,
+  "古明地恋|封兽鵺": 2,
+  "古明地恋|小野塚小町": 2,
+  "古明地恋|尔子田里乃": 2,
+  "古明地恋|戎璎花": 2,
+  "古明地恋|摩多罗隐岐奈": 2,
+  "古明地恋|斯塔萨菲雅": 2,
+  "古明地恋|无名的读书妖怪": 2,
+  "古明地恋|日白残无": 2,
+  "古明地恋|本居小铃": 2,
+  "古明地恋|村纱水蜜": 2,
+  "古明地恋|杖刀偶磨弓": 2,
+  "古明地恋|桑尼米尔克": 2,
+  "古明地恋|梅蒂欣·梅兰可莉": 2,
+  "古明地恋|森近霖之助": 2,
+  "古明地恋|橙": 2,
+  "古明地恋|水桥帕露西": 2,
+  "古明地恋|永江衣玖": 2,
+  "古明地恋|河城荷取": 2,
+  "古明地恋|清兰": 2,
+  "古明地恋|渡里贝子": 2,
+  "古明地恋|火焰猫燐": 2,
+  "古明地恋|灵乌路空": 2,
+  "古明地恋|爱丽丝·玛格特洛依德": 2,
+  "古明地恋|爱塔妮缇拉尔瓦": 2,
+  "古明地恋|牛崎润美": 2,
+  "古明地恋|物部布都": 2,
+  "古明地恋|犬走椛": 2,
+  "古明地恋|玉造魅须丸": 2,
+  "古明地恋|磐永阿梨夜": 2,
+  "古明地恋|秦心": 2,
+  "古明地恋|维缦·浅间": 2,
+  "古明地恋|绵月丰姬": 2,
+  "古明地恋|苏我屠自古": 2,
+  "古明地恋|茨木华扇": 2,
+  "古明地恋|莉格露·奈特巴格": 2,
+  "古明地恋|莉莉霍瓦特": 2,
+  "古明地恋|菅牧典": 2,
+  "古明地恋|蕾拉·普莉兹姆利巴": 2,
+  "古明地恋|蕾蒂·霍瓦特洛克": 2,
+  "古明地恋|豫母都日狭美": 2,
+  "古明地恋|赤蛮奇": 2,
+  "古明地恋|赫卡提亚·拉碧斯拉祖利": 2,
+  "古明地恋|道神驯子": 2,
+  "古明地恋|铃瑚": 2,
+  "古明地恋|键山雏": 2,
+  "古明地恋|露娜切露德": 2,
+  "古明地恋|饕餮尤魔": 2,
+  "古明地恋|骊驹早鬼": 2,
+  "古明地恋|鬼人正邪": 2,
+  "古明地觉|吉吊八千慧": 2,
+  "古明地觉|哆来咪·苏伊特": 2,
+  "古明地觉|埴安神袿姬": 2,
+  "古明地觉|大鲶鱼": 2,
+  "古明地觉|天弓千亦": 2,
+  "古明地觉|天火人血枪": 2,
+  "古明地觉|奥野田美宵": 2,
+  "古明地觉|娜兹玲": 2,
+  "古明地觉|宇佐见堇子": 2,
+  "古明地觉|封兽鵺": 2,
+  "古明地觉|小野塚小町": 2,
+  "古明地觉|尔子田里乃": 2,
+  "古明地觉|戎璎花": 2,
+  "古明地觉|摩多罗隐岐奈": 2,
+  "古明地觉|斯塔萨菲雅": 2,
+  "古明地觉|无名的读书妖怪": 2,
+  "古明地觉|日白残无": 2,
+  "古明地觉|本居小铃": 2,
+  "古明地觉|村纱水蜜": 2,
+  "古明地觉|杖刀偶磨弓": 2,
+  "古明地觉|桑尼米尔克": 2,
+  "古明地觉|梅蒂欣·梅兰可莉": 2,
+  "古明地觉|森近霖之助": 2,
+  "古明地觉|橙": 2,
+  "古明地觉|水桥帕露西": 2,
+  "古明地觉|永江衣玖": 2,
+  "古明地觉|河城荷取": 2,
+  "古明地觉|清兰": 2,
+  "古明地觉|渡里贝子": 2,
+  "古明地觉|火焰猫燐": 60,
+  "古明地觉|灵乌路空": 57,
+  "古明地觉|爱丽丝·玛格特洛依德": 2,
+  "古明地觉|爱塔妮缇拉尔瓦": 2,
+  "古明地觉|牛崎润美": 2,
+  "古明地觉|物部布都": 2,
+  "古明地觉|犬走椛": 2,
+  "古明地觉|玉造魅须丸": 2,
+  "古明地觉|磐永阿梨夜": 2,
+  "古明地觉|秦心": 2,
+  "古明地觉|维缦·浅间": 2,
+  "古明地觉|绵月丰姬": 2,
+  "古明地觉|苏我屠自古": 2,
+  "古明地觉|茨木华扇": 2,
+  "古明地觉|莉格露·奈特巴格": 2,
+  "古明地觉|莉莉霍瓦特": 2,
+  "古明地觉|菅牧典": 2,
+  "古明地觉|蕾拉·普莉兹姆利巴": 2,
+  "古明地觉|蕾蒂·霍瓦特洛克": 2,
+  "古明地觉|豫母都日狭美": 2,
+  "古明地觉|赤蛮奇": 2,
+  "古明地觉|赫卡提亚·拉碧斯拉祖利": 2,
+  "古明地觉|道神驯子": 2,
+  "古明地觉|铃瑚": 2,
+  "古明地觉|键山雏": 2,
+  "古明地觉|露娜切露德": 2,
+  "古明地觉|饕餮尤魔": 2,
+  "古明地觉|骊驹早鬼": 2,
+  "古明地觉|鬼人正邪": 2,
+  "吉吊八千慧|哆来咪·苏伊特": 2,
+  "吉吊八千慧|埴安神袿姬": 2,
+  "吉吊八千慧|大鲶鱼": 2,
+  "吉吊八千慧|天弓千亦": 2,
+  "吉吊八千慧|天火人血枪": 2,
+  "吉吊八千慧|奥野田美宵": 2,
+  "吉吊八千慧|娜兹玲": 2,
+  "吉吊八千慧|宇佐见堇子": 2,
+  "吉吊八千慧|封兽鵺": 2,
+  "吉吊八千慧|小野塚小町": 2,
+  "吉吊八千慧|尔子田里乃": 2,
+  "吉吊八千慧|戎璎花": 2,
+  "吉吊八千慧|摩多罗隐岐奈": 2,
+  "吉吊八千慧|斯塔萨菲雅": 2,
+  "吉吊八千慧|无名的读书妖怪": 2,
+  "吉吊八千慧|日白残无": 2,
+  "吉吊八千慧|本居小铃": 2,
+  "吉吊八千慧|村纱水蜜": 2,
+  "吉吊八千慧|杖刀偶磨弓": 2,
+  "吉吊八千慧|桑尼米尔克": 2,
+  "吉吊八千慧|梅蒂欣·梅兰可莉": 2,
+  "吉吊八千慧|森近霖之助": 2,
+  "吉吊八千慧|橙": 2,
+  "吉吊八千慧|水桥帕露西": 2,
+  "吉吊八千慧|永江衣玖": 2,
+  "吉吊八千慧|河城荷取": 2,
+  "吉吊八千慧|清兰": 2,
+  "吉吊八千慧|渡里贝子": 2,
+  "吉吊八千慧|火焰猫燐": 2,
+  "吉吊八千慧|灵乌路空": 2,
+  "吉吊八千慧|爱丽丝·玛格特洛依德": 2,
+  "吉吊八千慧|爱塔妮缇拉尔瓦": 2,
+  "吉吊八千慧|牛崎润美": 2,
+  "吉吊八千慧|物部布都": 2,
+  "吉吊八千慧|犬走椛": 2,
+  "吉吊八千慧|玉造魅须丸": 2,
+  "吉吊八千慧|磐永阿梨夜": 2,
+  "吉吊八千慧|秦心": 2,
+  "吉吊八千慧|维缦·浅间": 2,
+  "吉吊八千慧|绵月丰姬": 2,
+  "吉吊八千慧|苏我屠自古": 2,
+  "吉吊八千慧|茨木华扇": 2,
+  "吉吊八千慧|莉格露·奈特巴格": 2,
+  "吉吊八千慧|莉莉霍瓦特": 2,
+  "吉吊八千慧|菅牧典": 2,
+  "吉吊八千慧|蕾拉·普莉兹姆利巴": 2,
+  "吉吊八千慧|蕾蒂·霍瓦特洛克": 2,
+  "吉吊八千慧|豫母都日狭美": 2,
+  "吉吊八千慧|赤蛮奇": 2,
+  "吉吊八千慧|赫卡提亚·拉碧斯拉祖利": 2,
+  "吉吊八千慧|道神驯子": 2,
+  "吉吊八千慧|铃瑚": 2,
+  "吉吊八千慧|键山雏": 2,
+  "吉吊八千慧|露娜切露德": 2,
+  "吉吊八千慧|饕餮尤魔": 2,
+  "吉吊八千慧|骊驹早鬼": 2,
+  "吉吊八千慧|鬼人正邪": 2,
+  "哆来咪·苏伊特|埴安神袿姬": 2,
+  "哆来咪·苏伊特|大鲶鱼": 2,
+  "哆来咪·苏伊特|天弓千亦": 2,
+  "哆来咪·苏伊特|天火人血枪": 2,
+  "哆来咪·苏伊特|奥野田美宵": 2,
+  "哆来咪·苏伊特|娜兹玲": 2,
+  "哆来咪·苏伊特|嫦娥": 99,
+  "哆来咪·苏伊特|宇佐见堇子": 2,
+  "哆来咪·苏伊特|封兽鵺": 2,
+  "哆来咪·苏伊特|小野塚小町": 2,
+  "哆来咪·苏伊特|尔子田里乃": 2,
+  "哆来咪·苏伊特|戎璎花": 2,
+  "哆来咪·苏伊特|摩多罗隐岐奈": 2,
+  "哆来咪·苏伊特|斯塔萨菲雅": 2,
+  "哆来咪·苏伊特|无名的读书妖怪": 2,
+  "哆来咪·苏伊特|日白残无": 2,
+  "哆来咪·苏伊特|本居小铃": 2,
+  "哆来咪·苏伊特|村纱水蜜": 2,
+  "哆来咪·苏伊特|杖刀偶磨弓": 2,
+  "哆来咪·苏伊特|桑尼米尔克": 2,
+  "哆来咪·苏伊特|梅蒂欣·梅兰可莉": 2,
+  "哆来咪·苏伊特|森近霖之助": 2,
+  "哆来咪·苏伊特|橙": 2,
+  "哆来咪·苏伊特|水桥帕露西": 2,
+  "哆来咪·苏伊特|永江衣玖": 2,
+  "哆来咪·苏伊特|河城荷取": 2,
+  "哆来咪·苏伊特|清兰": 100,
+  "哆来咪·苏伊特|渡里贝子": 2,
+  "哆来咪·苏伊特|火焰猫燐": 2,
+  "哆来咪·苏伊特|灵乌路空": 2,
+  "哆来咪·苏伊特|爱丽丝·玛格特洛依德": 2,
+  "哆来咪·苏伊特|爱塔妮缇拉尔瓦": 2,
+  "哆来咪·苏伊特|牛崎润美": 2,
+  "哆来咪·苏伊特|物部布都": 2,
+  "哆来咪·苏伊特|犬走椛": 2,
+  "哆来咪·苏伊特|玉造魅须丸": 2,
+  "哆来咪·苏伊特|磐永阿梨夜": 2,
+  "哆来咪·苏伊特|秦心": 2,
+  "哆来咪·苏伊特|稀神探女": 63,
+  "哆来咪·苏伊特|纯狐": 46,
+  "哆来咪·苏伊特|维缦·浅间": 2,
+  "哆来咪·苏伊特|绵月丰姬": 83,
+  "哆来咪·苏伊特|绵月依姬": 56,
+  "哆来咪·苏伊特|苏我屠自古": 2,
+  "哆来咪·苏伊特|茨木华扇": 2,
+  "哆来咪·苏伊特|莉格露·奈特巴格": 2,
+  "哆来咪·苏伊特|莉莉霍瓦特": 2,
+  "哆来咪·苏伊特|菅牧典": 2,
+  "哆来咪·苏伊特|蓬莱山辉夜": 25,
+  "哆来咪·苏伊特|蕾拉·普莉兹姆利巴": 2,
+  "哆来咪·苏伊特|蕾蒂·霍瓦特洛克": 2,
+  "哆来咪·苏伊特|豫母都日狭美": 2,
+  "哆来咪·苏伊特|赤蛮奇": 2,
+  "哆来咪·苏伊特|赫卡提亚·拉碧斯拉祖利": 2,
+  "哆来咪·苏伊特|道神驯子": 2,
+  "哆来咪·苏伊特|铃瑚": 100,
+  "哆来咪·苏伊特|键山雏": 2,
+  "哆来咪·苏伊特|露娜切露德": 2,
+  "哆来咪·苏伊特|饕餮尤魔": 2,
+  "哆来咪·苏伊特|骊驹早鬼": 2,
+  "哆来咪·苏伊特|鬼人正邪": 2,
+  "因幡天为|蓬莱山辉夜": 85,
+  "因幡天为|藤原妹红": 19,
+  "圣白莲|多多良小伞": 63,
+  "圣白莲|宫古芳香": 88,
+  "圣白莲|寅丸星": 64,
+  "圣白莲|幽谷响子": 60,
+  "圣白莲|霍青娥": 65,
+  "埴安神袿姬|大鲶鱼": 2,
+  "埴安神袿姬|天弓千亦": 2,
+  "埴安神袿姬|天火人血枪": 2,
+  "埴安神袿姬|奥野田美宵": 2,
+  "埴安神袿姬|娜兹玲": 2,
+  "埴安神袿姬|宇佐见堇子": 2,
+  "埴安神袿姬|封兽鵺": 2,
+  "埴安神袿姬|小野塚小町": 2,
+  "埴安神袿姬|尔子田里乃": 2,
+  "埴安神袿姬|戎璎花": 2,
+  "埴安神袿姬|摩多罗隐岐奈": 2,
+  "埴安神袿姬|斯塔萨菲雅": 2,
+  "埴安神袿姬|无名的读书妖怪": 2,
+  "埴安神袿姬|日白残无": 2,
+  "埴安神袿姬|本居小铃": 2,
+  "埴安神袿姬|村纱水蜜": 2,
+  "埴安神袿姬|杖刀偶磨弓": 2,
+  "埴安神袿姬|桑尼米尔克": 2,
+  "埴安神袿姬|梅蒂欣·梅兰可莉": 2,
+  "埴安神袿姬|森近霖之助": 2,
+  "埴安神袿姬|橙": 2,
+  "埴安神袿姬|水桥帕露西": 2,
+  "埴安神袿姬|永江衣玖": 2,
+  "埴安神袿姬|河城荷取": 2,
+  "埴安神袿姬|清兰": 2,
+  "埴安神袿姬|渡里贝子": 2,
+  "埴安神袿姬|火焰猫燐": 2,
+  "埴安神袿姬|灵乌路空": 2,
+  "埴安神袿姬|爱丽丝·玛格特洛依德": 2,
+  "埴安神袿姬|爱塔妮缇拉尔瓦": 2,
+  "埴安神袿姬|牛崎润美": 2,
+  "埴安神袿姬|物部布都": 2,
+  "埴安神袿姬|犬走椛": 2,
+  "埴安神袿姬|玉造魅须丸": 2,
+  "埴安神袿姬|磐永阿梨夜": 2,
+  "埴安神袿姬|秦心": 2,
+  "埴安神袿姬|维缦·浅间": 2,
+  "埴安神袿姬|绵月丰姬": 2,
+  "埴安神袿姬|苏我屠自古": 2,
+  "埴安神袿姬|茨木华扇": 2,
+  "埴安神袿姬|莉格露·奈特巴格": 2,
+  "埴安神袿姬|莉莉霍瓦特": 2,
+  "埴安神袿姬|菅牧典": 2,
+  "埴安神袿姬|蕾拉·普莉兹姆利巴": 2,
+  "埴安神袿姬|蕾蒂·霍瓦特洛克": 2,
+  "埴安神袿姬|豫母都日狭美": 2,
+  "埴安神袿姬|赤蛮奇": 2,
+  "埴安神袿姬|赫卡提亚·拉碧斯拉祖利": 2,
+  "埴安神袿姬|道神驯子": 2,
+  "埴安神袿姬|铃瑚": 2,
+  "埴安神袿姬|键山雏": 2,
+  "埴安神袿姬|露娜切露德": 2,
+  "埴安神袿姬|饕餮尤魔": 2,
+  "埴安神袿姬|骊驹早鬼": 2,
+  "埴安神袿姬|鬼人正邪": 2,
+  "多多良小伞|宫古芳香": 52,
+  "多多良小伞|寅丸星": 76,
+  "多多良小伞|幽谷响子": 84,
+  "多多良小伞|霍青娥": 62,
+  "大妖精|琪露诺": 85,
+  "大妖精|若鹭姬": 22,
+  "大鲶鱼|天弓千亦": 2,
+  "大鲶鱼|天火人血枪": 2,
+  "大鲶鱼|奥野田美宵": 100,
+  "大鲶鱼|娜兹玲": 2,
+  "大鲶鱼|宇佐见堇子": 2,
+  "大鲶鱼|封兽鵺": 2,
+  "大鲶鱼|小野塚小町": 2,
+  "大鲶鱼|少名针妙丸": 59,
+  "大鲶鱼|尔子田里乃": 2,
+  "大鲶鱼|戎璎花": 2,
+  "大鲶鱼|摩多罗隐岐奈": 2,
+  "大鲶鱼|斯塔萨菲雅": 2,
+  "大鲶鱼|无名的读书妖怪": 2,
+  "大鲶鱼|日白残无": 2,
+  "大鲶鱼|本居小铃": 2,
+  "大鲶鱼|村纱水蜜": 2,
+  "大鲶鱼|杖刀偶磨弓": 2,
+  "大鲶鱼|桑尼米尔克": 2,
+  "大鲶鱼|梅蒂欣·梅兰可莉": 2,
+  "大鲶鱼|森近霖之助": 2,
+  "大鲶鱼|橙": 2,
+  "大鲶鱼|水桥帕露西": 2,
+  "大鲶鱼|永江衣玖": 2,
+  "大鲶鱼|河城荷取": 2,
+  "大鲶鱼|清兰": 2,
+  "大鲶鱼|渡里贝子": 2,
+  "大鲶鱼|火焰猫燐": 2,
+  "大鲶鱼|灵乌路空": 2,
+  "大鲶鱼|爱丽丝·玛格特洛依德": 2,
+  "大鲶鱼|爱塔妮缇拉尔瓦": 2,
+  "大鲶鱼|牛崎润美": 2,
+  "大鲶鱼|物部布都": 2,
+  "大鲶鱼|犬走椛": 2,
+  "大鲶鱼|玉造魅须丸": 2,
+  "大鲶鱼|磐永阿梨夜": 2,
+  "大鲶鱼|秦心": 2,
+  "大鲶鱼|维缦·浅间": 2,
+  "大鲶鱼|绵月丰姬": 2,
+  "大鲶鱼|苏我屠自古": 2,
+  "大鲶鱼|茨木华扇": 97,
+  "大鲶鱼|莉格露·奈特巴格": 2,
+  "大鲶鱼|莉莉霍瓦特": 2,
+  "大鲶鱼|菅牧典": 2,
+  "大鲶鱼|蕾拉·普莉兹姆利巴": 2,
+  "大鲶鱼|蕾蒂·霍瓦特洛克": 2,
+  "大鲶鱼|豫母都日狭美": 2,
+  "大鲶鱼|赤蛮奇": 2,
+  "大鲶鱼|赫卡提亚·拉碧斯拉祖利": 2,
+  "大鲶鱼|道神驯子": 2,
+  "大鲶鱼|铃瑚": 2,
+  "大鲶鱼|键山雏": 2,
+  "大鲶鱼|露娜切露德": 2,
+  "大鲶鱼|饕餮尤魔": 2,
+  "大鲶鱼|骊驹早鬼": 2,
+  "大鲶鱼|高丽野阿吽": 71,
+  "大鲶鱼|鬼人正邪": 2,
+  "天弓千亦|天火人血枪": 2,
+  "天弓千亦|奥野田美宵": 2,
+  "天弓千亦|娜兹玲": 2,
+  "天弓千亦|宇佐见堇子": 2,
+  "天弓千亦|封兽鵺": 2,
+  "天弓千亦|小野塚小町": 2,
+  "天弓千亦|尔子田里乃": 2,
+  "天弓千亦|戎璎花": 2,
+  "天弓千亦|摩多罗隐岐奈": 2,
+  "天弓千亦|斯塔萨菲雅": 2,
+  "天弓千亦|无名的读书妖怪": 2,
+  "天弓千亦|日白残无": 2,
+  "天弓千亦|本居小铃": 2,
+  "天弓千亦|村纱水蜜": 2,
+  "天弓千亦|杖刀偶磨弓": 2,
+  "天弓千亦|桑尼米尔克": 2,
+  "天弓千亦|梅蒂欣·梅兰可莉": 2,
+  "天弓千亦|森近霖之助": 2,
+  "天弓千亦|橙": 2,
+  "天弓千亦|水桥帕露西": 2,
+  "天弓千亦|永江衣玖": 2,
+  "天弓千亦|河城荷取": 2,
+  "天弓千亦|清兰": 2,
+  "天弓千亦|渡里贝子": 2,
+  "天弓千亦|火焰猫燐": 2,
+  "天弓千亦|灵乌路空": 2,
+  "天弓千亦|爱丽丝·玛格特洛依德": 2,
+  "天弓千亦|爱塔妮缇拉尔瓦": 2,
+  "天弓千亦|牛崎润美": 2,
+  "天弓千亦|物部布都": 2,
+  "天弓千亦|犬走椛": 2,
+  "天弓千亦|玉造魅须丸": 2,
+  "天弓千亦|磐永阿梨夜": 2,
+  "天弓千亦|秦心": 2,
+  "天弓千亦|维缦·浅间": 2,
+  "天弓千亦|绵月丰姬": 2,
+  "天弓千亦|苏我屠自古": 2,
+  "天弓千亦|茨木华扇": 2,
+  "天弓千亦|莉格露·奈特巴格": 2,
+  "天弓千亦|莉莉霍瓦特": 2,
+  "天弓千亦|菅牧典": 2,
+  "天弓千亦|蕾拉·普莉兹姆利巴": 2,
+  "天弓千亦|蕾蒂·霍瓦特洛克": 2,
+  "天弓千亦|豫母都日狭美": 2,
+  "天弓千亦|赤蛮奇": 2,
+  "天弓千亦|赫卡提亚·拉碧斯拉祖利": 2,
+  "天弓千亦|道神驯子": 2,
+  "天弓千亦|铃瑚": 2,
+  "天弓千亦|键山雏": 2,
+  "天弓千亦|露娜切露德": 2,
+  "天弓千亦|饕餮尤魔": 2,
+  "天弓千亦|骊驹早鬼": 2,
+  "天弓千亦|鬼人正邪": 2,
+  "天火人血枪|奥野田美宵": 2,
+  "天火人血枪|娜兹玲": 2,
+  "天火人血枪|宇佐见堇子": 2,
+  "天火人血枪|封兽鵺": 2,
+  "天火人血枪|小野塚小町": 2,
+  "天火人血枪|尔子田里乃": 2,
+  "天火人血枪|戎璎花": 2,
+  "天火人血枪|摩多罗隐岐奈": 2,
+  "天火人血枪|斯塔萨菲雅": 2,
+  "天火人血枪|无名的读书妖怪": 2,
+  "天火人血枪|日白残无": 2,
+  "天火人血枪|本居小铃": 2,
+  "天火人血枪|村纱水蜜": 2,
+  "天火人血枪|杖刀偶磨弓": 2,
+  "天火人血枪|桑尼米尔克": 2,
+  "天火人血枪|梅蒂欣·梅兰可莉": 2,
+  "天火人血枪|森近霖之助": 2,
+  "天火人血枪|橙": 2,
+  "天火人血枪|水桥帕露西": 2,
+  "天火人血枪|永江衣玖": 2,
+  "天火人血枪|河城荷取": 2,
+  "天火人血枪|清兰": 2,
+  "天火人血枪|渡里贝子": 2,
+  "天火人血枪|火焰猫燐": 2,
+  "天火人血枪|灵乌路空": 2,
+  "天火人血枪|爱丽丝·玛格特洛依德": 2,
+  "天火人血枪|爱塔妮缇拉尔瓦": 2,
+  "天火人血枪|牛崎润美": 2,
+  "天火人血枪|物部布都": 2,
+  "天火人血枪|犬走椛": 2,
+  "天火人血枪|玉造魅须丸": 2,
+  "天火人血枪|磐永阿梨夜": 2,
+  "天火人血枪|秦心": 2,
+  "天火人血枪|维缦·浅间": 2,
+  "天火人血枪|绵月丰姬": 2,
+  "天火人血枪|苏我屠自古": 2,
+  "天火人血枪|茨木华扇": 2,
+  "天火人血枪|莉格露·奈特巴格": 2,
+  "天火人血枪|莉莉霍瓦特": 2,
+  "天火人血枪|菅牧典": 2,
+  "天火人血枪|蕾拉·普莉兹姆利巴": 2,
+  "天火人血枪|蕾蒂·霍瓦特洛克": 2,
+  "天火人血枪|豫母都日狭美": 2,
+  "天火人血枪|赤蛮奇": 2,
+  "天火人血枪|赫卡提亚·拉碧斯拉祖利": 2,
+  "天火人血枪|道神驯子": 2,
+  "天火人血枪|铃瑚": 2,
+  "天火人血枪|键山雏": 2,
+  "天火人血枪|露娜切露德": 2,
+  "天火人血枪|饕餮尤魔": 2,
+  "天火人血枪|骊驹早鬼": 2,
+  "天火人血枪|鬼人正邪": 2,
+  "奥野田美宵|娜兹玲": 2,
+  "奥野田美宵|宇佐见堇子": 2,
+  "奥野田美宵|封兽鵺": 2,
+  "奥野田美宵|小野塚小町": 2,
+  "奥野田美宵|少名针妙丸": 54,
+  "奥野田美宵|尔子田里乃": 2,
+  "奥野田美宵|戎璎花": 2,
+  "奥野田美宵|摩多罗隐岐奈": 2,
+  "奥野田美宵|斯塔萨菲雅": 2,
+  "奥野田美宵|无名的读书妖怪": 2,
+  "奥野田美宵|日白残无": 2,
+  "奥野田美宵|本居小铃": 2,
+  "奥野田美宵|村纱水蜜": 2,
+  "奥野田美宵|杖刀偶磨弓": 2,
+  "奥野田美宵|桑尼米尔克": 2,
+  "奥野田美宵|梅蒂欣·梅兰可莉": 2,
+  "奥野田美宵|森近霖之助": 2,
+  "奥野田美宵|橙": 2,
+  "奥野田美宵|水桥帕露西": 2,
+  "奥野田美宵|永江衣玖": 2,
+  "奥野田美宵|河城荷取": 2,
+  "奥野田美宵|清兰": 2,
+  "奥野田美宵|渡里贝子": 2,
+  "奥野田美宵|火焰猫燐": 2,
+  "奥野田美宵|灵乌路空": 2,
+  "奥野田美宵|爱丽丝·玛格特洛依德": 2,
+  "奥野田美宵|爱塔妮缇拉尔瓦": 2,
+  "奥野田美宵|牛崎润美": 2,
+  "奥野田美宵|物部布都": 2,
+  "奥野田美宵|犬走椛": 2,
+  "奥野田美宵|玉造魅须丸": 2,
+  "奥野田美宵|磐永阿梨夜": 2,
+  "奥野田美宵|秦心": 2,
+  "奥野田美宵|维缦·浅间": 2,
+  "奥野田美宵|绵月丰姬": 2,
+  "奥野田美宵|苏我屠自古": 2,
+  "奥野田美宵|茨木华扇": 96,
+  "奥野田美宵|莉格露·奈特巴格": 2,
+  "奥野田美宵|莉莉霍瓦特": 2,
+  "奥野田美宵|菅牧典": 2,
+  "奥野田美宵|蕾拉·普莉兹姆利巴": 2,
+  "奥野田美宵|蕾蒂·霍瓦特洛克": 2,
+  "奥野田美宵|豫母都日狭美": 2,
+  "奥野田美宵|赤蛮奇": 2,
+  "奥野田美宵|赫卡提亚·拉碧斯拉祖利": 2,
+  "奥野田美宵|道神驯子": 2,
+  "奥野田美宵|铃瑚": 2,
+  "奥野田美宵|键山雏": 2,
+  "奥野田美宵|露娜切露德": 2,
+  "奥野田美宵|饕餮尤魔": 2,
+  "奥野田美宵|骊驹早鬼": 2,
+  "奥野田美宵|高丽野阿吽": 52,
+  "奥野田美宵|鬼人正邪": 2,
+  "娜兹玲|宇佐见堇子": 2,
+  "娜兹玲|封兽鵺": 2,
+  "娜兹玲|小野塚小町": 2,
+  "娜兹玲|尔子田里乃": 2,
+  "娜兹玲|戎璎花": 2,
+  "娜兹玲|摩多罗隐岐奈": 2,
+  "娜兹玲|斯塔萨菲雅": 2,
+  "娜兹玲|无名的读书妖怪": 2,
+  "娜兹玲|日白残无": 2,
+  "娜兹玲|本居小铃": 2,
+  "娜兹玲|村纱水蜜": 2,
+  "娜兹玲|杖刀偶磨弓": 2,
+  "娜兹玲|桑尼米尔克": 2,
+  "娜兹玲|梅蒂欣·梅兰可莉": 2,
+  "娜兹玲|森近霖之助": 2,
+  "娜兹玲|橙": 2,
+  "娜兹玲|水桥帕露西": 2,
+  "娜兹玲|永江衣玖": 2,
+  "娜兹玲|河城荷取": 2,
+  "娜兹玲|清兰": 2,
+  "娜兹玲|渡里贝子": 2,
+  "娜兹玲|火焰猫燐": 2,
+  "娜兹玲|灵乌路空": 2,
+  "娜兹玲|爱丽丝·玛格特洛依德": 2,
+  "娜兹玲|爱塔妮缇拉尔瓦": 2,
+  "娜兹玲|牛崎润美": 2,
+  "娜兹玲|物部布都": 2,
+  "娜兹玲|犬走椛": 2,
+  "娜兹玲|玉造魅须丸": 2,
+  "娜兹玲|磐永阿梨夜": 2,
+  "娜兹玲|秦心": 2,
+  "娜兹玲|维缦·浅间": 2,
+  "娜兹玲|绵月丰姬": 2,
+  "娜兹玲|苏我屠自古": 2,
+  "娜兹玲|茨木华扇": 2,
+  "娜兹玲|莉格露·奈特巴格": 2,
+  "娜兹玲|莉莉霍瓦特": 2,
+  "娜兹玲|菅牧典": 2,
+  "娜兹玲|蕾拉·普莉兹姆利巴": 2,
+  "娜兹玲|蕾蒂·霍瓦特洛克": 2,
+  "娜兹玲|豫母都日狭美": 2,
+  "娜兹玲|赤蛮奇": 2,
+  "娜兹玲|赫卡提亚·拉碧斯拉祖利": 2,
+  "娜兹玲|道神驯子": 2,
+  "娜兹玲|铃瑚": 2,
+  "娜兹玲|键山雏": 2,
+  "娜兹玲|露娜切露德": 2,
+  "娜兹玲|饕餮尤魔": 2,
+  "娜兹玲|骊驹早鬼": 2,
+  "娜兹玲|鬼人正邪": 2,
+  "嫦娥|清兰": 99,
+  "嫦娥|稀神探女": 38,
+  "嫦娥|纯狐": 48,
+  "嫦娥|绵月丰姬": 54,
+  "嫦娥|绵月依姬": 71,
+  "嫦娥|蓬莱山辉夜": 19,
+  "嫦娥|铃瑚": 100,
+  "宇佐见堇子|封兽鵺": 2,
+  "宇佐见堇子|小野塚小町": 2,
+  "宇佐见堇子|尔子田里乃": 2,
+  "宇佐见堇子|戎璎花": 2,
+  "宇佐见堇子|摩多罗隐岐奈": 2,
+  "宇佐见堇子|斯塔萨菲雅": 2,
+  "宇佐见堇子|无名的读书妖怪": 2,
+  "宇佐见堇子|日白残无": 2,
+  "宇佐见堇子|本居小铃": 2,
+  "宇佐见堇子|村纱水蜜": 2,
+  "宇佐见堇子|杖刀偶磨弓": 2,
+  "宇佐见堇子|桑尼米尔克": 2,
+  "宇佐见堇子|梅蒂欣·梅兰可莉": 2,
+  "宇佐见堇子|森近霖之助": 2,
+  "宇佐见堇子|橙": 2,
+  "宇佐见堇子|水桥帕露西": 2,
+  "宇佐见堇子|永江衣玖": 2,
+  "宇佐见堇子|河城荷取": 2,
+  "宇佐见堇子|清兰": 2,
+  "宇佐见堇子|渡里贝子": 2,
+  "宇佐见堇子|火焰猫燐": 2,
+  "宇佐见堇子|灵乌路空": 2,
+  "宇佐见堇子|爱丽丝·玛格特洛依德": 2,
+  "宇佐见堇子|爱塔妮缇拉尔瓦": 2,
+  "宇佐见堇子|牛崎润美": 2,
+  "宇佐见堇子|物部布都": 2,
+  "宇佐见堇子|犬走椛": 2,
+  "宇佐见堇子|玉造魅须丸": 2,
+  "宇佐见堇子|磐永阿梨夜": 2,
+  "宇佐见堇子|秦心": 2,
+  "宇佐见堇子|维缦·浅间": 2,
+  "宇佐见堇子|绵月丰姬": 2,
+  "宇佐见堇子|苏我屠自古": 2,
+  "宇佐见堇子|茨木华扇": 2,
+  "宇佐见堇子|莉格露·奈特巴格": 2,
+  "宇佐见堇子|莉莉霍瓦特": 2,
+  "宇佐见堇子|菅牧典": 2,
+  "宇佐见堇子|蕾拉·普莉兹姆利巴": 2,
+  "宇佐见堇子|蕾蒂·霍瓦特洛克": 2,
+  "宇佐见堇子|豫母都日狭美": 2,
+  "宇佐见堇子|赤蛮奇": 2,
+  "宇佐见堇子|赫卡提亚·拉碧斯拉祖利": 2,
+  "宇佐见堇子|道神驯子": 2,
+  "宇佐见堇子|铃瑚": 2,
+  "宇佐见堇子|键山雏": 2,
+  "宇佐见堇子|露娜切露德": 2,
+  "宇佐见堇子|饕餮尤魔": 2,
+  "宇佐见堇子|骊驹早鬼": 2,
+  "宇佐见堇子|鬼人正邪": 2,
+  "宫出口瑞灵|少名针妙丸": 21,
+  "宫出口瑞灵|藤原妹红": 60,
+  "宫出口瑞灵|铃仙·优昙华院·因幡": 62,
+  "宫出口瑞灵|高丽野阿吽": 39,
+  "宫古芳香|寅丸星": 86,
+  "宫古芳香|幽谷响子": 97,
+  "宫古芳香|霍青娥": 86,
+  "寅丸星|幽谷响子": 45,
+  "寅丸星|霍青娥": 84,
+  "封兽鵺|小野塚小町": 2,
+  "封兽鵺|尔子田里乃": 2,
+  "封兽鵺|戎璎花": 2,
+  "封兽鵺|摩多罗隐岐奈": 2,
+  "封兽鵺|斯塔萨菲雅": 2,
+  "封兽鵺|无名的读书妖怪": 2,
+  "封兽鵺|日白残无": 2,
+  "封兽鵺|本居小铃": 2,
+  "封兽鵺|村纱水蜜": 2,
+  "封兽鵺|杖刀偶磨弓": 2,
+  "封兽鵺|桑尼米尔克": 2,
+  "封兽鵺|梅蒂欣·梅兰可莉": 2,
+  "封兽鵺|森近霖之助": 2,
+  "封兽鵺|橙": 2,
+  "封兽鵺|水桥帕露西": 2,
+  "封兽鵺|永江衣玖": 2,
+  "封兽鵺|河城荷取": 2,
+  "封兽鵺|清兰": 2,
+  "封兽鵺|渡里贝子": 2,
+  "封兽鵺|火焰猫燐": 2,
+  "封兽鵺|灵乌路空": 2,
+  "封兽鵺|爱丽丝·玛格特洛依德": 2,
+  "封兽鵺|爱塔妮缇拉尔瓦": 2,
+  "封兽鵺|牛崎润美": 2,
+  "封兽鵺|物部布都": 2,
+  "封兽鵺|犬走椛": 2,
+  "封兽鵺|玉造魅须丸": 2,
+  "封兽鵺|磐永阿梨夜": 2,
+  "封兽鵺|秦心": 2,
+  "封兽鵺|维缦·浅间": 2,
+  "封兽鵺|绵月丰姬": 2,
+  "封兽鵺|苏我屠自古": 2,
+  "封兽鵺|茨木华扇": 2,
+  "封兽鵺|莉格露·奈特巴格": 2,
+  "封兽鵺|莉莉霍瓦特": 2,
+  "封兽鵺|菅牧典": 2,
+  "封兽鵺|蕾拉·普莉兹姆利巴": 2,
+  "封兽鵺|蕾蒂·霍瓦特洛克": 2,
+  "封兽鵺|豫母都日狭美": 2,
+  "封兽鵺|赤蛮奇": 2,
+  "封兽鵺|赫卡提亚·拉碧斯拉祖利": 2,
+  "封兽鵺|道神驯子": 2,
+  "封兽鵺|铃瑚": 2,
+  "封兽鵺|键山雏": 2,
+  "封兽鵺|露娜切露德": 2,
+  "封兽鵺|饕餮尤魔": 2,
+  "封兽鵺|骊驹早鬼": 2,
+  "封兽鵺|鬼人正邪": 2,
+  "射命丸文|河城荷取": -29,
+  "射命丸文|犬走椛": 73,
+  "射命丸文|雾雨魔理沙": -15,
+  "小恶魔|帕秋莉·诺蕾姬": 80,
+  "小恶魔|红美铃": 73,
+  "小恶魔|芙兰朵露·斯卡蕾特": 17,
+  "小恶魔|蕾米莉亚·斯卡蕾特": 34,
+  "小野塚小町|尔子田里乃": 2,
+  "小野塚小町|戎璎花": 2,
+  "小野塚小町|摩多罗隐岐奈": 2,
+  "小野塚小町|斯塔萨菲雅": 2,
+  "小野塚小町|无名的读书妖怪": 2,
+  "小野塚小町|日白残无": 2,
+  "小野塚小町|本居小铃": 2,
+  "小野塚小町|村纱水蜜": 2,
+  "小野塚小町|杖刀偶磨弓": 2,
+  "小野塚小町|桑尼米尔克": 2,
+  "小野塚小町|梅蒂欣·梅兰可莉": 2,
+  "小野塚小町|森近霖之助": 2,
+  "小野塚小町|橙": 2,
+  "小野塚小町|水桥帕露西": 2,
+  "小野塚小町|永江衣玖": 2,
+  "小野塚小町|河城荷取": 2,
+  "小野塚小町|清兰": 2,
+  "小野塚小町|渡里贝子": 2,
+  "小野塚小町|火焰猫燐": 2,
+  "小野塚小町|灵乌路空": 2,
+  "小野塚小町|爱丽丝·玛格特洛依德": 2,
+  "小野塚小町|爱塔妮缇拉尔瓦": 2,
+  "小野塚小町|牛崎润美": 2,
+  "小野塚小町|物部布都": 2,
+  "小野塚小町|犬走椛": 2,
+  "小野塚小町|玉造魅须丸": 2,
+  "小野塚小町|磐永阿梨夜": 2,
+  "小野塚小町|秦心": 2,
+  "小野塚小町|维缦·浅间": 2,
+  "小野塚小町|绵月丰姬": 2,
+  "小野塚小町|苏我屠自古": 2,
+  "小野塚小町|茨木华扇": 2,
+  "小野塚小町|莉格露·奈特巴格": 2,
+  "小野塚小町|莉莉霍瓦特": 2,
+  "小野塚小町|菅牧典": 2,
+  "小野塚小町|蕾拉·普莉兹姆利巴": 2,
+  "小野塚小町|蕾蒂·霍瓦特洛克": 2,
+  "小野塚小町|豫母都日狭美": 2,
+  "小野塚小町|赤蛮奇": 2,
+  "小野塚小町|赫卡提亚·拉碧斯拉祖利": 2,
+  "小野塚小町|道神驯子": 2,
+  "小野塚小町|铃瑚": 2,
+  "小野塚小町|键山雏": 2,
+  "小野塚小町|露娜切露德": 2,
+  "小野塚小町|饕餮尤魔": 2,
+  "小野塚小町|骊驹早鬼": 2,
+  "小野塚小町|鬼人正邪": 2,
+  "少名针妙丸|茨木华扇": 96,
+  "少名针妙丸|高丽野阿吽": 100,
+  "尔子田里乃|戎璎花": 2,
+  "尔子田里乃|摩多罗隐岐奈": 2,
+  "尔子田里乃|斯塔萨菲雅": 2,
+  "尔子田里乃|无名的读书妖怪": 2,
+  "尔子田里乃|日白残无": 2,
+  "尔子田里乃|本居小铃": 2,
+  "尔子田里乃|村纱水蜜": 2,
+  "尔子田里乃|杖刀偶磨弓": 2,
+  "尔子田里乃|桑尼米尔克": 2,
+  "尔子田里乃|梅蒂欣·梅兰可莉": 2,
+  "尔子田里乃|森近霖之助": 2,
+  "尔子田里乃|橙": 2,
+  "尔子田里乃|水桥帕露西": 2,
+  "尔子田里乃|永江衣玖": 2,
+  "尔子田里乃|河城荷取": 2,
+  "尔子田里乃|清兰": 2,
+  "尔子田里乃|渡里贝子": 2,
+  "尔子田里乃|火焰猫燐": 2,
+  "尔子田里乃|灵乌路空": 2,
+  "尔子田里乃|爱丽丝·玛格特洛依德": 2,
+  "尔子田里乃|爱塔妮缇拉尔瓦": 2,
+  "尔子田里乃|牛崎润美": 2,
+  "尔子田里乃|物部布都": 2,
+  "尔子田里乃|犬走椛": 2,
+  "尔子田里乃|玉造魅须丸": 2,
+  "尔子田里乃|磐永阿梨夜": 2,
+  "尔子田里乃|秦心": 2,
+  "尔子田里乃|维缦·浅间": 2,
+  "尔子田里乃|绵月丰姬": 2,
+  "尔子田里乃|苏我屠自古": 2,
+  "尔子田里乃|茨木华扇": 2,
+  "尔子田里乃|莉格露·奈特巴格": 2,
+  "尔子田里乃|莉莉霍瓦特": 2,
+  "尔子田里乃|菅牧典": 2,
+  "尔子田里乃|蕾拉·普莉兹姆利巴": 2,
+  "尔子田里乃|蕾蒂·霍瓦特洛克": 2,
+  "尔子田里乃|豫母都日狭美": 2,
+  "尔子田里乃|赤蛮奇": 2,
+  "尔子田里乃|赫卡提亚·拉碧斯拉祖利": 2,
+  "尔子田里乃|道神驯子": 2,
+  "尔子田里乃|铃瑚": 2,
+  "尔子田里乃|键山雏": 2,
+  "尔子田里乃|露娜切露德": 2,
+  "尔子田里乃|饕餮尤魔": 2,
+  "尔子田里乃|骊驹早鬼": 2,
+  "尔子田里乃|鬼人正邪": 2,
+  "帕秋莉·诺蕾姬|红美铃": 100,
+  "帕秋莉·诺蕾姬|芙兰朵露·斯卡蕾特": 42,
+  "帕秋莉·诺蕾姬|蕾米莉亚·斯卡蕾特": 37,
+  "帕秋莉·诺蕾姬|雾雨魔理沙": -15,
+  "幽谷响子|霍青娥": 51,
+  "戎璎花|摩多罗隐岐奈": 2,
+  "戎璎花|斯塔萨菲雅": 2,
+  "戎璎花|无名的读书妖怪": 2,
+  "戎璎花|日白残无": 2,
+  "戎璎花|本居小铃": 2,
+  "戎璎花|村纱水蜜": 2,
+  "戎璎花|杖刀偶磨弓": 2,
+  "戎璎花|桑尼米尔克": 2,
+  "戎璎花|梅蒂欣·梅兰可莉": 2,
+  "戎璎花|森近霖之助": 2,
+  "戎璎花|橙": 2,
+  "戎璎花|水桥帕露西": 2,
+  "戎璎花|永江衣玖": 2,
+  "戎璎花|河城荷取": 2,
+  "戎璎花|清兰": 2,
+  "戎璎花|渡里贝子": 2,
+  "戎璎花|火焰猫燐": 2,
+  "戎璎花|灵乌路空": 2,
+  "戎璎花|爱丽丝·玛格特洛依德": 2,
+  "戎璎花|爱塔妮缇拉尔瓦": 2,
+  "戎璎花|牛崎润美": 2,
+  "戎璎花|物部布都": 2,
+  "戎璎花|犬走椛": 2,
+  "戎璎花|玉造魅须丸": 2,
+  "戎璎花|磐永阿梨夜": 2,
+  "戎璎花|秦心": 2,
+  "戎璎花|维缦·浅间": 2,
+  "戎璎花|绵月丰姬": 2,
+  "戎璎花|苏我屠自古": 2,
+  "戎璎花|茨木华扇": 2,
+  "戎璎花|莉格露·奈特巴格": 2,
+  "戎璎花|莉莉霍瓦特": 2,
+  "戎璎花|菅牧典": 2,
+  "戎璎花|蕾拉·普莉兹姆利巴": 2,
+  "戎璎花|蕾蒂·霍瓦特洛克": 2,
+  "戎璎花|豫母都日狭美": 2,
+  "戎璎花|赤蛮奇": 2,
+  "戎璎花|赫卡提亚·拉碧斯拉祖利": 2,
+  "戎璎花|道神驯子": 2,
+  "戎璎花|铃瑚": 2,
+  "戎璎花|键山雏": 2,
+  "戎璎花|露娜切露德": 2,
+  "戎璎花|饕餮尤魔": 2,
+  "戎璎花|骊驹早鬼": 2,
+  "戎璎花|鬼人正邪": 2,
+  "摩多罗隐岐奈|斯塔萨菲雅": 2,
+  "摩多罗隐岐奈|无名的读书妖怪": 2,
+  "摩多罗隐岐奈|日白残无": 2,
+  "摩多罗隐岐奈|本居小铃": 2,
+  "摩多罗隐岐奈|村纱水蜜": 2,
+  "摩多罗隐岐奈|杖刀偶磨弓": 2,
+  "摩多罗隐岐奈|桑尼米尔克": 2,
+  "摩多罗隐岐奈|梅蒂欣·梅兰可莉": 2,
+  "摩多罗隐岐奈|森近霖之助": 2,
+  "摩多罗隐岐奈|橙": 2,
+  "摩多罗隐岐奈|水桥帕露西": 2,
+  "摩多罗隐岐奈|永江衣玖": 2,
+  "摩多罗隐岐奈|河城荷取": 2,
+  "摩多罗隐岐奈|清兰": 2,
+  "摩多罗隐岐奈|渡里贝子": 2,
+  "摩多罗隐岐奈|火焰猫燐": 2,
+  "摩多罗隐岐奈|灵乌路空": 2,
+  "摩多罗隐岐奈|爱丽丝·玛格特洛依德": 2,
+  "摩多罗隐岐奈|爱塔妮缇拉尔瓦": 2,
+  "摩多罗隐岐奈|牛崎润美": 2,
+  "摩多罗隐岐奈|物部布都": 2,
+  "摩多罗隐岐奈|犬走椛": 2,
+  "摩多罗隐岐奈|玉造魅须丸": 2,
+  "摩多罗隐岐奈|磐永阿梨夜": 2,
+  "摩多罗隐岐奈|秦心": 2,
+  "摩多罗隐岐奈|维缦·浅间": 2,
+  "摩多罗隐岐奈|绵月丰姬": 2,
+  "摩多罗隐岐奈|苏我屠自古": 2,
+  "摩多罗隐岐奈|茨木华扇": 2,
+  "摩多罗隐岐奈|莉格露·奈特巴格": 2,
+  "摩多罗隐岐奈|莉莉霍瓦特": 2,
+  "摩多罗隐岐奈|菅牧典": 2,
+  "摩多罗隐岐奈|蕾拉·普莉兹姆利巴": 2,
+  "摩多罗隐岐奈|蕾蒂·霍瓦特洛克": 2,
+  "摩多罗隐岐奈|豫母都日狭美": 2,
+  "摩多罗隐岐奈|赤蛮奇": 2,
+  "摩多罗隐岐奈|赫卡提亚·拉碧斯拉祖利": 2,
+  "摩多罗隐岐奈|道神驯子": 2,
+  "摩多罗隐岐奈|铃瑚": 2,
+  "摩多罗隐岐奈|键山雏": 2,
+  "摩多罗隐岐奈|露娜切露德": 2,
+  "摩多罗隐岐奈|饕餮尤魔": 2,
+  "摩多罗隐岐奈|骊驹早鬼": 2,
+  "摩多罗隐岐奈|鬼人正邪": 2,
+  "斯塔萨菲雅|无名的读书妖怪": 2,
+  "斯塔萨菲雅|日白残无": 2,
+  "斯塔萨菲雅|本居小铃": 2,
+  "斯塔萨菲雅|村纱水蜜": 2,
+  "斯塔萨菲雅|杖刀偶磨弓": 2,
+  "斯塔萨菲雅|桑尼米尔克": 2,
+  "斯塔萨菲雅|梅蒂欣·梅兰可莉": 2,
+  "斯塔萨菲雅|森近霖之助": 2,
+  "斯塔萨菲雅|橙": 2,
+  "斯塔萨菲雅|水桥帕露西": 2,
+  "斯塔萨菲雅|永江衣玖": 2,
+  "斯塔萨菲雅|河城荷取": 2,
+  "斯塔萨菲雅|清兰": 2,
+  "斯塔萨菲雅|渡里贝子": 2,
+  "斯塔萨菲雅|火焰猫燐": 2,
+  "斯塔萨菲雅|灵乌路空": 2,
+  "斯塔萨菲雅|爱丽丝·玛格特洛依德": 2,
+  "斯塔萨菲雅|爱塔妮缇拉尔瓦": 2,
+  "斯塔萨菲雅|牛崎润美": 2,
+  "斯塔萨菲雅|物部布都": 2,
+  "斯塔萨菲雅|犬走椛": 2,
+  "斯塔萨菲雅|玉造魅须丸": 2,
+  "斯塔萨菲雅|磐永阿梨夜": 2,
+  "斯塔萨菲雅|秦心": 2,
+  "斯塔萨菲雅|维缦·浅间": 2,
+  "斯塔萨菲雅|绵月丰姬": 2,
+  "斯塔萨菲雅|苏我屠自古": 2,
+  "斯塔萨菲雅|茨木华扇": 2,
+  "斯塔萨菲雅|莉格露·奈特巴格": 2,
+  "斯塔萨菲雅|莉莉霍瓦特": 2,
+  "斯塔萨菲雅|菅牧典": 2,
+  "斯塔萨菲雅|蕾拉·普莉兹姆利巴": 2,
+  "斯塔萨菲雅|蕾蒂·霍瓦特洛克": 2,
+  "斯塔萨菲雅|豫母都日狭美": 2,
+  "斯塔萨菲雅|赤蛮奇": 2,
+  "斯塔萨菲雅|赫卡提亚·拉碧斯拉祖利": 2,
+  "斯塔萨菲雅|道神驯子": 2,
+  "斯塔萨菲雅|铃瑚": 2,
+  "斯塔萨菲雅|键山雏": 2,
+  "斯塔萨菲雅|露娜切露德": 2,
+  "斯塔萨菲雅|饕餮尤魔": 2,
+  "斯塔萨菲雅|骊驹早鬼": 2,
+  "斯塔萨菲雅|鬼人正邪": 2,
+  "无名的读书妖怪|日白残无": 2,
+  "无名的读书妖怪|本居小铃": 2,
+  "无名的读书妖怪|村纱水蜜": 2,
+  "无名的读书妖怪|杖刀偶磨弓": 2,
+  "无名的读书妖怪|桑尼米尔克": 2,
+  "无名的读书妖怪|梅蒂欣·梅兰可莉": 2,
+  "无名的读书妖怪|森近霖之助": 2,
+  "无名的读书妖怪|橙": 2,
+  "无名的读书妖怪|水桥帕露西": 2,
+  "无名的读书妖怪|永江衣玖": 2,
+  "无名的读书妖怪|河城荷取": 2,
+  "无名的读书妖怪|清兰": 2,
+  "无名的读书妖怪|渡里贝子": 2,
+  "无名的读书妖怪|火焰猫燐": 2,
+  "无名的读书妖怪|灵乌路空": 2,
+  "无名的读书妖怪|爱丽丝·玛格特洛依德": 2,
+  "无名的读书妖怪|爱塔妮缇拉尔瓦": 2,
+  "无名的读书妖怪|牛崎润美": 2,
+  "无名的读书妖怪|物部布都": 2,
+  "无名的读书妖怪|犬走椛": 2,
+  "无名的读书妖怪|玉造魅须丸": 2,
+  "无名的读书妖怪|磐永阿梨夜": 2,
+  "无名的读书妖怪|秦心": 2,
+  "无名的读书妖怪|维缦·浅间": 2,
+  "无名的读书妖怪|绵月丰姬": 2,
+  "无名的读书妖怪|苏我屠自古": 2,
+  "无名的读书妖怪|茨木华扇": 2,
+  "无名的读书妖怪|莉格露·奈特巴格": 2,
+  "无名的读书妖怪|莉莉霍瓦特": 2,
+  "无名的读书妖怪|菅牧典": 2,
+  "无名的读书妖怪|蕾拉·普莉兹姆利巴": 2,
+  "无名的读书妖怪|蕾蒂·霍瓦特洛克": 2,
+  "无名的读书妖怪|豫母都日狭美": 2,
+  "无名的读书妖怪|赤蛮奇": 2,
+  "无名的读书妖怪|赫卡提亚·拉碧斯拉祖利": 2,
+  "无名的读书妖怪|道神驯子": 2,
+  "无名的读书妖怪|铃瑚": 2,
+  "无名的读书妖怪|键山雏": 2,
+  "无名的读书妖怪|露娜切露德": 2,
+  "无名的读书妖怪|饕餮尤魔": 2,
+  "无名的读书妖怪|骊驹早鬼": 2,
+  "无名的读书妖怪|鬼人正邪": 2,
+  "日白残无|本居小铃": 2,
+  "日白残无|村纱水蜜": 2,
+  "日白残无|杖刀偶磨弓": 2,
+  "日白残无|桑尼米尔克": 2,
+  "日白残无|梅蒂欣·梅兰可莉": 2,
+  "日白残无|森近霖之助": 2,
+  "日白残无|橙": 2,
+  "日白残无|水桥帕露西": 2,
+  "日白残无|永江衣玖": 2,
+  "日白残无|河城荷取": 2,
+  "日白残无|清兰": 2,
+  "日白残无|渡里贝子": 2,
+  "日白残无|火焰猫燐": 2,
+  "日白残无|灵乌路空": 2,
+  "日白残无|爱丽丝·玛格特洛依德": 2,
+  "日白残无|爱塔妮缇拉尔瓦": 2,
+  "日白残无|牛崎润美": 2,
+  "日白残无|物部布都": 2,
+  "日白残无|犬走椛": 2,
+  "日白残无|玉造魅须丸": 2,
+  "日白残无|磐永阿梨夜": 2,
+  "日白残无|秦心": 2,
+  "日白残无|维缦·浅间": 2,
+  "日白残无|绵月丰姬": 2,
+  "日白残无|苏我屠自古": 2,
+  "日白残无|茨木华扇": 2,
+  "日白残无|莉格露·奈特巴格": 2,
+  "日白残无|莉莉霍瓦特": 2,
+  "日白残无|菅牧典": 2,
+  "日白残无|蕾拉·普莉兹姆利巴": 2,
+  "日白残无|蕾蒂·霍瓦特洛克": 2,
+  "日白残无|豫母都日狭美": 2,
+  "日白残无|赤蛮奇": 2,
+  "日白残无|赫卡提亚·拉碧斯拉祖利": 2,
+  "日白残无|道神驯子": 2,
+  "日白残无|铃瑚": 2,
+  "日白残无|键山雏": 2,
+  "日白残无|露娜切露德": 2,
+  "日白残无|饕餮尤魔": 2,
+  "日白残无|骊驹早鬼": 2,
+  "日白残无|鬼人正邪": 2,
+  "本居小铃|村纱水蜜": 2,
+  "本居小铃|杖刀偶磨弓": 2,
+  "本居小铃|桑尼米尔克": 2,
+  "本居小铃|梅蒂欣·梅兰可莉": 2,
+  "本居小铃|森近霖之助": 2,
+  "本居小铃|橙": 2,
+  "本居小铃|水桥帕露西": 2,
+  "本居小铃|永江衣玖": 2,
+  "本居小铃|河城荷取": 2,
+  "本居小铃|清兰": 2,
+  "本居小铃|渡里贝子": 2,
+  "本居小铃|火焰猫燐": 2,
+  "本居小铃|灵乌路空": 2,
+  "本居小铃|爱丽丝·玛格特洛依德": 2,
+  "本居小铃|爱塔妮缇拉尔瓦": 2,
+  "本居小铃|牛崎润美": 2,
+  "本居小铃|物部布都": 2,
+  "本居小铃|犬走椛": 2,
+  "本居小铃|玉造魅须丸": 2,
+  "本居小铃|磐永阿梨夜": 2,
+  "本居小铃|秦心": 100,
+  "本居小铃|稗田阿求": 100,
+  "本居小铃|维缦·浅间": 2,
+  "本居小铃|绵月丰姬": 2,
+  "本居小铃|苏我屠自古": 2,
+  "本居小铃|茨木华扇": 2,
+  "本居小铃|莉格露·奈特巴格": 2,
+  "本居小铃|莉莉霍瓦特": 2,
+  "本居小铃|菅牧典": 2,
+  "本居小铃|蕾拉·普莉兹姆利巴": 2,
+  "本居小铃|蕾蒂·霍瓦特洛克": 2,
+  "本居小铃|豫母都日狭美": 2,
+  "本居小铃|赤蛮奇": 2,
+  "本居小铃|赫卡提亚·拉碧斯拉祖利": 2,
+  "本居小铃|道神驯子": 2,
+  "本居小铃|铃瑚": 2,
+  "本居小铃|键山雏": 2,
+  "本居小铃|雾雨魔理沙": 12,
+  "本居小铃|露娜切露德": 2,
+  "本居小铃|饕餮尤魔": 2,
+  "本居小铃|骊驹早鬼": 2,
+  "本居小铃|鬼人正邪": 2,
+  "村纱水蜜|杖刀偶磨弓": 2,
+  "村纱水蜜|桑尼米尔克": 2,
+  "村纱水蜜|梅蒂欣·梅兰可莉": 2,
+  "村纱水蜜|森近霖之助": 2,
+  "村纱水蜜|橙": 2,
+  "村纱水蜜|水桥帕露西": 2,
+  "村纱水蜜|永江衣玖": 2,
+  "村纱水蜜|河城荷取": 2,
+  "村纱水蜜|清兰": 2,
+  "村纱水蜜|渡里贝子": 2,
+  "村纱水蜜|火焰猫燐": 2,
+  "村纱水蜜|灵乌路空": 2,
+  "村纱水蜜|爱丽丝·玛格特洛依德": 2,
+  "村纱水蜜|爱塔妮缇拉尔瓦": 2,
+  "村纱水蜜|牛崎润美": 2,
+  "村纱水蜜|物部布都": 2,
+  "村纱水蜜|犬走椛": 2,
+  "村纱水蜜|玉造魅须丸": 2,
+  "村纱水蜜|磐永阿梨夜": 2,
+  "村纱水蜜|秦心": 2,
+  "村纱水蜜|维缦·浅间": 2,
+  "村纱水蜜|绵月丰姬": 2,
+  "村纱水蜜|苏我屠自古": 78,
+  "村纱水蜜|茨木华扇": 2,
+  "村纱水蜜|莉格露·奈特巴格": 2,
+  "村纱水蜜|莉莉霍瓦特": 2,
+  "村纱水蜜|菅牧典": 2,
+  "村纱水蜜|蕾拉·普莉兹姆利巴": 2,
+  "村纱水蜜|蕾蒂·霍瓦特洛克": 2,
+  "村纱水蜜|西行寺幽幽子": 66,
+  "村纱水蜜|豫母都日狭美": 2,
+  "村纱水蜜|赤蛮奇": 2,
+  "村纱水蜜|赫卡提亚·拉碧斯拉祖利": 2,
+  "村纱水蜜|道神驯子": 2,
+  "村纱水蜜|铃瑚": 2,
+  "村纱水蜜|键山雏": 2,
+  "村纱水蜜|露娜切露德": 2,
+  "村纱水蜜|饕餮尤魔": 2,
+  "村纱水蜜|骊驹早鬼": 2,
+  "村纱水蜜|鬼人正邪": 2,
+  "村纱水蜜|魂魄妖忌": 17,
+  "村纱水蜜|魂魄妖梦": 67,
+  "杖刀偶磨弓|桑尼米尔克": 2,
+  "杖刀偶磨弓|梅蒂欣·梅兰可莉": 2,
+  "杖刀偶磨弓|森近霖之助": 2,
+  "杖刀偶磨弓|橙": 2,
+  "杖刀偶磨弓|水桥帕露西": 2,
+  "杖刀偶磨弓|永江衣玖": 2,
+  "杖刀偶磨弓|河城荷取": 2,
+  "杖刀偶磨弓|清兰": 2,
+  "杖刀偶磨弓|渡里贝子": 2,
+  "杖刀偶磨弓|火焰猫燐": 2,
+  "杖刀偶磨弓|灵乌路空": 2,
+  "杖刀偶磨弓|爱丽丝·玛格特洛依德": 2,
+  "杖刀偶磨弓|爱塔妮缇拉尔瓦": 2,
+  "杖刀偶磨弓|牛崎润美": 2,
+  "杖刀偶磨弓|物部布都": 2,
+  "杖刀偶磨弓|犬走椛": 2,
+  "杖刀偶磨弓|玉造魅须丸": 2,
+  "杖刀偶磨弓|磐永阿梨夜": 2,
+  "杖刀偶磨弓|秦心": 2,
+  "杖刀偶磨弓|维缦·浅间": 2,
+  "杖刀偶磨弓|绵月丰姬": 2,
+  "杖刀偶磨弓|苏我屠自古": 2,
+  "杖刀偶磨弓|茨木华扇": 2,
+  "杖刀偶磨弓|莉格露·奈特巴格": 2,
+  "杖刀偶磨弓|莉莉霍瓦特": 2,
+  "杖刀偶磨弓|菅牧典": 2,
+  "杖刀偶磨弓|蕾拉·普莉兹姆利巴": 2,
+  "杖刀偶磨弓|蕾蒂·霍瓦特洛克": 2,
+  "杖刀偶磨弓|豫母都日狭美": 2,
+  "杖刀偶磨弓|赤蛮奇": 2,
+  "杖刀偶磨弓|赫卡提亚·拉碧斯拉祖利": 2,
+  "杖刀偶磨弓|道神驯子": 2,
+  "杖刀偶磨弓|铃瑚": 2,
+  "杖刀偶磨弓|键山雏": 2,
+  "杖刀偶磨弓|露娜切露德": 2,
+  "杖刀偶磨弓|饕餮尤魔": 2,
+  "杖刀偶磨弓|骊驹早鬼": 2,
+  "杖刀偶磨弓|鬼人正邪": 2,
+  "桑尼米尔克|梅蒂欣·梅兰可莉": 2,
+  "桑尼米尔克|森近霖之助": 2,
+  "桑尼米尔克|橙": 2,
+  "桑尼米尔克|水桥帕露西": 2,
+  "桑尼米尔克|永江衣玖": 2,
+  "桑尼米尔克|河城荷取": 2,
+  "桑尼米尔克|清兰": 2,
+  "桑尼米尔克|渡里贝子": 2,
+  "桑尼米尔克|火焰猫燐": 2,
+  "桑尼米尔克|灵乌路空": 2,
+  "桑尼米尔克|爱丽丝·玛格特洛依德": 2,
+  "桑尼米尔克|爱塔妮缇拉尔瓦": 2,
+  "桑尼米尔克|牛崎润美": 2,
+  "桑尼米尔克|物部布都": 2,
+  "桑尼米尔克|犬走椛": 2,
+  "桑尼米尔克|玉造魅须丸": 2,
+  "桑尼米尔克|磐永阿梨夜": 2,
+  "桑尼米尔克|秦心": 2,
+  "桑尼米尔克|维缦·浅间": 2,
+  "桑尼米尔克|绵月丰姬": 2,
+  "桑尼米尔克|苏我屠自古": 2,
+  "桑尼米尔克|茨木华扇": 2,
+  "桑尼米尔克|莉格露·奈特巴格": 2,
+  "桑尼米尔克|莉莉霍瓦特": 2,
+  "桑尼米尔克|菅牧典": 2,
+  "桑尼米尔克|蕾拉·普莉兹姆利巴": 2,
+  "桑尼米尔克|蕾蒂·霍瓦特洛克": 2,
+  "桑尼米尔克|豫母都日狭美": 2,
+  "桑尼米尔克|赤蛮奇": 2,
+  "桑尼米尔克|赫卡提亚·拉碧斯拉祖利": 2,
+  "桑尼米尔克|道神驯子": 2,
+  "桑尼米尔克|铃瑚": 2,
+  "桑尼米尔克|键山雏": 2,
+  "桑尼米尔克|露娜切露德": 2,
+  "桑尼米尔克|饕餮尤魔": 2,
+  "桑尼米尔克|骊驹早鬼": 2,
+  "桑尼米尔克|鬼人正邪": 2,
+  "梅蒂欣·梅兰可莉|森近霖之助": 2,
+  "梅蒂欣·梅兰可莉|橙": 2,
+  "梅蒂欣·梅兰可莉|水桥帕露西": 2,
+  "梅蒂欣·梅兰可莉|永江衣玖": 2,
+  "梅蒂欣·梅兰可莉|河城荷取": 2,
+  "梅蒂欣·梅兰可莉|清兰": 2,
+  "梅蒂欣·梅兰可莉|渡里贝子": 2,
+  "梅蒂欣·梅兰可莉|火焰猫燐": 2,
+  "梅蒂欣·梅兰可莉|灵乌路空": 2,
+  "梅蒂欣·梅兰可莉|爱丽丝·玛格特洛依德": 2,
+  "梅蒂欣·梅兰可莉|爱塔妮缇拉尔瓦": 2,
+  "梅蒂欣·梅兰可莉|牛崎润美": 2,
+  "梅蒂欣·梅兰可莉|物部布都": 2,
+  "梅蒂欣·梅兰可莉|犬走椛": 2,
+  "梅蒂欣·梅兰可莉|玉造魅须丸": 2,
+  "梅蒂欣·梅兰可莉|磐永阿梨夜": 2,
+  "梅蒂欣·梅兰可莉|秦心": 2,
+  "梅蒂欣·梅兰可莉|维缦·浅间": 2,
+  "梅蒂欣·梅兰可莉|绵月丰姬": 2,
+  "梅蒂欣·梅兰可莉|苏我屠自古": 2,
+  "梅蒂欣·梅兰可莉|茨木华扇": 2,
+  "梅蒂欣·梅兰可莉|莉格露·奈特巴格": 2,
+  "梅蒂欣·梅兰可莉|莉莉霍瓦特": 2,
+  "梅蒂欣·梅兰可莉|菅牧典": 2,
+  "梅蒂欣·梅兰可莉|蕾拉·普莉兹姆利巴": 2,
+  "梅蒂欣·梅兰可莉|蕾蒂·霍瓦特洛克": 2,
+  "梅蒂欣·梅兰可莉|豫母都日狭美": 2,
+  "梅蒂欣·梅兰可莉|赤蛮奇": 2,
+  "梅蒂欣·梅兰可莉|赫卡提亚·拉碧斯拉祖利": 2,
+  "梅蒂欣·梅兰可莉|道神驯子": 2,
+  "梅蒂欣·梅兰可莉|铃瑚": 2,
+  "梅蒂欣·梅兰可莉|键山雏": 2,
+  "梅蒂欣·梅兰可莉|露娜切露德": 2,
+  "梅蒂欣·梅兰可莉|饕餮尤魔": 2,
+  "梅蒂欣·梅兰可莉|骊驹早鬼": 2,
+  "梅蒂欣·梅兰可莉|鬼人正邪": 2,
+  "梅露兰·普莉兹姆利巴|莉莉卡·普莉兹姆利巴": 94,
+  "梅露兰·普莉兹姆利巴|露娜萨·普莉兹姆利巴": 99,
+  "森近霖之助|橙": 2,
+  "森近霖之助|水桥帕露西": 2,
+  "森近霖之助|永江衣玖": 2,
+  "森近霖之助|河城荷取": 2,
+  "森近霖之助|清兰": 2,
+  "森近霖之助|渡里贝子": 2,
+  "森近霖之助|火焰猫燐": 2,
+  "森近霖之助|灵乌路空": 2,
+  "森近霖之助|爱丽丝·玛格特洛依德": 2,
+  "森近霖之助|爱塔妮缇拉尔瓦": 2,
+  "森近霖之助|牛崎润美": 2,
+  "森近霖之助|物部布都": 2,
+  "森近霖之助|犬走椛": 2,
+  "森近霖之助|玉造魅须丸": 2,
+  "森近霖之助|磐永阿梨夜": 2,
+  "森近霖之助|秦心": 2,
+  "森近霖之助|维缦·浅间": 2,
+  "森近霖之助|绵月丰姬": 2,
+  "森近霖之助|苏我屠自古": 2,
+  "森近霖之助|茨木华扇": 2,
+  "森近霖之助|莉格露·奈特巴格": 2,
+  "森近霖之助|莉莉霍瓦特": 2,
+  "森近霖之助|菅牧典": 2,
+  "森近霖之助|蕾拉·普莉兹姆利巴": 2,
+  "森近霖之助|蕾蒂·霍瓦特洛克": 2,
+  "森近霖之助|豫母都日狭美": 2,
+  "森近霖之助|赤蛮奇": 2,
+  "森近霖之助|赫卡提亚·拉碧斯拉祖利": 2,
+  "森近霖之助|道神驯子": 2,
+  "森近霖之助|铃瑚": 2,
+  "森近霖之助|键山雏": 2,
+  "森近霖之助|露娜切露德": 2,
+  "森近霖之助|饕餮尤魔": 2,
+  "森近霖之助|骊驹早鬼": 2,
+  "森近霖之助|鬼人正邪": 2,
+  "橙|水桥帕露西": 2,
+  "橙|永江衣玖": 2,
+  "橙|河城荷取": 2,
+  "橙|清兰": 2,
+  "橙|渡里贝子": 2,
+  "橙|火焰猫燐": 2,
+  "橙|灵乌路空": 2,
+  "橙|爱丽丝·玛格特洛依德": 2,
+  "橙|爱塔妮缇拉尔瓦": 2,
+  "橙|牛崎润美": 2,
+  "橙|物部布都": 2,
+  "橙|犬走椛": 2,
+  "橙|玉造魅须丸": 2,
+  "橙|磐永阿梨夜": 2,
+  "橙|秦心": 2,
+  "橙|维缦·浅间": 2,
+  "橙|绵月丰姬": 2,
+  "橙|苏我屠自古": 2,
+  "橙|茨木华扇": 2,
+  "橙|莉格露·奈特巴格": 2,
+  "橙|莉莉霍瓦特": 2,
+  "橙|菅牧典": 2,
+  "橙|蕾拉·普莉兹姆利巴": 2,
+  "橙|蕾蒂·霍瓦特洛克": 2,
+  "橙|豫母都日狭美": 2,
+  "橙|赤蛮奇": 2,
+  "橙|赫卡提亚·拉碧斯拉祖利": 2,
+  "橙|道神驯子": 2,
+  "橙|铃瑚": 2,
+  "橙|键山雏": 2,
+  "橙|雾雨魔理沙": 12,
+  "橙|露娜切露德": 2,
+  "橙|饕餮尤魔": 2,
+  "橙|骊驹早鬼": 2,
+  "橙|鬼人正邪": 2,
+  "水桥帕露西|永江衣玖": 2,
+  "水桥帕露西|河城荷取": 2,
+  "水桥帕露西|清兰": 2,
+  "水桥帕露西|渡里贝子": 2,
+  "水桥帕露西|火焰猫燐": 2,
+  "水桥帕露西|灵乌路空": 2,
+  "水桥帕露西|爱丽丝·玛格特洛依德": 2,
+  "水桥帕露西|爱塔妮缇拉尔瓦": 2,
+  "水桥帕露西|牛崎润美": 2,
+  "水桥帕露西|物部布都": 2,
+  "水桥帕露西|犬走椛": 2,
+  "水桥帕露西|玉造魅须丸": 2,
+  "水桥帕露西|磐永阿梨夜": 2,
+  "水桥帕露西|秦心": 2,
+  "水桥帕露西|维缦·浅间": 2,
+  "水桥帕露西|绵月丰姬": 2,
+  "水桥帕露西|苏我屠自古": 2,
+  "水桥帕露西|茨木华扇": 2,
+  "水桥帕露西|莉格露·奈特巴格": 2,
+  "水桥帕露西|莉莉霍瓦特": 2,
+  "水桥帕露西|菅牧典": 2,
+  "水桥帕露西|蕾拉·普莉兹姆利巴": 2,
+  "水桥帕露西|蕾蒂·霍瓦特洛克": 2,
+  "水桥帕露西|豫母都日狭美": 2,
+  "水桥帕露西|赤蛮奇": 2,
+  "水桥帕露西|赫卡提亚·拉碧斯拉祖利": 2,
+  "水桥帕露西|道神驯子": 2,
+  "水桥帕露西|铃瑚": 2,
+  "水桥帕露西|键山雏": 2,
+  "水桥帕露西|露娜切露德": 2,
+  "水桥帕露西|饕餮尤魔": 2,
+  "水桥帕露西|骊驹早鬼": 2,
+  "水桥帕露西|鬼人正邪": 2,
+  "永江衣玖|河城荷取": 2,
+  "永江衣玖|清兰": 2,
+  "永江衣玖|渡里贝子": 2,
+  "永江衣玖|火焰猫燐": 2,
+  "永江衣玖|灵乌路空": 2,
+  "永江衣玖|爱丽丝·玛格特洛依德": 2,
+  "永江衣玖|爱塔妮缇拉尔瓦": 2,
+  "永江衣玖|牛崎润美": 2,
+  "永江衣玖|物部布都": 2,
+  "永江衣玖|犬走椛": 2,
+  "永江衣玖|玉造魅须丸": 2,
+  "永江衣玖|磐永阿梨夜": 2,
+  "永江衣玖|秦心": 2,
+  "永江衣玖|维缦·浅间": 2,
+  "永江衣玖|绵月丰姬": 2,
+  "永江衣玖|苏我屠自古": 2,
+  "永江衣玖|茨木华扇": 2,
+  "永江衣玖|莉格露·奈特巴格": 2,
+  "永江衣玖|莉莉霍瓦特": 2,
+  "永江衣玖|菅牧典": 2,
+  "永江衣玖|蕾拉·普莉兹姆利巴": 2,
+  "永江衣玖|蕾蒂·霍瓦特洛克": 2,
+  "永江衣玖|豫母都日狭美": 2,
+  "永江衣玖|赤蛮奇": 2,
+  "永江衣玖|赫卡提亚·拉碧斯拉祖利": 2,
+  "永江衣玖|道神驯子": 2,
+  "永江衣玖|铃瑚": 2,
+  "永江衣玖|键山雏": 2,
+  "永江衣玖|露娜切露德": 2,
+  "永江衣玖|饕餮尤魔": 2,
+  "永江衣玖|骊驹早鬼": 2,
+  "永江衣玖|鬼人正邪": 2,
+  "河城荷取|清兰": 2,
+  "河城荷取|渡里贝子": 2,
+  "河城荷取|火焰猫燐": 2,
+  "河城荷取|灵乌路空": 2,
+  "河城荷取|爱丽丝·玛格特洛依德": 2,
+  "河城荷取|爱塔妮缇拉尔瓦": 2,
+  "河城荷取|牛崎润美": 2,
+  "河城荷取|物部布都": 2,
+  "河城荷取|犬走椛": 87,
+  "河城荷取|玉造魅须丸": 2,
+  "河城荷取|磐永阿梨夜": 2,
+  "河城荷取|秦心": 2,
+  "河城荷取|维缦·浅间": 2,
+  "河城荷取|绵月丰姬": 2,
+  "河城荷取|苏我屠自古": 2,
+  "河城荷取|茨木华扇": 2,
+  "河城荷取|莉格露·奈特巴格": 2,
+  "河城荷取|莉莉霍瓦特": 2,
+  "河城荷取|菅牧典": 2,
+  "河城荷取|蕾拉·普莉兹姆利巴": 2,
+  "河城荷取|蕾蒂·霍瓦特洛克": 2,
+  "河城荷取|豫母都日狭美": 2,
+  "河城荷取|赤蛮奇": 2,
+  "河城荷取|赫卡提亚·拉碧斯拉祖利": 2,
+  "河城荷取|道神驯子": 2,
+  "河城荷取|铃瑚": 2,
+  "河城荷取|键山雏": 2,
+  "河城荷取|雾雨魔理沙": 12,
+  "河城荷取|露娜切露德": 2,
+  "河城荷取|饕餮尤魔": 2,
+  "河城荷取|骊驹早鬼": 2,
+  "河城荷取|鬼人正邪": 2,
+  "清兰|渡里贝子": 2,
+  "清兰|火焰猫燐": 2,
+  "清兰|灵乌路空": 2,
+  "清兰|爱丽丝·玛格特洛依德": 2,
+  "清兰|爱塔妮缇拉尔瓦": 2,
+  "清兰|牛崎润美": 2,
+  "清兰|物部布都": 2,
+  "清兰|犬走椛": 2,
+  "清兰|玉造魅须丸": 2,
+  "清兰|磐永阿梨夜": 2,
+  "清兰|秦心": 2,
+  "清兰|稀神探女": 71,
+  "清兰|纯狐": 78,
+  "清兰|维缦·浅间": 2,
+  "清兰|绵月丰姬": 84,
+  "清兰|绵月依姬": 53,
+  "清兰|苏我屠自古": 2,
+  "清兰|茨木华扇": 2,
+  "清兰|莉格露·奈特巴格": 2,
+  "清兰|莉莉霍瓦特": 2,
+  "清兰|菅牧典": 2,
+  "清兰|蓬莱山辉夜": 21,
+  "清兰|蕾拉·普莉兹姆利巴": 2,
+  "清兰|蕾蒂·霍瓦特洛克": 2,
+  "清兰|豫母都日狭美": 2,
+  "清兰|赤蛮奇": 2,
+  "清兰|赫卡提亚·拉碧斯拉祖利": 2,
+  "清兰|道神驯子": 2,
+  "清兰|铃瑚": 100,
+  "清兰|键山雏": 2,
+  "清兰|露娜切露德": 2,
+  "清兰|饕餮尤魔": 2,
+  "清兰|骊驹早鬼": 2,
+  "清兰|鬼人正邪": 2,
+  "渡里贝子|火焰猫燐": 2,
+  "渡里贝子|灵乌路空": 2,
+  "渡里贝子|爱丽丝·玛格特洛依德": 2,
+  "渡里贝子|爱塔妮缇拉尔瓦": 2,
+  "渡里贝子|牛崎润美": 2,
+  "渡里贝子|物部布都": 2,
+  "渡里贝子|犬走椛": 2,
+  "渡里贝子|玉造魅须丸": 2,
+  "渡里贝子|磐永阿梨夜": 2,
+  "渡里贝子|秦心": 2,
+  "渡里贝子|维缦·浅间": 2,
+  "渡里贝子|绵月丰姬": 2,
+  "渡里贝子|苏我屠自古": 2,
+  "渡里贝子|茨木华扇": 2,
+  "渡里贝子|莉格露·奈特巴格": 2,
+  "渡里贝子|莉莉霍瓦特": 2,
+  "渡里贝子|菅牧典": 2,
+  "渡里贝子|蕾拉·普莉兹姆利巴": 2,
+  "渡里贝子|蕾蒂·霍瓦特洛克": 2,
+  "渡里贝子|豫母都日狭美": 2,
+  "渡里贝子|赤蛮奇": 2,
+  "渡里贝子|赫卡提亚·拉碧斯拉祖利": 2,
+  "渡里贝子|道神驯子": 2,
+  "渡里贝子|铃瑚": 2,
+  "渡里贝子|键山雏": 2,
+  "渡里贝子|露娜切露德": 2,
+  "渡里贝子|饕餮尤魔": 2,
+  "渡里贝子|骊驹早鬼": 2,
+  "渡里贝子|鬼人正邪": 2,
+  "火焰猫燐|灵乌路空": 2,
+  "火焰猫燐|爱丽丝·玛格特洛依德": 2,
+  "火焰猫燐|爱塔妮缇拉尔瓦": 2,
+  "火焰猫燐|牛崎润美": 2,
+  "火焰猫燐|物部布都": 2,
+  "火焰猫燐|犬走椛": 2,
+  "火焰猫燐|玉造魅须丸": 2,
+  "火焰猫燐|磐永阿梨夜": 2,
+  "火焰猫燐|秦心": 2,
+  "火焰猫燐|维缦·浅间": 2,
+  "火焰猫燐|绵月丰姬": 2,
+  "火焰猫燐|苏我屠自古": 2,
+  "火焰猫燐|茨木华扇": 2,
+  "火焰猫燐|莉格露·奈特巴格": 2,
+  "火焰猫燐|莉莉霍瓦特": 2,
+  "火焰猫燐|菅牧典": 2,
+  "火焰猫燐|蕾拉·普莉兹姆利巴": 2,
+  "火焰猫燐|蕾蒂·霍瓦特洛克": 2,
+  "火焰猫燐|豫母都日狭美": 2,
+  "火焰猫燐|赤蛮奇": 2,
+  "火焰猫燐|赫卡提亚·拉碧斯拉祖利": 2,
+  "火焰猫燐|道神驯子": 2,
+  "火焰猫燐|铃瑚": 2,
+  "火焰猫燐|键山雏": 2,
+  "火焰猫燐|露娜切露德": 2,
+  "火焰猫燐|饕餮尤魔": 2,
+  "火焰猫燐|骊驹早鬼": 2,
+  "火焰猫燐|鬼人正邪": 2,
+  "灵乌路空|爱丽丝·玛格特洛依德": 2,
+  "灵乌路空|爱塔妮缇拉尔瓦": 2,
+  "灵乌路空|牛崎润美": 2,
+  "灵乌路空|物部布都": 2,
+  "灵乌路空|犬走椛": 2,
+  "灵乌路空|玉造魅须丸": 2,
+  "灵乌路空|磐永阿梨夜": 2,
+  "灵乌路空|秦心": 2,
+  "灵乌路空|维缦·浅间": 2,
+  "灵乌路空|绵月丰姬": 2,
+  "灵乌路空|苏我屠自古": 2,
+  "灵乌路空|茨木华扇": 2,
+  "灵乌路空|莉格露·奈特巴格": 2,
+  "灵乌路空|莉莉霍瓦特": 2,
+  "灵乌路空|菅牧典": 2,
+  "灵乌路空|蕾拉·普莉兹姆利巴": 2,
+  "灵乌路空|蕾蒂·霍瓦特洛克": 2,
+  "灵乌路空|豫母都日狭美": 2,
+  "灵乌路空|赤蛮奇": 2,
+  "灵乌路空|赫卡提亚·拉碧斯拉祖利": 2,
+  "灵乌路空|道神驯子": 2,
+  "灵乌路空|铃瑚": 2,
+  "灵乌路空|键山雏": 2,
+  "灵乌路空|露娜切露德": 2,
+  "灵乌路空|饕餮尤魔": 2,
+  "灵乌路空|骊驹早鬼": 2,
+  "灵乌路空|鬼人正邪": 2,
+  "爱丽丝·玛格特洛依德|爱塔妮缇拉尔瓦": 2,
+  "爱丽丝·玛格特洛依德|牛崎润美": 2,
+  "爱丽丝·玛格特洛依德|物部布都": 2,
+  "爱丽丝·玛格特洛依德|犬走椛": 2,
+  "爱丽丝·玛格特洛依德|玉造魅须丸": 2,
+  "爱丽丝·玛格特洛依德|矢田寺成美": 80,
+  "爱丽丝·玛格特洛依德|磐永阿梨夜": 2,
+  "爱丽丝·玛格特洛依德|秦心": 2,
+  "爱丽丝·玛格特洛依德|维缦·浅间": 2,
+  "爱丽丝·玛格特洛依德|绵月丰姬": 2,
+  "爱丽丝·玛格特洛依德|苏我屠自古": 2,
+  "爱丽丝·玛格特洛依德|茨木华扇": 2,
+  "爱丽丝·玛格特洛依德|莉格露·奈特巴格": 2,
+  "爱丽丝·玛格特洛依德|莉莉霍瓦特": 2,
+  "爱丽丝·玛格特洛依德|菅牧典": 2,
+  "爱丽丝·玛格特洛依德|蕾拉·普莉兹姆利巴": 2,
+  "爱丽丝·玛格特洛依德|蕾蒂·霍瓦特洛克": 2,
+  "爱丽丝·玛格特洛依德|豫母都日狭美": 2,
+  "爱丽丝·玛格特洛依德|赤蛮奇": 2,
+  "爱丽丝·玛格特洛依德|赫卡提亚·拉碧斯拉祖利": 2,
+  "爱丽丝·玛格特洛依德|道神驯子": 2,
+  "爱丽丝·玛格特洛依德|铃瑚": 2,
+  "爱丽丝·玛格特洛依德|键山雏": 2,
+  "爱丽丝·玛格特洛依德|雾雨魔理沙": 87,
+  "爱丽丝·玛格特洛依德|露娜切露德": 2,
+  "爱丽丝·玛格特洛依德|饕餮尤魔": 2,
+  "爱丽丝·玛格特洛依德|骊驹早鬼": 2,
+  "爱丽丝·玛格特洛依德|鬼人正邪": 2,
+  "爱塔妮缇拉尔瓦|牛崎润美": 2,
+  "爱塔妮缇拉尔瓦|物部布都": 2,
+  "爱塔妮缇拉尔瓦|犬走椛": 2,
+  "爱塔妮缇拉尔瓦|玉造魅须丸": 2,
+  "爱塔妮缇拉尔瓦|磐永阿梨夜": 2,
+  "爱塔妮缇拉尔瓦|秦心": 2,
+  "爱塔妮缇拉尔瓦|维缦·浅间": 2,
+  "爱塔妮缇拉尔瓦|绵月丰姬": 2,
+  "爱塔妮缇拉尔瓦|苏我屠自古": 2,
+  "爱塔妮缇拉尔瓦|茨木华扇": 2,
+  "爱塔妮缇拉尔瓦|莉格露·奈特巴格": 2,
+  "爱塔妮缇拉尔瓦|莉莉霍瓦特": 2,
+  "爱塔妮缇拉尔瓦|菅牧典": 2,
+  "爱塔妮缇拉尔瓦|蕾拉·普莉兹姆利巴": 2,
+  "爱塔妮缇拉尔瓦|蕾蒂·霍瓦特洛克": 2,
+  "爱塔妮缇拉尔瓦|豫母都日狭美": 2,
+  "爱塔妮缇拉尔瓦|赤蛮奇": 2,
+  "爱塔妮缇拉尔瓦|赫卡提亚·拉碧斯拉祖利": 2,
+  "爱塔妮缇拉尔瓦|道神驯子": 2,
+  "爱塔妮缇拉尔瓦|铃瑚": 2,
+  "爱塔妮缇拉尔瓦|键山雏": 2,
+  "爱塔妮缇拉尔瓦|露娜切露德": 2,
+  "爱塔妮缇拉尔瓦|饕餮尤魔": 2,
+  "爱塔妮缇拉尔瓦|骊驹早鬼": 2,
+  "爱塔妮缇拉尔瓦|鬼人正邪": 2,
+  "牛崎润美|物部布都": 2,
+  "牛崎润美|犬走椛": 2,
+  "牛崎润美|玉造魅须丸": 2,
+  "牛崎润美|磐永阿梨夜": 2,
+  "牛崎润美|秦心": 2,
+  "牛崎润美|维缦·浅间": 2,
+  "牛崎润美|绵月丰姬": 2,
+  "牛崎润美|苏我屠自古": 2,
+  "牛崎润美|茨木华扇": 2,
+  "牛崎润美|莉格露·奈特巴格": 2,
+  "牛崎润美|莉莉霍瓦特": 2,
+  "牛崎润美|菅牧典": 2,
+  "牛崎润美|蕾拉·普莉兹姆利巴": 2,
+  "牛崎润美|蕾蒂·霍瓦特洛克": 2,
+  "牛崎润美|豫母都日狭美": 2,
+  "牛崎润美|赤蛮奇": 2,
+  "牛崎润美|赫卡提亚·拉碧斯拉祖利": 2,
+  "牛崎润美|道神驯子": 2,
+  "牛崎润美|铃瑚": 2,
+  "牛崎润美|键山雏": 2,
+  "牛崎润美|露娜切露德": 2,
+  "牛崎润美|饕餮尤魔": 2,
+  "牛崎润美|骊驹早鬼": 2,
+  "牛崎润美|鬼人正邪": 2,
+  "物部布都|犬走椛": 2,
+  "物部布都|玉造魅须丸": 2,
+  "物部布都|磐永阿梨夜": 2,
+  "物部布都|秦心": 2,
+  "物部布都|维缦·浅间": 2,
+  "物部布都|绵月丰姬": 2,
+  "物部布都|苏我屠自古": 2,
+  "物部布都|茨木华扇": 2,
+  "物部布都|莉格露·奈特巴格": 2,
+  "物部布都|莉莉霍瓦特": 2,
+  "物部布都|菅牧典": 2,
+  "物部布都|蕾拉·普莉兹姆利巴": 2,
+  "物部布都|蕾蒂·霍瓦特洛克": 2,
+  "物部布都|豫母都日狭美": 2,
+  "物部布都|赤蛮奇": 2,
+  "物部布都|赫卡提亚·拉碧斯拉祖利": 2,
+  "物部布都|道神驯子": 2,
+  "物部布都|铃瑚": 2,
+  "物部布都|键山雏": 2,
+  "物部布都|露娜切露德": 2,
+  "物部布都|饕餮尤魔": 2,
+  "物部布都|骊驹早鬼": 2,
+  "物部布都|鬼人正邪": 2,
+  "犬走椛|玉造魅须丸": 2,
+  "犬走椛|磐永阿梨夜": 2,
+  "犬走椛|秦心": 2,
+  "犬走椛|维缦·浅间": 2,
+  "犬走椛|绵月丰姬": 2,
+  "犬走椛|苏我屠自古": 2,
+  "犬走椛|茨木华扇": 2,
+  "犬走椛|莉格露·奈特巴格": 2,
+  "犬走椛|莉莉霍瓦特": 2,
+  "犬走椛|菅牧典": 2,
+  "犬走椛|蕾拉·普莉兹姆利巴": 2,
+  "犬走椛|蕾蒂·霍瓦特洛克": 2,
+  "犬走椛|豫母都日狭美": 2,
+  "犬走椛|赤蛮奇": 2,
+  "犬走椛|赫卡提亚·拉碧斯拉祖利": 2,
+  "犬走椛|道神驯子": 2,
+  "犬走椛|铃瑚": 2,
+  "犬走椛|键山雏": 2,
+  "犬走椛|露娜切露德": 2,
+  "犬走椛|饕餮尤魔": 2,
+  "犬走椛|骊驹早鬼": 2,
+  "犬走椛|鬼人正邪": 2,
+  "玉造魅须丸|磐永阿梨夜": 2,
+  "玉造魅须丸|秦心": 2,
+  "玉造魅须丸|维缦·浅间": 2,
+  "玉造魅须丸|绵月丰姬": 2,
+  "玉造魅须丸|苏我屠自古": 2,
+  "玉造魅须丸|茨木华扇": 2,
+  "玉造魅须丸|莉格露·奈特巴格": 2,
+  "玉造魅须丸|莉莉霍瓦特": 2,
+  "玉造魅须丸|菅牧典": 2,
+  "玉造魅须丸|蕾拉·普莉兹姆利巴": 2,
+  "玉造魅须丸|蕾蒂·霍瓦特洛克": 2,
+  "玉造魅须丸|豫母都日狭美": 2,
+  "玉造魅须丸|赤蛮奇": 2,
+  "玉造魅须丸|赫卡提亚·拉碧斯拉祖利": 2,
+  "玉造魅须丸|道神驯子": 2,
+  "玉造魅须丸|铃瑚": 2,
+  "玉造魅须丸|键山雏": 2,
+  "玉造魅须丸|露娜切露德": 2,
+  "玉造魅须丸|饕餮尤魔": 2,
+  "玉造魅须丸|骊驹早鬼": 2,
+  "玉造魅须丸|鬼人正邪": 2,
+  "琪斯美|黑谷山女": 43,
+  "琪露诺|米斯蒂娅·萝蕾拉": 12,
+  "琪露诺|若鹭姬": 100,
+  "琪露诺|露米娅": 14,
+  "矢田寺成美|雾雨魔理沙": 85,
+  "磐永阿梨夜|秦心": 2,
+  "磐永阿梨夜|维缦·浅间": 2,
+  "磐永阿梨夜|绵月丰姬": 2,
+  "磐永阿梨夜|苏我屠自古": 2,
+  "磐永阿梨夜|茨木华扇": 2,
+  "磐永阿梨夜|莉格露·奈特巴格": 2,
+  "磐永阿梨夜|莉莉霍瓦特": 2,
+  "磐永阿梨夜|菅牧典": 2,
+  "磐永阿梨夜|蕾拉·普莉兹姆利巴": 2,
+  "磐永阿梨夜|蕾蒂·霍瓦特洛克": 2,
+  "磐永阿梨夜|豫母都日狭美": 2,
+  "磐永阿梨夜|赤蛮奇": 2,
+  "磐永阿梨夜|赫卡提亚·拉碧斯拉祖利": 2,
+  "磐永阿梨夜|道神驯子": 2,
+  "磐永阿梨夜|铃瑚": 2,
+  "磐永阿梨夜|键山雏": 2,
+  "磐永阿梨夜|露娜切露德": 2,
+  "磐永阿梨夜|饕餮尤魔": 2,
+  "磐永阿梨夜|骊驹早鬼": 2,
+  "磐永阿梨夜|鬼人正邪": 2,
+  "秦心|稗田阿求": 61,
+  "秦心|维缦·浅间": 2,
+  "秦心|绵月丰姬": 2,
+  "秦心|苏我屠自古": 2,
+  "秦心|茨木华扇": 2,
+  "秦心|莉格露·奈特巴格": 2,
+  "秦心|莉莉霍瓦特": 2,
+  "秦心|菅牧典": 2,
+  "秦心|蕾拉·普莉兹姆利巴": 2,
+  "秦心|蕾蒂·霍瓦特洛克": 2,
+  "秦心|豫母都日狭美": 2,
+  "秦心|赤蛮奇": 2,
+  "秦心|赫卡提亚·拉碧斯拉祖利": 2,
+  "秦心|道神驯子": 2,
+  "秦心|铃瑚": 2,
+  "秦心|键山雏": 2,
+  "秦心|露娜切露德": 2,
+  "秦心|饕餮尤魔": 2,
+  "秦心|骊驹早鬼": 2,
+  "秦心|鬼人正邪": 2,
+  "稀神探女|纯狐": 94,
+  "稀神探女|绵月丰姬": 91,
+  "稀神探女|绵月依姬": 29,
+  "稀神探女|蓬莱山辉夜": 18,
+  "稀神探女|铃瑚": 68,
+  "稗田阿求|雾雨魔理沙": 12,
+  "米斯蒂娅·萝蕾拉|露米娅": 12,
+  "红美铃|芙兰朵露·斯卡蕾特": 62,
+  "红美铃|蕾米莉亚·斯卡蕾特": 74,
+  "纯狐|绵月丰姬": 100,
+  "纯狐|绵月依姬": 21,
+  "纯狐|蓬莱山辉夜": 22,
+  "纯狐|铃瑚": 90,
+  "维缦·浅间|绵月丰姬": 2,
+  "维缦·浅间|苏我屠自古": 2,
+  "维缦·浅间|茨木华扇": 2,
+  "维缦·浅间|莉格露·奈特巴格": 2,
+  "维缦·浅间|莉莉霍瓦特": 2,
+  "维缦·浅间|菅牧典": 2,
+  "维缦·浅间|蕾拉·普莉兹姆利巴": 2,
+  "维缦·浅间|蕾蒂·霍瓦特洛克": 2,
+  "维缦·浅间|豫母都日狭美": 2,
+  "维缦·浅间|赤蛮奇": 2,
+  "维缦·浅间|赫卡提亚·拉碧斯拉祖利": 2,
+  "维缦·浅间|道神驯子": 2,
+  "维缦·浅间|铃瑚": 2,
+  "维缦·浅间|键山雏": 2,
+  "维缦·浅间|露娜切露德": 2,
+  "维缦·浅间|饕餮尤魔": 2,
+  "维缦·浅间|骊驹早鬼": 2,
+  "维缦·浅间|鬼人正邪": 2,
+  "绵月丰姬|绵月依姬": 23,
+  "绵月丰姬|苏我屠自古": 2,
+  "绵月丰姬|茨木华扇": 2,
+  "绵月丰姬|莉格露·奈特巴格": 2,
+  "绵月丰姬|莉莉霍瓦特": 2,
+  "绵月丰姬|菅牧典": 2,
+  "绵月丰姬|蓬莱山辉夜": 19,
+  "绵月丰姬|蕾拉·普莉兹姆利巴": 2,
+  "绵月丰姬|蕾蒂·霍瓦特洛克": 2,
+  "绵月丰姬|豫母都日狭美": 2,
+  "绵月丰姬|赤蛮奇": 2,
+  "绵月丰姬|赫卡提亚·拉碧斯拉祖利": 2,
+  "绵月丰姬|道神驯子": 2,
+  "绵月丰姬|铃瑚": 87,
+  "绵月丰姬|键山雏": 2,
+  "绵月丰姬|露娜切露德": 2,
+  "绵月丰姬|饕餮尤魔": 2,
+  "绵月丰姬|骊驹早鬼": 2,
+  "绵月丰姬|鬼人正邪": 2,
+  "绵月依姬|蓬莱山辉夜": 23,
+  "绵月依姬|铃瑚": 50,
+  "芙兰朵露·斯卡蕾特|蕾米莉亚·斯卡蕾特": 100,
+  "苏我屠自古|茨木华扇": 2,
+  "苏我屠自古|莉格露·奈特巴格": 2,
+  "苏我屠自古|莉莉霍瓦特": 2,
+  "苏我屠自古|菅牧典": 2,
+  "苏我屠自古|蕾拉·普莉兹姆利巴": 2,
+  "苏我屠自古|蕾蒂·霍瓦特洛克": 2,
+  "苏我屠自古|西行寺幽幽子": 73,
+  "苏我屠自古|豫母都日狭美": 2,
+  "苏我屠自古|赤蛮奇": 2,
+  "苏我屠自古|赫卡提亚·拉碧斯拉祖利": 2,
+  "苏我屠自古|道神驯子": 2,
+  "苏我屠自古|铃瑚": 2,
+  "苏我屠自古|键山雏": 2,
+  "苏我屠自古|露娜切露德": 2,
+  "苏我屠自古|饕餮尤魔": 2,
+  "苏我屠自古|骊驹早鬼": 2,
+  "苏我屠自古|鬼人正邪": 2,
+  "苏我屠自古|魂魄妖忌": 21,
+  "苏我屠自古|魂魄妖梦": 48,
+  "茨木华扇|莉格露·奈特巴格": 2,
+  "茨木华扇|莉莉霍瓦特": 2,
+  "茨木华扇|菅牧典": 2,
+  "茨木华扇|蕾拉·普莉兹姆利巴": 2,
+  "茨木华扇|蕾蒂·霍瓦特洛克": 2,
+  "茨木华扇|豫母都日狭美": 2,
+  "茨木华扇|赤蛮奇": 2,
+  "茨木华扇|赫卡提亚·拉碧斯拉祖利": 2,
+  "茨木华扇|道神驯子": 2,
+  "茨木华扇|铃瑚": 2,
+  "茨木华扇|键山雏": 2,
+  "茨木华扇|露娜切露德": 2,
+  "茨木华扇|饕餮尤魔": 2,
+  "茨木华扇|骊驹早鬼": 2,
+  "茨木华扇|高丽野阿吽": 99,
+  "茨木华扇|鬼人正邪": 2,
+  "莉格露·奈特巴格|莉莉霍瓦特": 2,
+  "莉格露·奈特巴格|菅牧典": 2,
+  "莉格露·奈特巴格|蕾拉·普莉兹姆利巴": 2,
+  "莉格露·奈特巴格|蕾蒂·霍瓦特洛克": 2,
+  "莉格露·奈特巴格|豫母都日狭美": 2,
+  "莉格露·奈特巴格|赤蛮奇": 2,
+  "莉格露·奈特巴格|赫卡提亚·拉碧斯拉祖利": 2,
+  "莉格露·奈特巴格|道神驯子": 2,
+  "莉格露·奈特巴格|铃瑚": 2,
+  "莉格露·奈特巴格|键山雏": 2,
+  "莉格露·奈特巴格|露娜切露德": 2,
+  "莉格露·奈特巴格|饕餮尤魔": 2,
+  "莉格露·奈特巴格|骊驹早鬼": 2,
+  "莉格露·奈特巴格|鬼人正邪": 2,
+  "莉莉卡·普莉兹姆利巴|露娜萨·普莉兹姆利巴": 100,
+  "莉莉霍瓦特|菅牧典": 2,
+  "莉莉霍瓦特|蕾拉·普莉兹姆利巴": 2,
+  "莉莉霍瓦特|蕾蒂·霍瓦特洛克": 2,
+  "莉莉霍瓦特|豫母都日狭美": 2,
+  "莉莉霍瓦特|赤蛮奇": 2,
+  "莉莉霍瓦特|赫卡提亚·拉碧斯拉祖利": 2,
+  "莉莉霍瓦特|道神驯子": 2,
+  "莉莉霍瓦特|铃瑚": 2,
+  "莉莉霍瓦特|键山雏": 2,
+  "莉莉霍瓦特|露娜切露德": 2,
+  "莉莉霍瓦特|风见幽香": 73,
+  "莉莉霍瓦特|饕餮尤魔": 2,
+  "莉莉霍瓦特|骊驹早鬼": 2,
+  "莉莉霍瓦特|鬼人正邪": 2,
+  "菅牧典|蕾拉·普莉兹姆利巴": 2,
+  "菅牧典|蕾蒂·霍瓦特洛克": 2,
+  "菅牧典|豫母都日狭美": 2,
+  "菅牧典|赤蛮奇": 2,
+  "菅牧典|赫卡提亚·拉碧斯拉祖利": 2,
+  "菅牧典|道神驯子": 2,
+  "菅牧典|铃瑚": 2,
+  "菅牧典|键山雏": 2,
+  "菅牧典|露娜切露德": 2,
+  "菅牧典|饕餮尤魔": 2,
+  "菅牧典|骊驹早鬼": 2,
+  "菅牧典|鬼人正邪": 2,
+  "蓬莱山辉夜|藤原妹红": -42,
+  "蓬莱山辉夜|铃仙·优昙华院·因幡": 12,
+  "蓬莱山辉夜|铃瑚": 22,
+  "蕾拉·普莉兹姆利巴|蕾蒂·霍瓦特洛克": 2,
+  "蕾拉·普莉兹姆利巴|豫母都日狭美": 2,
+  "蕾拉·普莉兹姆利巴|赤蛮奇": 2,
+  "蕾拉·普莉兹姆利巴|赫卡提亚·拉碧斯拉祖利": 2,
+  "蕾拉·普莉兹姆利巴|道神驯子": 2,
+  "蕾拉·普莉兹姆利巴|铃瑚": 2,
+  "蕾拉·普莉兹姆利巴|键山雏": 2,
+  "蕾拉·普莉兹姆利巴|露娜切露德": 2,
+  "蕾拉·普莉兹姆利巴|饕餮尤魔": 2,
+  "蕾拉·普莉兹姆利巴|骊驹早鬼": 2,
+  "蕾拉·普莉兹姆利巴|鬼人正邪": 2,
+  "蕾蒂·霍瓦特洛克|豫母都日狭美": 2,
+  "蕾蒂·霍瓦特洛克|赤蛮奇": 2,
+  "蕾蒂·霍瓦特洛克|赫卡提亚·拉碧斯拉祖利": 2,
+  "蕾蒂·霍瓦特洛克|道神驯子": 2,
+  "蕾蒂·霍瓦特洛克|铃瑚": 2,
+  "蕾蒂·霍瓦特洛克|键山雏": 2,
+  "蕾蒂·霍瓦特洛克|露娜切露德": 2,
+  "蕾蒂·霍瓦特洛克|饕餮尤魔": 2,
+  "蕾蒂·霍瓦特洛克|骊驹早鬼": 2,
+  "蕾蒂·霍瓦特洛克|鬼人正邪": 2,
+  "藤原妹红|铃仙·优昙华院·因幡": 76,
+  "西行寺幽幽子|魂魄妖忌": 27,
+  "西行寺幽幽子|魂魄妖梦": 100,
+  "豫母都日狭美|赤蛮奇": 2,
+  "豫母都日狭美|赫卡提亚·拉碧斯拉祖利": 2,
+  "豫母都日狭美|道神驯子": 2,
+  "豫母都日狭美|铃瑚": 2,
+  "豫母都日狭美|键山雏": 2,
+  "豫母都日狭美|露娜切露德": 2,
+  "豫母都日狭美|饕餮尤魔": 2,
+  "豫母都日狭美|骊驹早鬼": 2,
+  "豫母都日狭美|鬼人正邪": 2,
+  "赤蛮奇|赫卡提亚·拉碧斯拉祖利": 2,
+  "赤蛮奇|道神驯子": 2,
+  "赤蛮奇|铃瑚": 2,
+  "赤蛮奇|键山雏": 2,
+  "赤蛮奇|露娜切露德": 2,
+  "赤蛮奇|饕餮尤魔": 2,
+  "赤蛮奇|骊驹早鬼": 2,
+  "赤蛮奇|鬼人正邪": 2,
+  "赫卡提亚·拉碧斯拉祖利|道神驯子": 2,
+  "赫卡提亚·拉碧斯拉祖利|铃瑚": 2,
+  "赫卡提亚·拉碧斯拉祖利|键山雏": 2,
+  "赫卡提亚·拉碧斯拉祖利|露娜切露德": 2,
+  "赫卡提亚·拉碧斯拉祖利|饕餮尤魔": 2,
+  "赫卡提亚·拉碧斯拉祖利|骊驹早鬼": 2,
+  "赫卡提亚·拉碧斯拉祖利|鬼人正邪": 2,
+  "道神驯子|铃瑚": 2,
+  "道神驯子|键山雏": 2,
+  "道神驯子|露娜切露德": 2,
+  "道神驯子|饕餮尤魔": 2,
+  "道神驯子|骊驹早鬼": 2,
+  "道神驯子|鬼人正邪": 2,
+  "铃瑚|键山雏": 2,
+  "铃瑚|露娜切露德": 2,
+  "铃瑚|饕餮尤魔": 2,
+  "铃瑚|骊驹早鬼": 2,
+  "铃瑚|鬼人正邪": 2,
+  "键山雏|露娜切露德": 2,
+  "键山雏|饕餮尤魔": 2,
+  "键山雏|骊驹早鬼": 2,
+  "键山雏|鬼人正邪": 2,
+  "露娜切露德|饕餮尤魔": 2,
+  "露娜切露德|骊驹早鬼": 2,
+  "露娜切露德|鬼人正邪": 2,
+  "饕餮尤魔|骊驹早鬼": 2,
+  "饕餮尤魔|鬼人正邪": 2,
+  "骊驹早鬼|鬼人正邪": 2,
+  "魂魄妖忌|魂魄妖梦": 17
+ },
+ "travel": {
+  "三途川": {
+   "中有之道": 10,
+   "彼岸": 15
+  },
+  "中有之道": {
+   "三途川": 10,
+   "人类村落": 45,
+   "赛之河原": 10
+  },
+  "九天瀑布": {
+   "妖怪之山": 20
+  },
+  "人类村落": {
+   "中有之道": 45,
+   "博丽神社": 25,
+   "命莲寺": 15,
+   "太阳花田": 35,
+   "妖怪兽道": 20,
+   "妖怪狸森林": 35,
+   "寺子屋": 8,
+   "幻想风穴": 40,
+   "梦境世界": 120,
+   "神灵庙": 20,
+   "稗田邸": 6,
+   "铃奈庵": 5,
+   "香霖堂": 15,
+   "魔法森林": 25
+  },
+  "再思之道": {
+   "赛之河原": 15
+  },
+  "冥界": {
+   "幽明结界": 10,
+   "白玉楼": 5
+  },
+  "博丽神社": {
+   "人类村落": 25,
+   "命莲寺": 15,
+   "妖怪兽道": 10,
+   "间歇泉": 25,
+   "雾之湖": 35,
+   "香霖堂": 30,
+   "魔界": 120
+  },
+  "命莲寺": {
+   "人类村落": 15,
+   "博丽神社": 15,
+   "命莲寺墓地": 5
+  },
+  "命莲寺墓地": {
+   "命莲寺": 5
+  },
+  "地灵殿": {
+   "旧地狱": 10,
+   "间歇泉": 10
+  },
+  "天界": {
+   "妖怪之山": 90
+  },
+  "太阳花田": {
+   "人类村落": 35
+  },
+  "妖怪之山": {
+   "九天瀑布": 20,
+   "天界": 90,
+   "妖怪兽道": 30,
+   "守矢神社": 15,
+   "幻想乡上空": 25,
+   "无名之丘": 20,
+   "月之都": 240,
+   "玄武涧": 20,
+   "虹龙洞": 10,
+   "迷途竹林": 35,
+   "间歇泉": 25,
+   "雾之湖": 15
+  },
+  "妖怪兽道": {
+   "人类村落": 20,
+   "博丽神社": 10,
+   "妖怪之山": 30
+  },
+  "妖怪狸森林": {
+   "人类村落": 35
+  },
+  "守矢神社": {
+   "妖怪之山": 15
+  },
+  "寺子屋": {
+   "人类村落": 8
+  },
+  "幻想乡上空": {
+   "妖怪之山": 25,
+   "辉针城": 10
+  },
+  "幻想风穴": {
+   "人类村落": 40,
+   "间歇泉": 15
+  },
+  "幽明结界": {
+   "冥界": 10
+  },
+  "彼岸": {
+   "三途川": 15,
+   "白玉楼": 10
+  },
+  "无名之丘": {
+   "妖怪之山": 20,
+   "迷途竹林": 25
+  },
+  "旧地狱": {
+   "地灵殿": 10,
+   "旧都": 15
+  },
+  "旧都": {
+   "旧地狱": 15,
+   "间歇泉": 15
+  },
+  "月之都": {
+   "妖怪之山": 240
+  },
+  "梦境世界": {
+   "人类村落": 120
+  },
+  "永远亭": {
+   "迷途竹林": 20
+  },
+  "玄武涧": {
+   "妖怪之山": 20,
+   "魔法森林": 30
+  },
+  "玛格特洛依德邸": {
+   "雾之湖": 10,
+   "魔法森林": 10
+  },
+  "白玉楼": {
+   "冥界": 5,
+   "彼岸": 10
+  },
+  "神灵庙": {
+   "人类村落": 20
+  },
+  "稗田邸": {
+   "人类村落": 6
+  },
+  "红魔馆": {
+   "雾之湖": 8
+  },
+  "虹龙洞": {
+   "妖怪之山": 10
+  },
+  "赛之河原": {
+   "中有之道": 10,
+   "再思之道": 15
+  },
+  "辉针城": {
+   "幻想乡上空": 10
+  },
+  "迷途竹林": {
+   "妖怪之山": 35,
+   "无名之丘": 25,
+   "永远亭": 20
+  },
+  "铃奈庵": {
+   "人类村落": 5
+  },
+  "间歇泉": {
+   "博丽神社": 25,
+   "地灵殿": 10,
+   "妖怪之山": 25,
+   "幻想风穴": 15,
+   "旧都": 15
+  },
+  "雾之湖": {
+   "博丽神社": 35,
+   "妖怪之山": 15,
+   "玛格特洛依德邸": 10,
+   "红魔馆": 8,
+   "魔法森林": 20
+  },
+  "雾雨邸": {
+   "魔法森林": 10
+  },
+  "香霖堂": {
+   "人类村落": 15,
+   "博丽神社": 30,
+   "魔法森林": 15
+  },
+  "魔法森林": {
+   "人类村落": 25,
+   "玄武涧": 30,
+   "玛格特洛依德邸": 10,
+   "雾之湖": 20,
+   "雾雨邸": 10,
+   "香霖堂": 15
+  },
+  "魔界": {
+   "博丽神社": 120
+  }
+ },
+ "visits": 40
+}
