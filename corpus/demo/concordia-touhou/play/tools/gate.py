@@ -23,15 +23,20 @@ BATTLE_CHECK = "\n".join([
     "import sys",
     "sys.path.insert(0, %r)" % PLAY,
     "import world, sidequest.model as sq",
+    "from sidequest import nature as nm",
     "from combat import launch",
     "w = world.World()",
     "bad = sq.validate(w)",
     "assert not bad, bad",
+    "codes = set(t.get('nature') for t in sq.load())",
+    "assert codes <= set(nm.NATURES), codes",
     "t = sq.find(w, '夜巡')",
-    "r = launch.run_battle(sq.build_spec(t, w), headless=True)",
+    "sp = sq.build_spec(t, w)",
+    "assert sp['nature'] == 'spar' and sp['lives'] >= 2, sp",
+    "r = launch.run_battle(sp, headless=True)",
     "assert r['outcome'] in ('won', 'lost', 'timeout'), r",
     "assert sq.settle(w, t, r)",
-    "print('战斗链路 ok：%s / %s' % (t['id'], r['outcome']))",
+    "print('战斗链路 ok：%s / %s / %s' % (t['id'], t.get('nature'), r['outcome']))",
 ])
 
 

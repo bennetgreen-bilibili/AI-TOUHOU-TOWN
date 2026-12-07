@@ -94,6 +94,11 @@ def _draw(screen, battle, font, small, stars, paused):
     frac = max(0.0, e["hp"] / e["hp_max"]) if e["hp_max"] else 0.0
     pygame.draw.rect(screen, (50, 50, 70), (40, 26, W - 80, 8), border_radius=3)
     pygame.draw.rect(screen, C_ENEMY, (40, 26, int((W - 80) * frac), 8), border_radius=3)
+    label = battle.spec.get("nature_label")
+    if label:
+        s = small.render("【%s】难度 %d/5" % (label, int(battle.spec.get("difficulty", 2))),
+                         True, C_DIM)
+        screen.blit(s, (16, 48))
 
     for b in battle.bullets:
         color = C_BULLET.get(b["kind"], (255, 255, 255))

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""弹幕引擎与支线的机械测试。"""
+"""弹幕引擎、支线性质与结算的机械测试。"""
 
 import copy
 import os
@@ -12,6 +12,7 @@ if PLAY not in sys.path:
 import world as world_mod
 from combat import engine
 from sidequest import model as sq
+from sidequest import nature as nat_mod
 
 
 def _spec(**kw):
@@ -34,6 +35,11 @@ def test_battle_construct_and_result_shape():
                 "enemy", "enemy_hp", "enemy_hp_max"):
         assert key in r, key
     assert r["outcome"] == "running"
+
+
+def test_battle_uses_spec_lives():
+    b = engine.Battle(_spec(lives=2))
+    assert b.result()["lives"] == 2
 
 
 def test_battle_headless_deterministic():
@@ -75,41 +81,121 @@ def _world():
     return world_mod.World()
 
 
+def _aff(w, name):
+    return int((w.actor(w.player).get("aff") or {}).get(name, 0))
+
+
 def test_templates_validate_against_world():
     assert sq.validate(_world()) == []
 
 
-def test_build_spec_matches_template():
+def test_every_template_has_known_nature():
+    w = _world()
+    for t in sq.load():
+        assert t.get("nature") in nat_mod.NATURES, t.get("id")
+        assert nat_mod.NATURES[t["nature"]]["label"]
+
+
+def test_build_spec_applies_nature_and_context():
     w = _world()
     t = sq.find(w, "夜巡")
     s = sq.build_spec(t, w)
-    assert s["enemy"] == t["enemy"]
-    assert s["enemy_hp"] == float(t["enemy_hp"])
+    assert s["nature"] == "spar"
+    assert s["enemy_hp"] < float(t["enemy_hp"])          # 切磋手下留情
+    assert s["lives"] == 3
     assert len(s["phases"]) == len(t["phases"])
     assert s["seed"] == w.seed
+    for p in s["phases"]:
+        assert 40 <= p["speed"] <= 300
 
 
-def test_settle_win_writes_coins_rel_fact():
+def test_build_spec_harder_when_exterminate():
+    w = _world()
+    base = dict(sq.find(w, "夜巡"))
+    base["nature"] = "exterminate"
+    hard = sq.build_spec(base, w)
+    soft = sq.build_spec(sq.find(w, "夜巡"), w)
+    assert hard["enemy_hp"] > soft["enemy_hp"]
+    assert hard["bombs"] < soft["bombs"]
+
+
+def test_build_spec_context_hostile_and_hurt():
+    w = _world()
+    t = sq.find(w, "夜巡")
+    soft = sq.build_spec(t, w)
+    w.actor(w.player).setdefault("aff", {})[t["enemy"]] = -50   # 你讨厌他
+    w.actor(w.player)["body"] = 20                              # 带伤
+    hard = sq.build_spec(t, w)
+    assert hard["enemy_hp"] > soft["enemy_hp"]
+    assert hard["lives"] == 2
+
+
+def test_summary_line_has_nature_and_stars():
+    w = _world()
+    line = sq.summary(sq.find(w, "夜巡"), w)
+    assert "【切磋】" in line and "★" in line and "难度" in line
+
+
+def test_settle_spar_win_is_small_reward():
     w = _world()
     t = sq.find(w, "夜巡")
     me = w.actor(w.player)
     coins0 = int(me.get("coins") or 0)
+    rel0 = _aff(w, t["enemy"])
     lines = sq.settle(w, t, {"outcome": "won", "time": 8.0, "graze": 9})
-    assert lines and "报酬" in lines[-1]
-    assert int(me.get("coins") or 0) == coins0 + int(t["reward"]["coins"])
+    eff = nat_mod.NATURES["spar"]["win"]
+    assert lines and "【切磋】" not in lines[0]
+    assert any("结算（切磋）" in ln for ln in lines), lines
+    assert int(me.get("coins") or 0) == coins0 + eff["coins"]
+    assert _aff(w, t["enemy"]) == rel0 + eff["rel"]
     assert w.d["battles"][-1]["outcome"] == "won"
+    assert w.d["battles"][-1]["nature"] == "spar"
 
 
-def test_settle_lost_is_light_penalty():
+def test_settle_spar_lost_is_light():
     w = _world()
     t = sq.find(w, "夜巡")
     me = w.actor(w.player)
     me["coins"] = 50
     body0 = int(me.get("body", 10) or 10)
+    rel0 = _aff(w, t["enemy"])
     lines = sq.settle(w, t, {"outcome": "lost", "time": 5.0, "graze": 0})
-    assert lines and "损失" in lines[-1]
-    assert me["coins"] == 50 - int(t["penalty"]["coins"])
+    assert any("结算（切磋）" in ln for ln in lines)
+    assert me["coins"] == 50                                # 切磋输了不扣钱
     assert int(me.get("body", 10)) == max(1, body0 - 1)
+    assert _aff(w, t["enemy"]) >= rel0                     # 输了也不掉好感
+
+
+def test_settle_duel_lost_hurts_more():
+    w = _world()
+    t = dict(sq.find(w, "夜巡"))
+    t["nature"] = "duel"
+    me = w.actor(w.player)
+    me["coins"] = 50
+    body0 = int(me.get("body", 10) or 10)
+    rel0 = _aff(w, t["enemy"])
+    lines = sq.settle(w, t, {"outcome": "lost", "time": 5.0, "graze": 0})
+    eff = nat_mod.NATURES["duel"]["lose"]
+    assert any("结算（决斗）" in ln for ln in lines)
+    assert me["coins"] == 50 - eff["coins"]
+    assert int(me.get("body", 10)) == max(1, body0 - eff["body"])
+    assert _aff(w, t["enemy"]) == rel0 + eff["rel"]
+
+
+def test_settle_timeout_is_gentler_than_loss():
+    w = _world()
+    t = dict(sq.find(w, "夜巡"))
+    t["nature"] = "exterminate"
+    me = w.actor(w.player)
+    me["coins"] = 100
+    body0 = int(me.get("body", 10) or 10)
+    rel0 = _aff(w, t["enemy"])
+    lines = sq.settle(w, t, {"outcome": "timeout", "time": 60.0, "graze": 3})
+    eff = nat_mod.NATURES["exterminate"]["timeout"]
+    assert any("未分胜负" in ln for ln in lines)
+    assert me["coins"] == 100
+    assert int(me.get("body", 10)) == max(1, body0 - eff["body"])
+    assert _aff(w, t["enemy"]) == rel0 + eff["rel"]
 
 
 def test_settle_closed_changes_nothing():

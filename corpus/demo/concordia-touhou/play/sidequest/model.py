@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """sidequest/model.py —— 支线模板的读取、校验、打包与结算。
 
-模板只引用世界里真实存在的人与地点；一场弹幕 = engine 的 spec，
-所以模板里出现的字段（enemy_hp/phases/bombs）和引擎完全一致。
+模板只引用世界里真实存在的人与地点；一场弹幕 = engine 的 spec。
+胜负的分量与难度不写在模板里，由 nature（战斗性质）决定：
+nature.py 给基础系数，这里再按现场上下文（好感、体力、昼夜）微调。
 """
 
 import json
@@ -10,6 +11,7 @@ import os
 import sys
 
 from combat import engine
+from sidequest import nature as nature_mod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = os.path.join(HERE, "templates.json")
@@ -56,6 +58,8 @@ def validate(world, templates=None):
             problems.append("%s：enemy「%s」不在世界里" % (tag, t["enemy"]))
         if t.get("place") and t["place"] not in places:
             problems.append("%s：place「%s」不在世界里" % (tag, t["place"]))
+        if t.get("nature") not in nature_mod.NATURES:
+            problems.append("%s：nature「%s」不认识" % (tag, t.get("nature")))
         hp = t.get("enemy_hp")
         if not isinstance(hp, (int, float)) or not 30 <= hp <= 300:
             problems.append("%s：enemy_hp 应在 30..300" % tag)
@@ -122,15 +126,38 @@ def encounter(world, chance=0.06, cooldown=90):
     return tpl
 
 
+def summary(tpl, world=None):
+    """给玩家的性质/难度一行。"""
+    nat, code = nature_mod.get(tpl)
+    return nature_mod.line(world, tpl, nat, code)
+
+
 def build_spec(tpl, world=None):
-    """模板 → engine spec（只留引擎认识的字段）。"""
+    """模板 + 性质 + 现场 → engine spec；数值在这里定死，引擎不含规则。"""
+    nat, code = nature_mod.get(tpl)
+    diff = nat["difficulty"]
+    hp_mul, bullet_mul, lives, notes = nature_mod.context(world, tpl)
+    hp = max(20, int(round(float(tpl.get("enemy_hp", 80)) * diff["hp_mul"] * hp_mul)))
+    phases = []
+    for p in tpl.get("phases") or []:
+        q = dict(p)
+        q["n"] = max(2, int(round(int(q.get("n", 8)) * diff["bullet_mul"] * bullet_mul)))
+        q["speed"] = max(40.0, round(float(q.get("speed", 110)) * diff["speed_mul"], 1))
+        phases.append(q)
+    stars, _ = nature_mod.stars(world, tpl, nat)
     return {
         "seed": int(getattr(world, "seed", 17)) if world is not None else 17,
         "title": tpl.get("title") or "弹幕",
         "enemy": tpl.get("enemy") or "???",
-        "enemy_hp": float(tpl.get("enemy_hp", 80)),
-        "bombs": int(tpl.get("bombs", 2)),
-        "phases": [dict(p) for p in (tpl.get("phases") or [])],
+        "enemy_hp": hp,
+        "bombs": max(1, min(4, int(tpl.get("bombs", 2)) + int(nat.get("bombs_delta", 0)))),
+        "lives": lives,
+        "phases": phases,
+        "nature": code,
+        "nature_label": nat["label"],
+        "stakes": nat["stakes"],
+        "difficulty": stars,
+        "notes": list(notes),
     }
 
 
@@ -138,49 +165,84 @@ def _coins(me, dv):
     me["coins"] = max(0, int(me.get("coins") or 0) + int(dv))
 
 
+def _apply(world, me, enemy, eff):
+    """按性质效果写回世界，返回要显示的一行效果。"""
+    coins = int(eff.get("coins", 0))
+    rel = int(eff.get("rel", 0))
+    body = int(eff.get("body", 0))
+    _coins(me, coins)
+    if rel:
+        # 关系轴是玩家一侧的 aff（ui.show_info 读的就是它）
+        world._rel_add(world.player, enemy, rel)
+    if body:
+        me["body"] = max(1, int(me.get("body", 10) or 10) - body)
+    return coins, rel, body
+
+
+def _cost(eff):
+    """损失表里的 coins 写的是正数金额，结算时转成负数。"""
+    e = dict(eff or {})
+    e["coins"] = -abs(int(e.get("coins", 0)))
+    return e
+
+
+def _effect_line(label, coins, rel, body, enemy, stats, prefix=""):
+    parts = []
+    if coins:
+        parts.append("文钱 %+d" % coins)
+    if rel:
+        parts.append("%s好感 %+d" % (enemy, rel))
+    if body:
+        parts.append("体力 %+d" % -body)
+    detail = "，".join(parts) or "无得失"
+    return "结算（%s）：%s%s；%s。" % (label, prefix, detail, stats)
+
+
 def settle(world, tpl, result):
-    """把一场胜负写回世界，返回要说给玩家听的几行字。"""
+    """把一场胜负按性质写回世界，返回要说给玩家听的几行字。"""
     result = result or {}
     outcome = result.get("outcome")
+    nat, code = nature_mod.get(tpl)
+    label = nat["label"]
     me = world.d["actors"].get(world.player) or {}
     enemy = tpl.get("enemy") or ""
-    reward = tpl.get("reward") or {}
-    penalty = tpl.get("penalty") or {}
     stats = "擦弹 %d，用时 %.1f 秒" % (int(result.get("graze") or 0),
                                     float(result.get("time") or 0.0))
     lines = []
+    effect = None
 
     if outcome == "won":
-        coins = int(reward.get("coins", 0))
-        rel = int(reward.get("rel", 0))
-        _coins(me, coins)
-        if rel:
-            world._rel_add(world.player, enemy, rel)
-        world.add_fact("%s 在「%s」中赢了 %s 一场弹幕。" % (world.player, tpl.get("title"), enemy),
+        coins, rel, body = _apply(world, me, enemy, nat["win"])
+        world.add_fact("%s 在「%s」（%s）中赢了 %s。" % (world.player, tpl.get("title"), label, enemy),
                        visible=0.7)
         lines.append(tpl.get("win") or "你赢了。")
-        lines.append("报酬：%d 文，%s好感 %+d；%s。" % (coins, enemy, rel, stats))
+        lines.append(nat.get("win_line") or "")
+        effect = _effect_line(label, coins, rel, body, enemy, stats)
     elif outcome == "lost":
-        coins = int(penalty.get("coins", 0))
-        rel = int(penalty.get("rel", 0))
-        _coins(me, -coins)
-        me["body"] = max(1, int(me.get("body", 10) or 10) - 1)
-        if rel:
-            world._rel_add(world.player, enemy, rel)
-        world.add_fact("%s 在「%s」中输给了 %s。" % (world.player, tpl.get("title"), enemy),
+        coins, rel, body = _apply(world, me, enemy, _cost(nat["lose"]))
+        world.add_fact("%s 在「%s」（%s）中输给了 %s。" % (world.player, tpl.get("title"), label, enemy),
                        visible=0.6)
         lines.append(tpl.get("lose") or "你输了。")
-        lines.append("损失：%d 文，体力 -1，%s好感 %+d；%s。" % (coins, enemy, rel, stats))
+        lines.append(nat.get("lose_line") or "")
+        effect = _effect_line(label, coins, rel, body, enemy, stats)
+    elif outcome == "timeout":
+        coins, rel, body = _apply(world, me, enemy, _cost(nat["timeout"]))
+        world.add_fact("%s 与 %s 的「%s」（%s）未分胜负。" % (world.player, enemy, tpl.get("title"), label),
+                       visible=0.5)
+        lines.append("打到时限，双方都没能分出胜负。")
+        effect = _effect_line(label, coins, rel, body, enemy, stats, prefix="未分胜负，")
     elif outcome == "closed":
         lines.append("你退出了弹幕。支线没有结果，也没有损失。")
     else:
         err = result.get("error") or "弹幕没能正常结束"
         lines.append("弹幕窗没有跑完（%s）。这次不算数。" % err)
 
-    if outcome in ("won", "lost"):
+    if effect:
+        lines.append(effect)
+    if outcome in ("won", "lost", "timeout"):
         world.d.setdefault(STATE_KEY, []).append({
             "id": tpl.get("id"), "title": tpl.get("title"), "enemy": enemy,
-            "outcome": outcome, "minutes": world.minutes,
+            "nature": code, "outcome": outcome, "minutes": world.minutes,
         })
         world.d[STATE_KEY][:] = world.d[STATE_KEY][-80:]
-    return lines
+    return [ln for ln in lines if ln]

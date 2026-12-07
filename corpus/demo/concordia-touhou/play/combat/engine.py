@@ -35,7 +35,7 @@ class Battle(object):
         self.bullets = []
         self.player = {
             "x": W / 2.0, "y": H - 96.0, "r": PLAYER_R,
-            "hp": 3, "hp_max": 3, "lives": 3,
+            "hp": 3, "hp_max": 3, "lives": int(self.spec.get("lives", 3)),
             "bombs": int(self.spec.get("bombs", 2)),
             "invuln": 0.0, "focused": False, "graze": 0, "hits": 0,
             "shot_cd": 0.0,

@@ -407,15 +407,17 @@ def set_api(ui, host, args, world):
 
 def battle_run(tpl, world, ui):
     """开一场弹幕窗，把胜负结算写回世界。"""
+    spec = sidequest.build_spec(tpl, world)
     print("  【%s】" % (tpl.get("title") or "弹幕"))
+    print("  " + sidequest.summary(tpl, world))
     if tpl.get("reason"):
         print("  " + tpl["reason"])
     if tpl.get("intro"):
         print("  " + tpl["intro"])
     clock = "%02d:%02d" % (world.fmt()[1], world.fmt()[2])
-    ui.push(clock, "【支线】%s" % (tpl.get("title") or "弹幕"))
+    ui.push(clock, "【支线·%s】%s" % (spec.get("nature_label"), tpl.get("title") or "弹幕"))
     print("  弹幕窗开了：方向键/WASD 移动，Shift 低速，X 符卡，Esc 暂停。")
-    result = battle_launch.run_battle(sidequest.build_spec(tpl, world))
+    result = battle_launch.run_battle(spec)
     for line in sidequest.settle(world, tpl, result):
         print("  " + line)
         ui.push("", line)

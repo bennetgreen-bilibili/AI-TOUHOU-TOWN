@@ -42,8 +42,9 @@ PLAY_LOCAL_MODEL=qwen35-4b-abliterated:latest
 /api
 ```
 
-打包：双击 `play/build_exe.bat`，产物 `dist/幻想乡日常.exe`（约 9.7 MB，需 Python 3.12 + pyinstaller）。
-战斗窗需要 `pygame-ce`（`pip install pygame-ce`）；没有 pygame 时，其余玩法不受影响。
+打包：双击 `play/build_exe.bat`，产物 `dist/幻想乡日常.exe`（约 29.3 MB，pygame 已打入；需 Python 3.12+ + pyinstaller）。
+exe 用 `--onefile --runtime-tmpdir .` 构建，启动时解压到 exe 同目录，不依赖 `%TEMP%`；打包与排错见 [`BUILD_NOTES.md`](BUILD_NOTES.md)。
+源码模式战斗窗需要 `pygame-ce`（`pip install pygame-ce`）；没有 pygame 时，其余玩法不受影响。
 
 ## 一回合发生什么
 
@@ -82,6 +83,26 @@ PLAY_LOCAL_MODEL=qwen35-4b-abliterated:latest
 /quit           退出（会存一次）
 ```
 
+## 战斗与支线（v0.32）
+
+胜负影响与难度由**战斗性质**决定，模板只负责「谁、在哪、为什么打」和敌人基础血量。
+
+| 性质 | 类型 | 难度 | 赢了 | 输了 | 超时 |
+|---|---|---|---|---|---|
+| 切磋 `spar` | 友好比试 | ★ | 文钱+、好感+、体力- | 体力-、好感+ | 体力- |
+| 游戏 `game` | 玩闹弹幕 | ★ | 文钱+、好感+ | 好感+ | 无 |
+| 决斗 `duel` | 认真分胜负 | ★★ | 文钱++、好感+、体力- | 体力--、好感- | 体力- |
+| 守护 `defend` | 守住某处 | ★★★ | 文钱++、好感++、体力- | 文钱-、好感-、体力-- | 体力- |
+| 讨伐 `exterminate` | 退治妖怪 | ★★★ | 文钱+++、好感+、体力-- | 文钱--、体力--、好感- | 体力- |
+| 突发 `emergency` | 遭遇战 | ★★★+ | 文钱++、好感++、体力- | 体力--、好感- | 体力-- |
+
+难度再叠加现场上下文：玩家对敌人好感 ≥40 → 对方留手（血量/弹幕 -8%/-10%）；
+≤-20 → 动真格（+8%/+10%）；玩家体力 <40 → 少一条残机；夜间（21:00–05:00）妖怪/幽灵类敌人 +5% 血量。
+
+敌人基础血量只是底子，实际以「性质系数 × 上下文」结算；`/battle` 只缺省挑当前地点一场，
+也可以 `/battle 夜巡的加练` 指定。随机遭遇只出现在交互模式（6%、90 分钟冷却，`--no-encounter` 可关）。
+模板在 `play/sidequest/templates.json`，性质表在 `play/sidequest/nature.py`。
+
 ## 目录
 
 ```text
@@ -92,11 +113,11 @@ play/
   gm.py           主持人：prompt、一次调用、JSON 抽取、拒答识别、规则兜底
   ui.py           终端界面（中文双宽）
   combat/         实时弹幕：engine（逻辑）/ window（pygame）/ launch（起窗）
-  sidequest/      支线模板 templates.json + model.py（校验/打包/结算）
+  sidequest/      支线模板 templates.json + nature.py（性质/难度/结算）+ model.py（校验/打包）
   make_world.py   由地图/日程/关系数据生成 playdata_world.json
   test_play.py    历史自检（211 项，0 调用）
   tests/          test_legacy（34 项包装）+ test_tracing + test_save_schema
-                  + test_combat + test_combat_window（共 53 项）
+                  + test_combat（含性质）+ test_combat_window（共 60 项）
   tools/          gate / runner / golden / validate / ui_snapshot
   phrases.json    动作词条库（575 条）
 ```
@@ -113,11 +134,11 @@ play/
 | [`docs/IMPROVE-PLAN.md`](../../../docs/IMPROVE-PLAN.md) | 流程改进方案 |
 | [`CORPUS.md`](../../CORPUS.md) | 语料库结构、管线、边界 |
 
-## 已知限制（v0.31）
+## 已知限制（v0.32）
 
-- `world.py` 已拆成 `core/` 8 个模块（机械搬运，行为零变化）；exe 在 B4 后重新打包。
+- `world.py` 已拆成 `core/` 8 个模块（机械搬运，行为零变化）；exe 在 B4.1 后重新打包。
 - 存档有 `schema_version=1` 与迁移入口；旧 v0 存档仍可直接读。
 - UI 已有 3 地点 × 3 宽度快照门禁，但配色/小屏仍未做响应式。
-- 无主线：玩家自由行动；战斗与支线已接（5 条模板），但模板数量、难度分层和 AI 组装仍待补（B-002/B-014/B-015）。
-- 弹幕窗固定 480×640；没有做分辨率/手柄适配，失败惩罚故意很轻。
+- 无主线：玩家自由行动；战斗与支线已接（6 条模板），性质系统已决定难度与结算，但模板数量、敌人个体差异与 AI 组装仍待补（B-014/B-015）。
+- 弹幕难度数值仍是第一版，真机手感需要试玩后再调；弹幕窗固定 480×640，没有做分辨率/手柄适配。
 - 真机验证依赖模型调用；已有 `--trace` / `--replay` 与 7 天黄金基线。
