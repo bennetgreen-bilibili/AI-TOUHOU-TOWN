@@ -36,3 +36,6 @@ corpus/demo/concordia-touhou/run_play.ini
 # 系统杂项
 .DS_Store
 Thumbs.db
+
+# 运行时存档（任意 dist 下）
+**/dist/saves/
