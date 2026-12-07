@@ -4,8 +4,9 @@ cd /d "%~dp0"
 echo 正在打包 幻想乡日常.exe ...
 python -m pip install --upgrade --quiet pyinstaller || goto :err
 python -m PyInstaller --noconfirm --clean --onefile --console --runtime-tmpdir . ^
-  --name "幻想乡日常" --paths . --distpath ../dist --workpath ../build ^
-  --specpath ../build --add-data "%~dp0playdata_world.json;." run_play.py || goto :err
+  --name "幻想乡日常" --paths . --hidden-import pygame --distpath ../dist --workpath ../build ^
+  --specpath ../build --add-data "%~dp0playdata_world.json;." ^
+  --add-data "%~dp0sidequest\templates.json;sidequest" run_play.py || goto :err
 rem 首次打包时补一份配置模板；已有就绝不动它（升级不用重填 API）
 if not exist "..\dist\API配置.txt" copy /y "API配置示例.txt" "..\dist\API配置.txt" >nul
 echo.

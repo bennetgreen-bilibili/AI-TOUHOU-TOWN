@@ -1677,3 +1677,13 @@ v26 只让关系在数值上动，v27 让它在世界里动起来、并且看得
 - 修复 `.gitignore` 锚定：`**/play/tests/_tmp/`、`**/play/gate-report.json`、`**/play/saves/`，运行产物不再入库。
 - 已用拆分后代码重打包 `dist/幻想乡日常.exe`（9.71 MB）并用假模型冒烟通过。
 - exe 启动修复：打包加 `--runtime-tmpdir .`，onefile 改在 exe 同目录解压，解决默认 `%TEMP%` 下「Could not create temporary directory!」启动失败；`build_exe.bat` 已同步。
+
+## 2026-12-08 · B4 弹幕战斗 + 支线模板 + 主菜单（v0.31.0）
+
+- 新增 `play/combat/`：`engine.py` 纯逻辑实时弹幕（ring/aimed/rain/spiral、自动射击、擦弹、掉命清屏、符卡）、`window.py` pygame-ce 480×640 竖窗、`launch.py` 起窗/headless 双通道。
+- 新增 `play/sidequest/`：`templates.json` 5 条支线（夜巡的加练、半灵的试斩、雾之湖的采访、赛钱箱保卫战、图书馆的禁书），`model.py` 校验/打包/结算。
+- `run_play.py`：新增主菜单（新游戏/读档/退出，读档不重选角色）、`/battle [支线]`、交互模式随机遭遇（6%，90 分钟冷却）、`--no-encounter`。
+- 结算：胜 → 铜钱 + 好感 + 世界事实；负 → 少量铜钱/体力/好感，不 Game Over；退出不计。
+- 测试：新增 `play/tests/test_combat.py`（13 项）、`test_combat_window.py`（1 项，dummy 显示下跑窗口），共 53 项全绿；门禁新增「战斗链路」阶段。
+- 依赖：pygame-ce 2.5.8（仅战斗窗需要）；`build_exe.bat` 加 `--hidden-import pygame` 并打包 `sidequest/templates.json`。
+- 重新打包 `dist/幻想乡日常.exe`（29.3 MB，含 pygame）：headless `/battle` 与子进程弹幕窗均冒烟通过。

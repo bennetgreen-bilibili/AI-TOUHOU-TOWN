@@ -25,6 +25,8 @@ import gm                                                    # noqa: E402
 import tracing                                               # noqa: E402
 import ui as ui_mod                                          # noqa: E402
 import world as world_mod                                    # noqa: E402
+from combat import launch as battle_launch                   # noqa: E402
+from sidequest import model as sidequest                     # noqa: E402
 
 if getattr(sys, "frozen", False):
     HERE = os.path.dirname(sys.executable)
@@ -69,6 +71,7 @@ HELP = """\
   /look           看看周围
   /bag            看看自己身上有什么
   /hint [目标]    问 AI「怎么样才能…」，只给建议，不改变世界
+  /battle [支线]  打一场弹幕支线；不带名字就在当前地点挑一场
   /info [名字]    角色资料（身份/能力/人设/别名/符卡/关系）
   /rel            关系表（挚友/熟人/不对付/宿敌/不睦）
   /as 名字        换扮演的角色（如 /as 雾雨魔理沙）
@@ -402,6 +405,72 @@ def set_api(ui, host, args, world):
         cfg.local_model, cfg.ollama))
 
 
+def battle_run(tpl, world, ui):
+    """开一场弹幕窗，把胜负结算写回世界。"""
+    print("  【%s】" % (tpl.get("title") or "弹幕"))
+    if tpl.get("reason"):
+        print("  " + tpl["reason"])
+    if tpl.get("intro"):
+        print("  " + tpl["intro"])
+    clock = "%02d:%02d" % (world.fmt()[1], world.fmt()[2])
+    ui.push(clock, "【支线】%s" % (tpl.get("title") or "弹幕"))
+    print("  弹幕窗开了：方向键/WASD 移动，Shift 低速，X 符卡，Esc 暂停。")
+    result = battle_launch.run_battle(sidequest.build_spec(tpl, world))
+    for line in sidequest.settle(world, tpl, result):
+        print("  " + line)
+        ui.push("", line)
+    return result
+
+
+def do_battle(rest, world, ui):
+    tpl = sidequest.find(world, rest)
+    if tpl is None and not (rest or "").strip():
+        cand = sidequest.at_place(world)
+        if cand:
+            tpl = cand[0]
+    if tpl is None:
+        print("  这里没有可打的支线；可以 /battle 夜巡 指定名字。")
+        return
+    battle_run(tpl, world, ui)
+
+
+def main_menu(ui, idx):
+    """标题菜单：新游戏 / 读档 / 退出。返回 ("new",None)、("load",路径) 或 None。"""
+    entries = idx.get("entries") or []
+    lines = [
+        "",
+        "        " + "幻想乡日常",
+        "        —— 一个可以随便说话、随便走走的幻想乡 ——",
+        "",
+        "   1. 新游戏",
+        "   2. 读档（共 %d 份）" % len(entries),
+        "   3. 退出",
+        "",
+    ]
+    ui.draw(lines)
+    while True:
+        raw = ui.ask_raw(" 选择 [1/2/3]: ")
+        if raw in ("", "1"):
+            return ("new", None)
+        if raw == "2":
+            if not entries:
+                print("  还没有存档。")
+                continue
+            items = list_saves(ui, idx)
+            sel = ui.ask_raw(" 读哪一档？（回车取消）: ")
+            if not sel:
+                continue
+            try:
+                entry = items[int(sel) - 1]
+            except (ValueError, IndexError):
+                print("  没有这个序号。")
+                continue
+            return ("load", os.path.join(SAVE_DIR, entry["file"]))
+        if raw in ("3", "q", "quit"):
+            return None
+        print("  输入 1、2 或 3。")
+
+
 def handle_command(cmd, host, world, ui, args):
     """返回 (handled, new_host, new_world)"""
     parts = cmd.split(None, 1)
@@ -474,7 +543,11 @@ def handle_command(cmd, host, world, ui, args):
     if c in ("/bag", "/道具", "/物品"):
         ui.show_bag(world)
         return True, host, world
+    if c in ("/battle", "/duel", "/fight"):
+        do_battle(rest, world, ui)
+        return True, host, world
     if c in ("/hint", "/提示", "/advice"):
+        advice, src, err = gm.hint(world, host.cfg, rest, fake=getattr(args, "fake", False))
         advice, src, err = gm.hint(world, host.cfg, rest, fake=getattr(args, "fake", False))
         clock = "%02d:%02d" % (world.fmt()[1], world.fmt()[2])
         ui.push(clock, "【提示】%s" % (rest or "现在能做什么"))
@@ -524,13 +597,27 @@ def run(args):
     print("  " + describe_cfg(cfg, args))
     if CFG_FILES:
         print("  配置：%s" % "、".join(os.path.basename(p) for p in CFG_FILES))
-    host = gm.GM(world, cfg)
     ui = ui_mod.UI(plain=args.plain)
     idx = load_index()
     ui.auto_n = len([e for e in idx["entries"] if e.get("kind") == "auto"])
 
-    if not args.as_name and (getattr(args, "pick", False)
-                             or (not args.script and sys.stdin.isatty())):
+    loaded = bool(args.load)
+    if (not args.script and not args.as_name and not args.load
+            and sys.stdin.isatty()):
+        choice = main_menu(ui, idx)
+        if choice is None:
+            print("  下次见。")
+            return 0
+        if choice[0] == "load":
+            try:
+                world = world_mod.World.load(choice[1])
+            except Exception as exc:
+                print("  读档失败：%s" % exc)
+                return 1
+            loaded = True
+    host = gm.GM(world, cfg)
+    if not loaded and not args.as_name and (getattr(args, "pick", False)
+                                            or (not args.script and sys.stdin.isatty())):
         who = ui.pick_actor(world)
         world.set_player(who)
 
@@ -572,6 +659,12 @@ def run(args):
         save_auto(world, _safe(line)[:40], ui)
         ui.push("%02d:%02d" % (world.fmt()[1], world.fmt()[2]),
                 "（%s　%.1fs）" % (footer.strip(), time.time() - t0))
+        if not args.script and not getattr(args, "no_encounter", False):
+            tpl = sidequest.encounter(world)
+            if tpl:
+                print("  ……半路上有人拦住了你。")
+                battle_run(tpl, world, ui)
+                save_auto(world, "支线", ui)
         return True
 
     if inputs is None:
@@ -609,6 +702,10 @@ def run(args):
 
 
 def main():
+    if "--battle-window" in sys.argv:
+        i = sys.argv.index("--battle-window")
+        from combat import window
+        return window.main(sys.argv[i + 1:])
     p = argparse.ArgumentParser(description="幻想乡日常")
     p.add_argument("--as", dest="as_name", default="", help="扮演谁（不给就开局选）")
     p.add_argument("--pick", action="store_true", help="强制开局选人（管道/脚本里也能用）")
@@ -629,6 +726,7 @@ def main():
     p.add_argument("--temp", type=float, default=0.8)
     p.add_argument("--timeout", type=int, default=90)
     p.add_argument("--seed", type=int, default=17, help="世界随机种子（回放/快照用）")
+    p.add_argument("--no-encounter", action="store_true", help="关掉随机弹幕遭遇")
     p.add_argument("--trace", default="", help="把模型调用录到 jsonl（录制）")
     p.add_argument("--replay", default="", help="按 jsonl 回放模型调用，不联网（回放）")
     args = p.parse_args()

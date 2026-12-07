@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "night_patrol",
+   "title": "夜巡的加练",
+   "giver": "十六夜咲夜",
+   "place": "红魔馆",
+   "enemy": "雾雨魔理沙",
+   "reason": "魔理沙半夜翻窗进图书馆借书，被咲夜当成入侵者。按红魔馆的规矩，先打一场再解释。",
+   "enemy_hp": 75,
+   "bombs": 2,
+   "phases": [
+    {"kind": "aimed", "duration": 5, "interval": 0.5, "n": 3, "speed": 115, "spread": 12},
+    {"kind": "ring", "duration": 5, "interval": 0.45, "n": 12, "speed": 100},
+    {"kind": "rain", "duration": 5, "interval": 0.32, "n": 2, "speed": 150}
+   ],
+   "reward": {"coins": 40, "rel": 8},
+   "penalty": {"coins": 15, "rel": -4},
+   "intro": "咲夜把怀表收进围裙，向你微微颔首：「练习用的弹幕，别伤到书。」魔理沙已经在院子里等不及了。",
+   "win": "魔理沙把扫帚往地上一杵：「行吧行吧，算你厉害。书我明天再来借！」咲夜松了口气，往你手里塞了几枚铜钱。",
+   "lose": "你被弹幕掀翻在草坪上。魔理沙吐了吐舌头，咲夜一边收拾残局一边说：「下次别硬接。」"
+  },
+  {
+   "id": "ghost_test",
+   "title": "半灵的试斩",
+   "giver": "魂魄妖梦",
+   "place": "白玉楼",
+   "enemy": "魂魄妖梦",
+   "reason": "妖梦要看看你的反应够不够快，好决定下次能不能带你出任务。她只用了三成力。",
+   "enemy_hp": 80,
+   "bombs": 2,
+   "phases": [
+    {"kind": "spiral", "duration": 6, "interval": 0.4, "n": 4, "speed": 120},
+    {"kind": "aimed", "duration": 6, "interval": 0.42, "n": 4, "speed": 130, "spread": 14},
+    {"kind": "ring", "duration": 5, "interval": 0.5, "n": 14, "speed": 95}
+   ],
+   "reward": {"coins": 30, "rel": 10},
+   "penalty": {"coins": 10, "rel": -3},
+   "intro": "妖梦把两把刀并到身前，庭院的樱花被气一压，落了半树：「得罪了。」",
+   "win": "妖梦收刀，认真地看了你一会儿：「还行。下次出任务，我考虑带上你。」",
+   "lose": "刀光停在离你喉咙一寸的地方。妖梦把你扶起来：「步子太急了。」"
+  },
+  {
+   "id": "lake_fairy",
+   "title": "雾之湖的采访",
+   "giver": "射命丸文",
+   "place": "雾之湖",
+   "enemy": "琪露诺",
+   "reason": "文文想拍一张「冰之妖精被人类打哭」的照片，琪露诺一听就火了，冻住了半片湖面。",
+   "enemy_hp": 60,
+   "bombs": 2,
+   "phases": [
+    {"kind": "rain", "duration": 5, "interval": 0.3, "n": 3, "speed": 140},
+    {"kind": "ring", "duration": 5, "interval": 0.42, "n": 10, "speed": 110},
+    {"kind": "aimed", "duration": 5, "interval": 0.5, "n": 3, "speed": 125, "spread": 10}
+   ],
+   "reward": {"coins": 25, "rel": 6},
+   "penalty": {"coins": 10, "rel": -3},
+   "intro": "文文举着相机躲在树后：「再近一点，再近一点——对，就是这个表情！」琪露诺的冰锥已经对准了你。",
+   "win": "琪露诺气鼓鼓地化成一阵冷雾：「不、不算你赢！我今天没吃早饭！」文文按快门的声音比弹幕还密。",
+   "lose": "你被冻在湖边，文文拍完最后一张才把你拉出来：「照片不错，人也没事，皆大欢喜。」"
+  },
+  {
+   "id": "shrine_offering",
+   "title": "赛钱箱保卫战",
+   "giver": "博丽灵梦",
+   "place": "博丽神社",
+   "enemy": "东风谷早苗",
+   "reason": "早苗来神社「交流信仰」，顺手把赛钱箱搬去守矢神社做展示。灵梦懒得动手，把这个差事交给了你。",
+   "enemy_hp": 70,
+   "bombs": 2,
+   "phases": [
+    {"kind": "ring", "duration": 5, "interval": 0.4, "n": 12, "speed": 105},
+    {"kind": "aimed", "duration": 5, "interval": 0.38, "n": 4, "speed": 125, "spread": 12},
+    {"kind": "spiral", "duration": 6, "interval": 0.36, "n": 3, "speed": 130}
+   ],
+   "reward": {"coins": 35, "rel": 7},
+   "penalty": {"coins": 12, "rel": -3},
+   "intro": "灵梦靠在廊柱上喝茶：「箱子里今天一共三文，全归你。打赢了，也算给神社长长脸。」",
+   "win": "早苗把赛钱箱放回原处，理了理头发：「我只是想借来展示一下……下次会先打招呼的。」灵梦冲你挑了挑眉。",
+   "lose": "赛钱箱还是被搬走了。灵梦看着空荡荡的台阶：「三文钱也值得你打成这样。」"
+  },
+  {
+   "id": "library_fire",
+   "title": "图书馆的禁书",
+   "giver": "帕秋莉·诺蕾姬",
+   "place": "红魔馆",
+   "enemy": "芙兰朵露·斯卡蕾特",
+   "reason": "芙兰把一本会喷火的禁书当成了新玩具，帕秋莉不敢靠近，只好请你去把书拿回来。",
+   "enemy_hp": 90,
+   "bombs": 3,
+   "phases": [
+    {"kind": "aimed", "duration": 6, "interval": 0.36, "n": 4, "speed": 135, "spread": 16},
+    {"kind": "spiral", "duration": 6, "interval": 0.3, "n": 4, "speed": 120},
+    {"kind": "ring", "duration": 6, "interval": 0.34, "n": 14, "speed": 115},
+    {"kind": "rain", "duration": 5, "interval": 0.26, "n": 3, "speed": 155}
+   ],
+   "reward": {"coins": 50, "rel": 9},
+   "penalty": {"coins": 20, "rel": -5},
+   "intro": "帕秋莉退到书架后面，声音闷闷的：「书皮是红的，会咬人。别弄坏其他书，也别弄坏她。」",
+   "win": "芙兰把书往你怀里一丢：「不好玩，还你。」帕秋莉接过书，悄悄往你口袋里塞了一小袋金币。",
+   "lose": "书页烧掉了一角。帕秋莉叹了口气：「算了，人没事就好。下次我亲自来。」"
+  }
+ ]
+}

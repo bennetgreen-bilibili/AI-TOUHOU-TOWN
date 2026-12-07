@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """play/tools/gate.py — 统一门禁
 
-按顺序跑：单测 runner → 数据 validate → 7 天黄金基线 → 三档 UI 快照
+按顺序跑：单测 runner → 战斗链路 → 数据 validate → 7 天黄金基线 → 三档 UI 快照
 → 假模型冒烟 → 纯规则冒烟。任何一步失败都记进 gate-report.json 并返回非 0。
 
     python play/tools/gate.py
@@ -19,6 +19,21 @@ PY = sys.executable
 TMP = os.path.join(PLAY, "tests", "_tmp", "gate")
 SMOKE = os.path.join(PLAY, "tools", "smoke.txt")
 
+BATTLE_CHECK = "\n".join([
+    "import sys",
+    "sys.path.insert(0, %r)" % PLAY,
+    "import world, sidequest.model as sq",
+    "from combat import launch",
+    "w = world.World()",
+    "bad = sq.validate(w)",
+    "assert not bad, bad",
+    "t = sq.find(w, '夜巡')",
+    "r = launch.run_battle(sq.build_spec(t, w), headless=True)",
+    "assert r['outcome'] in ('won', 'lost', 'timeout'), r",
+    "assert sq.settle(w, t, r)",
+    "print('战斗链路 ok：%s / %s' % (t['id'], r['outcome']))",
+])
+
 
 def run(cmd, cwd=PLAY, env=None):
     p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True,
@@ -34,6 +49,7 @@ def main(argv=None):
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
     env["PLAY_SAVE_DIR"] = os.path.join(TMP, "saves")
+    env["DSH_BATTLE_HEADLESS"] = "1"
     steps = []
 
     def step(name, cmd, check=None):
@@ -50,6 +66,7 @@ def main(argv=None):
 
     ok = step("单测", [PY, os.path.join(HERE, "runner.py"), "--quiet",
                        "--json", os.path.join(TMP, "tests.json")])
+    ok = step("战斗链路", [PY, "-c", BATTLE_CHECK], lambda s: "战斗链路 ok" in s) and ok
     ok = step("数据检查", [PY, os.path.join(HERE, "validate.py")]) and ok
     ok = step("黄金基线", [PY, os.path.join(HERE, "golden.py")]) and ok
     ok = step("界面快照", [PY, os.path.join(HERE, "ui_snapshot.py")]) and ok
