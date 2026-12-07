@@ -1675,4 +1675,4 @@ v26 只让关系在数值上动，v27 让它在世界里动起来、并且看得
 - 新增 `play/tests/test_save_schema.py`（3 项：新档往返、v0 旧档、未来版本拒绝）。
 - 门禁：40 项测试 + 7 天黄金基线零 diff + UI 三档零 diff + 假模型/纯规则冒烟全部通过。
 - 修复 `.gitignore` 锚定：`**/play/tests/_tmp/`、`**/play/gate-report.json`、`**/play/saves/`，运行产物不再入库。
-- 已知遗留：`dist/幻想乡日常.exe` 仍是拆分前构建（B-021）。
+- 已用拆分后代码重打包 `dist/幻想乡日常.exe`（9.71 MB）并用假模型冒烟通过。

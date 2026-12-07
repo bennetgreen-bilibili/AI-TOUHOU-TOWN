@@ -24,7 +24,7 @@
 - [x] 存档 `schema_version=1` + `migrate_save()`：v0 旧档可读，未来版本拒绝
 - [x] 门禁全绿：40 项测试 + 黄金基线零 diff + UI 三档零 diff + 假模型/纯规则冒烟
 - [x] 修复 `.gitignore` 锚定，`play/tests/_tmp/`、`gate-report.json`、`saves/` 不再入库
-- [ ] B-021：用新代码重打包 exe（留待下一批）
+- [x] B-021：用拆分后代码重打包 `dist/幻想乡日常.exe`（9.71 MB）并冒烟通过；MSYS 下需用 Windows 路径设置 `TEMP`/`TMP`，否则 onefile 启动报「Could not create temporary directory!」
 
 **B2 可测性**（已完成，2026-12-08）
 
