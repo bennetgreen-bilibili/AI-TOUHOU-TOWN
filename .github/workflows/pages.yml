@@ -26,9 +26,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build Pyodide bundle
+      - name: Build Pyodide bundle & self-host Pyodide core
         run: |
           python corpus/demo/concordia-touhou/mobile/build_bundle.py
+          mkdir -p corpus/demo/concordia-touhou/mobile/www/pyodide
+          curl -fsSL https://github.com/pyodide/pyodide/releases/download/0.27.4/pyodide-core-0.27.4.tar.bz2 -o /tmp/pyodide-core.tar.bz2
+          tar -xjf /tmp/pyodide-core.tar.bz2 -C corpus/demo/concordia-touhou/mobile/www/pyodide --strip-components=1
           touch corpus/demo/concordia-touhou/mobile/www/.nojekyll
 
       - name: Setup Pages

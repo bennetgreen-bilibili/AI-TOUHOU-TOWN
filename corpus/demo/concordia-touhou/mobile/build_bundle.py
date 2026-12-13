@@ -50,6 +50,10 @@ def build():
             if os.path.isfile(src):
                 zf.write(src, rel.replace("\\", "/"))
                 count += 1
+        driver_src = os.path.join(MOBILE_DIR, "term_driver.py")
+        if os.path.isfile(driver_src):
+            zf.write(driver_src, "term_driver.py")
+            count += 1
         for d in INCLUDE_DIRS:
             root = os.path.join(PLAY_DIR, d)
             if not os.path.isdir(root):
