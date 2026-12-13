@@ -129,7 +129,7 @@ class ViewMixin(object):
         heard = []
         for f in reversed(self.d["facts"][-60:]):
             sp = [n for n in (f.get("known") or []) if n != self.player]
-            if sp and f.get("kind") not in ("arrive", "walk"):
+            if sp and f.get("kind") not in ("arrive", "walk") and f.get("rumorable") is not False:
                 heard.append("%s（%d 人在说）" % (f["text"], len(sp)))
             if len(heard) >= 2:
                 break

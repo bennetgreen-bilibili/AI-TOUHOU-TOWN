@@ -146,7 +146,8 @@ class ScheduleMixin(object):
                     continue
             text = ev["text"].format(w=who, o=tgt or "")
             a = self.actor(who) or {}
-            self.add_fact(text, visible=ev["vis"], sub=a.get("sub"), kind="ambient", at=at)
+            self.add_fact(text, visible=ev["vis"], sub=a.get("sub"), kind="ambient", at=at,
+                          rumorable=events_mod.is_rumorable_event(ev))
             recent = getattr(self, "_recent_events", None)
             if recent is not None:
                 recent.append(ev["text"])
@@ -298,7 +299,7 @@ class ScheduleMixin(object):
                     known = f.get("known") or []
                     if b in known:
                         continue
-                    if f.get("kind") in ("arrive", "walk", "use"):
+                    if f.get("kind") in ("arrive", "walk", "use") or f.get("rumorable") is False:
                         continue
                     if self.day - f["day"] > 2:
                         continue

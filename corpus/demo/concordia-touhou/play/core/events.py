@@ -248,6 +248,43 @@ def pick_other(world, who, names, rel_req="any"):
     return pool[int(world.rnd.random() * len(pool))]
 
 
+# 纯天气/景物/独处内心感受类关键词：适合作为现场氛围描写，不适合被 NPC 当成「传闻」转述
+_NON_RUMOR_AMBIENT_HINTS = (
+    "仰望", "铅云", "闷风", "山雨欲来", "空气里", "神思清明", "神清气爽",
+    "令人", "心境", "胸口发闷", "闭目养神", "思绪", "什么也不必去想",
+    "连呼吸都", "微风拂过", "暖阳", "余晖", "暮色", "晚霞", "独酌",
+    "发呆", "打了个盹", "犯起春困",
+)
+
+
+def is_rumorable_text(text):
+    """兜底判断一条 ambient 文本是否适合作为传闻转述（兼容旧存档）。"""
+    txt = str(text or "").strip()
+    if not txt:
+        return False
+    return not any(k in txt for k in _NON_RUMOR_AMBIENT_HINTS)
+
+
+def is_rumorable_event(ev):
+    """判断一条 L1 事件是否值得被 NPC 当作传闻口口相传。
+
+    双人互动、影响世界变量或涉及金钱交易的事件适合流传；
+    来自天气/季节/月相池的独处抒情，或纯景物/内心感受描写只留作现场氛围，不进传闻。
+    """
+    if not isinstance(ev, dict):
+        return False
+    txt = str(ev.get("text") or "")
+    act = ev.get("act")
+    social = ("{o}" in txt) or (bool(act) and act[0] in ("aff", "feud"))
+    if social or bool(ev.get("flags")):
+        return True
+    if ev.get("_source") == "env":
+        return False
+    if act and act[0] == "coins":
+        return True
+    return is_rumorable_text(txt)
+
+
 def select_event(world, place, names, hour):
     """按角色专属 / 季节天气月相 / 地点专属 / 类别通用混合挑选一条事件。"""
     w_info = world.weather() if hasattr(world, "weather") else {"code": "clear", "outdoor": True}
@@ -303,7 +340,9 @@ def select_event(world, place, names, hour):
     if env_pool and world.rnd.random() < 0.22:
         ev = _pick(env_pool)
         if ev:
-            return ev
+            out = dict(ev)
+            out["_source"] = "env"
+            return out
 
     # 3. 地点专属池 + 类别通用池混合抽取
     place_pool = PLACE_EVENTS.get(place) or []

@@ -6,6 +6,7 @@ from core._shared import (
 )
 from core import effects as effects_mod
 from core import economy as economy_mod
+from core import events as events_mod
 from core import situations as situations_mod
 
 
@@ -435,15 +436,18 @@ class RuleMixin(object):
             return None
         return "未知的改动：%s" % op
 
-    def add_fact(self, text, visible=0.5, sub=None, kind="event", at=None):
+    def add_fact(self, text, visible=0.5, sub=None, kind="event", at=None, rumorable=True):
         if not text:
             return
         t = self.minutes if at is None else int(at)
-        self.d["facts"].append({
+        fact = {
             "t": t, "day": t // 1440 + 1, "minutes": t % 1440,
             "text": text, "visible": visible, "sub": sub if sub is not None else self.here_sub(),
             "kind": kind, "known": [self.player],
-        })
+        }
+        if not rumorable:
+            fact["rumorable"] = False
+        self.d["facts"].append(fact)
         if len(self.d["facts"]) > 400:
             self.d["facts"] = self.d["facts"][-400:]
 
@@ -457,10 +461,13 @@ class RuleMixin(object):
                 return ""
         for f in reversed(self.d["facts"][-80:]):
             known = f.get("known") or []
-            if who in known or f.get("heard_by_player") or f.get("kind") in ("arrive", "walk", "travel", "chat", "nod", "cold"):
+            if who in known or f.get("heard_by_player") or f.get("rumorable") is False \
+                    or f.get("kind") in ("arrive", "walk", "travel", "chat", "nod", "cold"):
                 continue
             ftxt = str(f.get("text") or "").strip()
-            if not ftxt or "你" in ftxt or (self.player and self.player in ftxt):
+            if not ftxt or "你" in ftxt or who in ftxt or (self.player and self.player in ftxt):
+                continue
+            if f.get("kind") == "ambient" and "rumorable" not in f and not events_mod.is_rumorable_text(ftxt):
                 continue
             age = self.day - f["day"]
             if age > 3 or age < 0:
@@ -473,11 +480,14 @@ class RuleMixin(object):
             f["heard_by_player"] = True
             self.d["_last_rumor_min"] = self.minutes
             via = (f.get("via") or {}).get(who)
-            other = [n for n in (f.get("known") or []) if n != who]
+            other = [n for n in (f.get("known") or []) if n != who and n != self.player]
             heard = via or (other[0] if other else "")
-            src = ("听%s说，" % heard) if heard and heard != self.player else ""
-            return "%s%s%s" % (who, "主动提起：" if not src else "。%s" % src,
-                               f["text"].rstrip("。.；;"))
+            body = ftxt.rstrip("。.；;")
+            if heard and heard != self.player:
+                return "%s随口提起，听%s说，%s。" % (who, heard, body)
+            if body.startswith(("听说", "据说")):
+                return "%s闲聊时提起，%s。" % (who, body)
+            return "%s闲聊时提起，听说%s。" % (who, body)
         return ""
 
     def world_line(self):

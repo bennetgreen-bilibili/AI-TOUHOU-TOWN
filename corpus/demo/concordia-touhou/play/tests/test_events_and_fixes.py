@@ -278,5 +278,38 @@ def test_branching_forks_playstyle_and_multi_endings():
     assert any("结局" in ln for ln in lines), lines
 
 
+def test_rumor_filters_weather_prose_and_formats_naturally():
+    """纯天气/抒情氛围描写不进传闻，NPC 不会第三人称转述自己，且带来源时标点自然。"""
+    # 1) 纯天气氛围事件应判定为不可流传
+    cloudy_ev = dict(events_mod.WEATHER_EVENTS["cloudy"][0], _source="env")
+    assert not events_mod.is_rumorable_event(cloudy_ev)
+    # 带双人互动的环境事件仍可流传
+    social_ev = next(e for e in events_mod.SEASON_EVENTS["spring"] if "{o}" in e["text"])
+    assert events_mod.is_rumorable_event(dict(social_ev, _source="env"))
+
+    w = world_mod.World(seed=17)
+    w.d["facts"].clear()
+    # 2) 旧存档风格（未带 rumorable 字段）的纯天气描写也会被兜底过滤
+    w.add_fact("霍青娥仰望低垂的厚重铅云，闷风阵阵掠过树梢，空气里隐隐弥漫着山雨欲来的潮意。",
+               visible=1.0, kind="ambient")
+    # 3) NPC 自己的事不应由自己以第三人称提起
+    w.add_fact("雾雨魔理沙在香霖堂淘到一枚铜铃铛。", visible=1.0, kind="ambient")
+    for _ in range(10):
+        assert w.rumor_on_meet("雾雨魔理沙") == ""
+
+    # 4) 真实事件可被自然转述，且带来源时不出现「人名。听某人说」的断句 bug
+    w.add_fact("八云紫与茨木华扇在博丽神社茶会上争执起来。", visible=1.0, kind="ambient")
+    w.d["facts"][-1]["known"].append("十六夜咲夜")
+    heard = ""
+    for _ in range(10):
+        heard = w.rumor_on_meet("雾雨魔理沙")
+        if heard:
+            break
+    assert heard, "应能听到真实社交传闻"
+    assert "雾雨魔理沙。" not in heard, heard
+    assert "听十六夜咲夜说" in heard and "八云紫与茨木华扇" in heard, heard
+
+
+
 
 
