@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#B8332A" />
+  <meta name="theme-color" content="#0D1015" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="幻想乡日常" />
@@ -14,115 +14,84 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-
-  <!-- ================= 首页 ================= -->
-  <main id="screen-home" class="screen-home">
-    <section class="hero-card">
-      <img class="hero-icon" src="./icon.svg" alt="博丽鸟居" />
-      <h1 class="hero-title">幻想乡日常</h1>
-      <p class="hero-sub">一个可以随便说话、随便走走的幻想乡 · 离线单机版</p>
-      <div id="boot-bar" class="boot-bar">
-        <div id="boot-text">正在开启博丽大结界（首次加载约需 3~5 秒）…</div>
-        <div class="boot-progress"><i id="boot-fill"></i></div>
+  <div class="term-shell">
+    <header class="term-bar">
+      <div class="term-brand">
+        <span class="dot"></span>
+        <span>幻想乡日常</span>
+        <span id="api-badge" class="term-badge">纯规则离线</span>
       </div>
-    </section>
-
-    <section class="home-actions">
-      <button id="btn-continue" class="btn btn-primary hidden" disabled>
-        <div>
-          <div>继续旅程</div>
-          <span id="continue-sub" class="btn-subtext"></span>
-        </div>
-      </button>
-      <button id="btn-new-game" class="btn btn-primary" disabled>新的开始（自由挑选 139 位角色）</button>
-      <button id="btn-home-saves" class="btn btn-soft" disabled>存档管理（读档 / 导出 / 导入）</button>
-    </section>
-
-    <!-- 首页内置：大模型 / API 配置卡片 -->
-    <section class="api-card">
-      <div id="api-card-toggle" class="api-card-head">
-        <div>
-          <div class="api-card-title">大模型 / API 设置</div>
-          <div style="font-size:12px;color:var(--muted);">不填密钥也可直接纯规则离线玩</div>
-        </div>
-        <span id="home-api-badge" class="badge">纯规则离线</span>
+      <div class="term-tools">
+        <button id="btn-api" type="button" class="tbtn tbtn-accent">API 设置</button>
+        <button id="btn-font-dec" type="button" class="tbtn" title="缩小字号">A-</button>
+        <button id="btn-font-inc" type="button" class="tbtn" title="放大字号">A+</button>
+        <button id="btn-clear" type="button" class="tbtn">清屏</button>
       </div>
-
-      <div id="home-api-form" class="api-form">
-        <div class="preset-row" id="api-presets">
-          <button type="button" class="chip" data-preset="deepseek">DeepSeek</button>
-          <button type="button" class="chip" data-preset="qwen">通义千问</button>
-          <button type="button" class="chip" data-preset="openai">OpenAI</button>
-          <button type="button" class="chip" data-preset="rules">纯规则离线</button>
-        </div>
-
-        <div class="field">
-          <label for="cfg-model">模型名（如 deepseek-chat / qwen-plus / gpt-4o-mini）</label>
-          <input id="cfg-model" type="text" placeholder="留空即使用纯规则模式" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label for="cfg-base">API 地址（支持 OpenAI 兼容接口）</label>
-          <input id="cfg-base" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label for="cfg-key">API 密钥（仅保存在本机浏览器/手机中）</label>
-          <input id="cfg-key" type="password" placeholder="sk-..." autocomplete="off" />
-        </div>
-
-        <div style="display:flex;gap:8px;">
-          <button id="btn-save-api" type="button" class="btn btn-primary btn-sm" style="flex:1;">保存配置</button>
-          <button id="btn-test-api" type="button" class="btn btn-soft btn-sm" style="flex:1;">测试连通</button>
-        </div>
-        <div id="api-status-msg" class="api-status-msg"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= 游戏主界面 ================= -->
-  <main id="screen-game" class="screen-game hidden">
-    <header class="topbar">
-      <div class="topbar-row1">
-        <div id="hud-loc" class="loc-title">博丽神社·境内</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="hud-clock" class="clock-pill">春1日 周一 08:00</span>
-          <button id="btn-back-home" class="btn btn-soft btn-sm" style="min-height:28px;padding:2px 8px;">首页</button>
-        </div>
-      </div>
-      <div id="hud-stats" class="stats-strip"></div>
     </header>
 
-    <!-- 文字符卡对决面板（开战时自动显示） -->
-    <section id="duel-panel" class="duel-panel hidden"></section>
+    <main id="term-scroll" class="term-scroll">
+      <pre id="term" class="term-out">  正在开启博丽大结界（首次加载约需 3~5 秒）…</pre>
+    </main>
 
-    <!-- ERA 风格剧情滚动流（场景卡 + 回合叙述 + 传闻 + 结算 + 奇遇卡） -->
-    <section id="story-feed" class="story-feed"></section>
-
-    <!-- 底部输入与功能栏 -->
-    <footer class="composer-wrap">
-      <div id="choices-strip" class="choices-grid"></div>
-      <form id="input-form" class="input-row">
-        <input id="cmd-input" type="text" placeholder="随便说句话或做点什么…" autocomplete="off" />
-        <button id="btn-send" type="submit" class="btn btn-primary btn-sm" style="min-height:42px;padding:0 16px;">发送</button>
-      </form>
-      <nav class="nav-bar">
-        <button type="button" class="nav-btn" data-tab="cal">日历</button>
-        <button type="button" class="nav-btn" data-tab="shop">商铺</button>
-        <button type="button" class="nav-btn" data-tab="biz">产业</button>
-        <button type="button" class="nav-btn" data-tab="bag">背包</button>
-        <button type="button" class="nav-btn" data-tab="quest">支线</button>
-        <button type="button" class="nav-btn" data-tab="more">更多</button>
-      </nav>
-    </footer>
-  </main>
-
-  <!-- ================= 通用底部抽屉 ================= -->
-  <div id="sheet-backdrop" class="sheet-backdrop hidden">
-    <div class="sheet" role="dialog" aria-modal="true">
-      <div class="sheet-head">
-        <div id="sheet-title" class="sheet-title">标题</div>
-        <button id="sheet-close" type="button" class="btn btn-soft btn-sm">关闭</button>
+    <footer class="term-foot">
+      <div class="quick-strip" id="quick-strip">
+        <button type="button" class="qkey" data-send="1">1</button>
+        <button type="button" class="qkey" data-send="2">2</button>
+        <button type="button" class="qkey" data-send="3">3</button>
+        <button type="button" class="qkey" data-send="4">4</button>
+        <button type="button" class="qkey" data-send="5">5</button>
+        <button type="button" class="qkey" data-send="6">6</button>
+        <button type="button" class="qkey" data-send="0">0</button>
+        <button type="button" class="qkey" data-send="">↵</button>
+        <button type="button" class="qkey qcmd" data-send="/cal">/cal</button>
+        <button type="button" class="qkey qcmd" data-send="/shop">/shop</button>
+        <button type="button" class="qkey qcmd" data-send="/biz">/biz</button>
+        <button type="button" class="qkey qcmd" data-send="/quest">/quest</button>
+        <button type="button" class="qkey qcmd" data-send="/bag">/bag</button>
+        <button type="button" class="qkey qcmd" data-send="/map">/map</button>
+        <button type="button" class="qkey qcmd" data-send="/load">/load</button>
+        <button type="button" class="qkey qcmd" data-send="/help">/help</button>
       </div>
-      <div id="sheet-body" class="sheet-body"></div>
+      <form id="cmd-form" class="prompt-row">
+        <span class="prompt-gt">&gt;</span>
+        <input id="cmd-input" type="text" placeholder="输入选项编号、自然语言或 /指令…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button id="btn-send" type="submit" class="tbtn tbtn-accent" disabled>发送</button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- 极简终端风 API 配置弹窗 -->
+  <div id="api-modal" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span>大模型 / API 配置（仅存本机）</span>
+        <button id="btn-api-close" type="button" class="tbtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-row" id="api-presets">
+          <button type="button" class="tbtn" data-preset="deepseek">DeepSeek</button>
+          <button type="button" class="tbtn" data-preset="qwen">通义千问</button>
+          <button type="button" class="tbtn" data-preset="openai">OpenAI</button>
+          <button type="button" class="tbtn" data-preset="rules">纯规则离线</button>
+        </div>
+        <label class="mfield">
+          <span>模型名</span>
+          <input id="cfg-model" type="text" placeholder="如 deepseek-chat（留空即纯规则）" autocomplete="off" />
+        </label>
+        <label class="mfield">
+          <span>API 地址</span>
+          <input id="cfg-base" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
+        </label>
+        <label class="mfield">
+          <span>API 密钥</span>
+          <input id="cfg-key" type="password" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <div class="modal-actions">
+          <button id="btn-save-api" type="button" class="tbtn tbtn-accent" style="flex:1;">保存配置</button>
+          <button id="btn-test-api" type="button" class="tbtn" style="flex:1;">测试连通</button>
+        </div>
+        <div id="api-msg" class="api-msg"></div>
+      </div>
     </div>
   </div>
 

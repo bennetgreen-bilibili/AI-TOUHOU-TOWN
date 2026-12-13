@@ -15,6 +15,7 @@ INCLUDE_FILES = [
     "app_session.py",
     "gm.py",
     "tracing.py",
+    "ui.py",
     "world.py",
     "playdata_world.json",
 ]
