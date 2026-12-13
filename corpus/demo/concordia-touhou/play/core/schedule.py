@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 """play/core/schedule.py —— 由 world.py 机械拆分（B3）。"""
 from core._shared import FORTUNE_SPOTS
+from core import events as events_mod
+from core import routines as routines_mod
+from core import effects as effects_mod
+from core import situations as situations_mod
+from core import ventures as ventures_mod
+from core import groups as groups_mod
+from core import homestead as homestead_mod
 
 
 class ScheduleMixin(object):
@@ -11,23 +18,40 @@ class ScheduleMixin(object):
         while at < end:
             nxt = min(end, (at // 15 + 1) * 15)
             self._npc_slot(at)
+            routines_mod.tick_player_commitments(self, at)
             self._release_uses(at)
             self._npc_relationship_contact(at)
             self._rel_visit(at)
             self._npc_events(at)
+            situations_mod.tick_situations(self, at)
+            from sidequest import model as sidequest_mod
+            sidequest_mod.tick_quests(self, at)
             self._npc_world_talk(at)
             self._room_lines(at)
-            if at % 60 == 0 or nxt == end:
-                self._hour_tick(at)
+            if (nxt // 60) > (at // 60):
+                self._hour_tick(nxt)
             at = nxt
+        old_day = int(self.d["clock"].get("day", self.minutes // 1440 + 1) or 1)
         self.d["clock"]["minutes"] = end
-        self.d["clock"]["day"] = end // 1440 + 1
+        new_day = end // 1440 + 1
+        self.d["clock"]["day"] = new_day
+        if new_day > old_day:
+            for ln in ventures_mod.settle_daily_ventures(self, new_day):
+                self.narration.append(ln)
+            for ln in groups_mod.settle_daily_groups(self, new_day):
+                self.narration.append(ln)
+            for ln in homestead_mod.tick_daily_homestead(self, new_day):
+                self.narration.append(ln)
         return minutes
 
     def _plan_seg(self, name, a, minutes):
         for seg in (self.d.get("overrides", {}) or {}).get(name, []):
             if seg["start"] <= minutes < seg["end"]:
                 return seg
+        if a.get("plan"):
+            cyc = routines_mod.scheduled_seg(self, name, a, minutes)
+            if cyc:
+                return cyc
         m = minutes % 1440
         for seg in a.get("plan", []):
             s, e = seg["start"], seg["end"]
@@ -92,10 +116,11 @@ class ScheduleMixin(object):
                     o.pop("waiters", None)
 
     def _npc_events(self, at):
-        """NPC 自己在过日子：按地点类型长出小事，写进事实，0 调用。"""
+        """NPC 自己在过日子：按地点、时段与关系长出小事，写进事实，0 调用。"""
         if at % 60:
             return
         self._purge_feuds()
+        hour = (at % 1440) // 60
         places = [p for p in self.d["places"]
                   if any(a.get("place") == p for n, a in self.d["actors"].items()
                          if n != self.player and a.get("awake", True))]
@@ -108,34 +133,44 @@ class ScheduleMixin(object):
                      if a.get("place") == place and n != self.player and a.get("awake", True)]
             if not names:
                 continue
-            bank = self.PLACE_EVENTS.get(place) or self.EVENT_BANK[self._cat_of(place)]
-            tmpl, vis, flag, act = bank[int(self.rnd.random() * len(bank))]
-            who = names[int(self.rnd.random() * len(names))]
-            if act and act[0] == "feud" and len(names) < 2:
+            ev = events_mod.select_event(self, place, names, hour)
+            if not ev:
                 continue
-            text = tmpl.format(w=who)
+            who = ev.get("_who") or names[int(self.rnd.random() * len(names))]
+            act = ev.get("act")
+            needs_other = ("{o}" in ev["text"]) or (act and act[0] in ("aff", "feud"))
+            tgt = None
+            if needs_other:
+                tgt = events_mod.pick_other(self, who, names, ev.get("rel") or "any")
+                if not tgt:
+                    continue
+            text = ev["text"].format(w=who, o=tgt or "")
             a = self.actor(who) or {}
-            self.add_fact(text, visible=vis, sub=a.get("sub"), kind="ambient", at=at)
-            for k, dv in flag.items():
+            self.add_fact(text, visible=ev["vis"], sub=a.get("sub"), kind="ambient", at=at)
+            recent = getattr(self, "_recent_events", None)
+            if recent is not None:
+                recent.append(ev["text"])
+                if len(recent) > 60:
+                    del recent[:-60]
+            for k, dv in (ev.get("flags") or {}).items():
                 if k in self.d["flags"]:
-                    self.d["flags"][k] = max(-100, min(100, int(self.d["flags"][k]) + dv))
+                    effects_mod.apply_effect(self, {"kind": "flag", "name": k, "delta": int(dv)}, source="ambient")
+            # L1 日常微事件为对应区域活跃态势轻轻蓄能
+            situations_mod.boost_situation(self, effects_mod.region_of_place(place), delta=3, at=at)
             if act:
                 kind, val = act[0], act[1]
-                if kind == "aff":
-                    others = [n for n in names if n != who]
-                    if others:
-                        tgt = others[int(self.rnd.random() * len(others))]
-                        aff = (self.actor(who) or {}).setdefault("aff", {})
-                        aff[tgt] = max(-100, min(100, int(aff.get(tgt, 0)) + val))
-                elif kind == "feud":
-                    others = [n for n in names if n != who]
-                    if others:
-                        tgt = others[int(self.rnd.random() * len(others))]
-                        if not self._feud(who, tgt):
-                            self._start_feud(who, tgt, val, act[2] if len(act) > 2 else "一点小事")
+                if kind == "aff" and tgt:
+                    self._rel_add(who, tgt, val)
+                    self._mood(who, 1)
+                    self._mood(tgt, 1)
+                elif kind == "feud" and tgt:
+                    if not self._feud(who, tgt):
+                        self._start_feud(who, tgt, val, act[2] if len(act) > 2 else "一点小事")
+                        self._mood(who, -1)
+                        self._mood(tgt, -1)
                 elif kind == "coins":
                     a["coins"] = max(0, int(a.get("coins", 0)) + val)
-                else:
+                elif kind not in ("aff", "feud"):
                     a[kind] = max(-100 if kind != "body" else 0,
                                   min(100, int(a.get(kind, 0)) + val))
             if a.get("place") == self.here_place() and a.get("sub") == self.here_sub():
@@ -152,23 +187,43 @@ class ScheduleMixin(object):
             if asleep:
                 a["body"] = min(100, a.get("body", 60) + 6)
             elif m >= 360:
-                a["body"] = max(0, a.get("body", 60) - 4)
+                # 轻量氛围向：自然体力消耗放缓，不轻易卡死探索节奏
+                a["body"] = max(0, a.get("body", 60) - 2)
             if m >= 360 and m < 1380:
-                a["satiety"] = max(0, a.get("satiety", 60) - 2)
-                if a.get("satiety", 100) < 15:
+                a["satiety"] = max(0, a.get("satiety", 60) - 1)
+                if a.get("satiety", 60) >= 75:
+                    a["mood"] = min(100, a.get("mood", 0) + 1)
+                elif a.get("satiety", 100) < 15:
                     a["mood"] = max(-100, a.get("mood", 0) - 1)
-                if a.get("satiety", 100) <= 0:
-                    a["body"] = max(0, a.get("body", 60) - 2)
             # 酒醒：每小时降 2 点醉意
             if a.get("drunk", 0) > 0:
                 a["drunk"] = max(0, a.get("drunk", 0) - 2)
-            # 灵力：神社里回得快，睡着回一点，饿着回不动
-            if a.get("satiety", 100) <= 0:
-                pass
-            elif a.get("place") in FORTUNE_SPOTS and not asleep:
-                a["spirit"] = min(100, a.get("spirit", 60) + 3)
+            # 灵力：结合地点灵气、区域繁盛度、天气/月相与风味 Buff 恢复
+            spirit_bonus = effects_mod.region_spirit_bonus(self, a.get("place"))
+            if hasattr(self, "weather"):
+                spirit_bonus += int((self.weather(at) or {}).get("spirit_bonus", 0))
+            if hasattr(self, "calendar") and (m >= 1140 or m < 300):
+                spirit_bonus += int((self.calendar(at) or {}).get("moon_spirit_bonus", 0))
+            for b in effects_mod.active_buffs(a, at):
+                spirit_bonus += int((b.get("effects") or {}).get("spirit_regen", 0))
+            if name == self.player and a.get("place") == a.get("home"):
+                home_ups = set(self.d.get("home_upgrades") or [])
+                if "fine_teaset" in home_ups:
+                    spirit_bonus += 1
+                    if not asleep and int(a.get("mood", 0)) < 25:
+                        a["mood"] = min(25, int(a.get("mood", 0)) + 1)
+                if "bookshelf" in home_ups:
+                    spirit_bonus += 1
+                if "sake_cellar" in home_ups and not asleep:
+                    guests = [n for n in self.actors_in(awake_only=True) if n != self.player]
+                    if guests:
+                        a["mood"] = min(100, int(a.get("mood", 0)) + 2)
+            if a.get("place") in FORTUNE_SPOTS and not asleep:
+                a["spirit"] = min(100, a.get("spirit", 60) + 3 + spirit_bonus)
             elif asleep:
-                a["spirit"] = min(100, a.get("spirit", 60) + 2)
+                a["spirit"] = min(100, a.get("spirit", 60) + 2 + min(1, spirit_bonus))
+            elif spirit_bonus > 0:
+                a["spirit"] = min(100, a.get("spirit", 60) + spirit_bonus)
             if m < 360 or m >= 1380:
                 a["awake"] = False
 
@@ -189,28 +244,29 @@ class ScheduleMixin(object):
         a = self.actor(n) or {}
         aff = a.setdefault("aff", {})
         if int(me.get("drunk", 0)) >= 60 and self.rnd.random() < 0.25:
-            text = "%s跟你说了两句，你答得有点含糊，自己先笑了" % n
-            aff[self.player] = max(-100, int(aff.get(self.player, 0)) - 1)
+            pool = events_mod.DRUNK_ROOM_LINES
+            text = pool[int(self.rnd.random() * len(pool))].format(n=n)
             self.add_fact(text, visible=0.35, sub=a.get("sub"), kind="chat", at=at)
             self.narration.append("同房：%s" % text)
             return
         if v >= 25:
-            text = "%s在你旁边坐下，顺手把茶推过来，跟你说了几句体己话" % n
-            aff[self.player] = min(100, int(aff.get(self.player, 0)) + 1)
+            pool = events_mod.ROOM_LINES["close"]
+            self._rel_update(self.player, n, affinity_delta=1, ripple=False)
             kind = "chat"
         elif v >= 8:
-            text = "%s过来搭话，聊了几句村里最近的事" % n
-            aff[self.player] = min(100, int(aff.get(self.player, 0)) + 1)
+            pool = events_mod.ROOM_LINES["friendly"]
+            self._rel_update(self.player, n, affinity_delta=1, ripple=False)
             kind = "chat"
         elif v >= -14:
-            text = "%s朝你点了个头，没多说什么" % n
+            pool = events_mod.ROOM_LINES["neutral"]
             kind = "nod"
         elif v >= -29:
-            text = "%s哼了一声，往旁边挪了两步" % n
+            pool = events_mod.ROOM_LINES["cold"]
             kind = "cold"
         else:
-            text = "%s盯着你看了一会儿，手按在腰间的家伙上" % n
+            pool = events_mod.ROOM_LINES["hostile"]
             kind = "cold"
+        text = pool[int(self.rnd.random() * len(pool))].format(n=n)
         self.add_fact(text, visible=0.35, sub=a.get("sub"), kind=kind, at=at)
         self.narration.append("同房：%s" % text)
 
@@ -231,7 +287,8 @@ class ScheduleMixin(object):
                 rel = self._rel(a, b)
                 if self._feud(a, b) or rel <= -30:
                     if self.rnd.random() < 0.10:
-                        txt = "%s和%s在%s起了口角" % (a, b, sub)
+                        pool = events_mod.CONTACT_LINES["world_clash"]
+                        txt = pool[int(self.rnd.random() * len(pool))].format(a=a, b=b, sub=sub)
                         self.add_fact(txt, visible=0.5, sub=sub, kind="clash", at=at)
                         self._mood(a, -1)
                         self._mood(b, -1)
@@ -262,6 +319,8 @@ class ScheduleMixin(object):
             if v < 25 or key in self._feuds():
                 continue
             a, b = key.split("|")
+            if a == self.player or b == self.player:
+                continue
             A = self.d["actors"].get(a)
             B = self.d["actors"].get(b)
             if not A or not B or not A.get("awake", True) or not B.get("awake", True):
@@ -287,7 +346,8 @@ class ScheduleMixin(object):
         A = self.d["actors"][a]
         A["place"], A["sub"] = place, sub
         A["xy"] = [max(1, span["w"] // 2 - 2), max(1, span["h"] // 2)]
-        text = "%s特地来找%s，两人说了一阵话" % (a, b)
+        vpool = events_mod.VISIT_LINES
+        text = vpool[int(self.rnd.random() * len(vpool))].format(a=a, b=b)
         self.d.setdefault("visits", []).append({"t": at, "a": a, "b": b, "place": place, "sub": sub})
         self.d["visits"] = self.d["visits"][-40:]
         self._rel_add(a, b, 1)
@@ -315,17 +375,23 @@ class ScheduleMixin(object):
                     if rel >= 25 and r < 0.30:
                         self._rel_add(a, b, 1)
                         if self.rnd.random() < 0.35:
-                            self.add_fact("%s和%s凑在一起说了会儿话" % (a, b),
+                            pool = events_mod.CONTACT_LINES["close"]
+                            txt = pool[int(self.rnd.random() * len(pool))].format(a=a, b=b)
+                            self.add_fact(txt,
                                           visible=0.4, sub=(self.actor(a) or {}).get("sub"),
                                           kind="chat", at=at)
                     elif rel >= 8 and r < 0.12:
                         self._rel_add(a, b, 1)
                     elif -29 < rel <= -8 and r < 0.10:
                         self._rel_add(a, b, -1)
-                        self.add_fact("%s和%s拌了两句嘴" % (a, b), visible=0.45,
+                        pool = events_mod.CONTACT_LINES["clash_mild"]
+                        txt = pool[int(self.rnd.random() * len(pool))].format(a=a, b=b)
+                        self.add_fact(txt, visible=0.45,
                                       sub=(self.actor(a) or {}).get("sub"), kind="clash", at=at)
                     elif rel <= -30 and r < 0.10:
                         self._rel_add(a, b, -1)
-                        self.add_fact("%s和%s一照面就冷着脸，谁也没理谁" % (a, b),
+                        pool = events_mod.CONTACT_LINES["clash_hard"]
+                        txt = pool[int(self.rnd.random() * len(pool))].format(a=a, b=b)
+                        self.add_fact(txt,
                                       visible=0.5, sub=(self.actor(a) or {}).get("sub"),
                                       kind="clash", at=at)

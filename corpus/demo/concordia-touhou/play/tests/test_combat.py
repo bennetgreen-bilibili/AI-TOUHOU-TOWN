@@ -171,13 +171,13 @@ def test_settle_duel_lost_hurts_more():
     t = dict(sq.find(w, "夜巡"))
     t["nature"] = "duel"
     me = w.actor(w.player)
-    me["coins"] = 50
+    me["coins"] = 1000
     body0 = int(me.get("body", 10) or 10)
     rel0 = _aff(w, t["enemy"])
     lines = sq.settle(w, t, {"outcome": "lost", "time": 5.0, "graze": 0})
     eff = nat_mod.NATURES["duel"]["lose"]
     assert any("结算（决斗）" in ln for ln in lines)
-    assert me["coins"] == 50 - eff["coins"]
+    assert me["coins"] == 1000 - eff["coins"]
     assert int(me.get("body", 10)) == max(1, body0 - eff["body"])
     assert _aff(w, t["enemy"]) == rel0 + eff["rel"]
 
@@ -211,3 +211,44 @@ def test_encounter_respects_cooldown():
     w = _world()
     w.d["last_encounter"] = w.minutes
     assert sq.encounter(w, chance=1.0, cooldown=90) is None
+
+
+def test_player_bullets_require_aim_and_focus_hits_harder():
+    """躲在最角落打不到敌机；正对敌机时低速聚焦输出高于高速散射。"""
+    # 躲到最左侧角落，敌机摆动范围 [115..365]，角落子弹不会命中
+    b_corner = engine.Battle(_spec(enemy_hp=200), seed=17)
+    b_corner.player["x"] = 16.0
+    for _ in range(90):
+        b_corner.update(1.0 / 60.0, {"left": True})
+    assert b_corner.enemy["hp"] == 200.0
+
+    # 正对敌机：低速聚焦输出 > 高速散射输出
+    def _track(focus):
+        b = engine.Battle(_spec(enemy_hp=500), seed=17)
+        for _ in range(180):
+            dx = b.enemy["x"] - b.player["x"]
+            inp = {"focus": focus, "right": dx > 2, "left": dx < -2}
+            b.update(1.0 / 60.0, inp)
+        return b.enemy["hp_max"] - b.enemy["hp"]
+
+    assert _track(True) > _track(False) > 10.0
+
+
+def test_spell_phase_triggers_and_clears_bullets():
+    """敌机血量跌破 55% 时触发符卡阶段、清弹并弹出符卡宣言。"""
+    b = engine.Battle(_spec(enemy_hp=100, spell_name="冻符「完美冻结」"), seed=17)
+    b.bullets.append({"x": 100, "y": 100, "vx": 0, "vy": 10, "r": 4, "kind": "ring", "grazed": False})
+    b._damage_enemy(50)
+    assert b.enemy["spell_active"] is True
+    assert b.bullets == []
+    assert b.spell_banner_t > 0
+    assert "完美冻结" in b.spell_banner_text
+
+
+def test_build_spec_injects_canonical_spell_names():
+    """build_spec 应自动注入敌我角色的正典符卡名。"""
+    w = _world()
+    w.set_player("博丽灵梦")
+    s = sq.build_spec(sq.find(w, "夜巡"), w)
+    assert s["spell_name"]
+    assert s["player_spell"]

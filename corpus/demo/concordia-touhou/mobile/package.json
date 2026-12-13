@@ -1,0 +1,21 @@
+{
+  "name": "touhou-town-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "幻想乡日常 —— A2 纯本地离线移动端（Pyodide WASM + Capacitor Android/iOS + PWA）",
+  "scripts": {
+    "bundle": "python build_bundle.py",
+    "serve": "python -m http.server 8765 --directory www",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "python build_bundle.py && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/ios": "^6.1.0"
+  }
+}

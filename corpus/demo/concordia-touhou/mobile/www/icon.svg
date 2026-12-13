@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#F6F1E7"/>
+  <rect x="10" y="10" width="172" height="172" rx="32" fill="none" stroke="#B8332A" stroke-width="4" opacity="0.28"/>
+  <!-- Torii gate -->
+  <path d="M28 54 Q96 42 164 54 L160 66 Q96 56 32 66 Z" fill="#B8332A"/>
+  <rect x="42" y="76" width="108" height="11" rx="3" fill="#B8332A"/>
+  <rect x="88" y="60" width="16" height="22" rx="2" fill="#B78936"/>
+  <rect x="54" y="64" width="14" height="86" rx="3" fill="#B8332A"/>
+  <rect x="124" y="64" width="14" height="86" rx="3" fill="#B8332A"/>
+  <rect x="48" y="144" width="26" height="10" rx="3" fill="#2A211D"/>
+  <rect x="118" y="144" width="26" height="10" rx="3" fill="#2A211D"/>
+</svg>

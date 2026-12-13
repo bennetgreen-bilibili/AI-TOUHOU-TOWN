@@ -1,0 +1,2404 @@
+{
+  "encounters": [
+    {
+      "id": "village_flea_bargain",
+      "title": "集市地摊捡漏",
+      "intro": "{place}的早市喧闹非凡，角落里一个不起眼的旧货摊摆着一只沾满灰尘的漆器茶罐，隐约透着一丝陈年灵韵。摊主正打着哈欠招呼路人。",
+      "places": ["人类村落"],
+      "cats": ["village"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "砍价收下漆器茶罐",
+          "coins_cost": 120,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你三言两语把价压了下来，回家擦拭干净竟发现罐底刻着名家落款，转手就被古玩客高价收走。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 320},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "细看纹路顺口点拨摊主",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "摊主听完大喜过望，感激你厚道实在，塞给你一把炒瓜子，集市上的人对你印象更好了。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2},
+            {"kind": "stat", "stat": "satiety", "delta": 5}
+          ]
+        },
+        {
+          "label": "逛一圈看个热闹就走",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你顺着热热闹闹的早市慢悠悠晃了一圈，听着叫卖声心情颇为舒畅。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kourindou_outside_relic",
+      "title": "香霖堂的神秘外界漂流物",
+      "intro": "香霖堂木柜上新摆出一个亮晶晶的外界金属圆筒，按下按钮竟会发出轻柔的滴答声。店里客人围着它议论纷纷，却没人说得清究竟是何物。",
+      "places": ["香霖堂"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "花钱买下来研究一番",
+          "coins_cost": 180,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你把玩半天弄懂了它的发条机关，里面的微弱磁力竟让你的灵力运转顺畅了不少。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 14},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        },
+        {
+          "label": "向霖之助分享你对它的猜想",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "森近霖之助推了推眼镜，听得津津有味，连连点头称你见识颇广。",
+          "effects": [
+            {"kind": "rel", "target": "森近霖之助", "affinity": 5, "trust": 4},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_storyteller_request",
+      "title": "茶棚说书人点题",
+      "intro": "{place}街口的大树下，说书先生啪地一拍醒木，笑着望向满座茶客，邀人出题即兴编一段幻想乡奇闻。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "赏些茶钱点一出异变旧事",
+          "coins_cost": 80,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "说书先生眉飞色舞地讲起红雾与樱花异变，满棚叫好声此起彼伏，你也听得津津有味。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 3}
+          ]
+        },
+        {
+          "label": "顺势上台讲一段亲历见闻",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "你绘声绘色地讲了段路途奇遇，茶客们听得入迷，临散场还往你手里塞了不少打赏铜钱。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 160},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_dango_tasting",
+      "title": "新出炉三色团子试吃",
+      "intro": "一阵甜甜的糯米香飘满街角，点心铺老板正端着一盘刚烤好的三色团子，热情地请过往行人免费试吃新品。",
+      "places": [],
+      "cats": ["village"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "欣然试吃并顺手买一盒",
+          "coins_cost": 90,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "外焦里糯的团子甜而不腻，你吃得心满意足，老板还多送了你一串黄豆粉团子。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 22},
+            {"kind": "stat", "stat": "mood", "delta": 7},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2}
+          ]
+        },
+        {
+          "label": "尝一颗提点调味建议",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你建议少放半分糖、多撒些焙茶粉，老板试过后连声称妙，笑着记下了你的好点子。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 8},
+            {"kind": "stat", "stat": "mood", "delta": 5},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_lost_purse",
+      "title": "村巷失物招领",
+      "intro": "你在{place}青石板路边踢到一个鼓囊囊的粗布钱袋，四周行人匆匆，谁也没留意脚下。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "原地守候归还失主",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "不一会儿一位满头大汗的豆腐坊学徒跑回来寻袋，见钱袋分文未少，千恩万谢地塞给你一包热豆腐干。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 5},
+            {"kind": "stat", "stat": "satiety", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "交到村口茶棚托人代寻",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "茶棚掌柜爽快接下并记了账，夸你心细稳妥，村中邻里间的信任感也添了一分。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "region", "region": "{region}", "stat": "alert", "delta": -2}
+          ]
+        },
+        {
+          "label": "悄悄收入囊中",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你把零碎铜钱揣进了怀里，虽然多了一笔横财，心里却隐隐有点不踏实。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 220},
+            {"kind": "flag", "name": "对玩家的评价", "delta": -4},
+            {"kind": "stat", "stat": "mood", "delta": -3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_tavern_share_table",
+      "title": "晚间酒馆拼桌",
+      "intro": "暮色降临，{place}的居酒屋灯笼高挂、座无虚席。靠窗一桌几位爽朗的熟客冲你招手，问你要不要拼桌共饮一壶浊酒。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "evening",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "出钱点一盘下酒菜一起畅饮",
+          "coins_cost": 140,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "众人推杯换盏、笑谈村里趣事，你微醺着听了不少有用的风声，满身疲惫一扫而空。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "stat", "stat": "satiety", "delta": 16},
+            {"kind": "stat", "stat": "drunk", "delta": 15},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 3}
+          ]
+        },
+        {
+          "label": "以茶代酒听大家唠嗑",
+          "coins_cost": 40,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你捧着热麦茶听众人天南海北地闲聊，既省了酒钱，又打听到不少村中近况。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 6},
+            {"kind": "stat", "stat": "body", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suzunaan_rare_scroll",
+      "title": "铃奈庵夹页残卷",
+      "intro": "你在铃奈庵翻看旧书时，一页泛黄的批注滑落出来，上面用娟秀小字记录着一则早已失传的幻想乡风物掌故。",
+      "places": ["铃奈庵"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "交给小铃妥善归档",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "本居小铃眼睛一亮，连声道这正是她寻了许久的缺页，高兴地给你免了今日借书费。",
+          "effects": [
+            {"kind": "rel", "target": "本居小铃", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "坐下来细细研读半个时辰",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "字里行间的灵理玄机令你颇受启发，合上书卷时只觉灵台清明。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terakoya_quiz_game",
+      "title": "寺子屋学童拦路出题",
+      "intro": "刚走过寺子屋篱笆墙，几个背着书袋的孩童嘻嘻哈哈围了上来，非要考你一道慧音老师刚教过的算术与历史题。",
+      "places": ["寺子屋"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "认真作答并顺口讲解道理",
+          "coins_cost": 0,
+          "body_cost": 3,
+          "spirit_cost": 0,
+          "outcome": "你答得头头是道，孩子们佩服得拍手称赞，路过的慧音也含笑向你微微颔首。",
+          "effects": [
+            {"kind": "rel", "target": "上白泽慧音", "affinity": 4, "trust": 4},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "掏钱买把糖豆哄他们去玩",
+          "coins_cost": 50,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "孩子们接过糖豆欢呼着一哄而散，街巷里回荡着清脆的笑声。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 5},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_lamprey_cart",
+      "title": "夜雀烧烤摊飘香",
+      "intro": "夜风微凉，{place}路边亮起一盏暖黄纸灯笼，滋滋作响的烤八目鳗香气扑鼻而来，令人食指大动。",
+      "places": ["人类村落", "妖怪兽道"],
+      "cats": [],
+      "time": "night",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "点一份招牌烤八目鳗配清酒",
+          "coins_cost": 160,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "外酥里嫩的八目鳗配上温热清酒，瞬间驱散夜寒，米斯蒂娅还为你哼了半首助兴小调。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 28},
+            {"kind": "stat", "stat": "body", "delta": 10},
+            {"kind": "stat", "stat": "drunk", "delta": 10},
+            {"kind": "rel", "target": "米斯蒂娅·萝蕾拉", "affinity": 5, "trust": 3}
+          ]
+        },
+        {
+          "label": "只买一串素烤蘑菇垫垫肚子",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "热腾腾的烤蘑菇鲜香扑鼻，简单却格外暖胃。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hieda_tea_invitation",
+      "title": "稗田邸门前的清茶邀约",
+      "intro": "稗田邸朱漆院门半掩，庭院里传来淡淡焙茶香气。门房见你路过，客气地问你愿不愿进来歇脚聊几句近来见闻。",
+      "places": ["稗田邸"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "进门饮茶并讲述近来见闻",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "阿求执笔记录了你口中的几则趣闻，回赠了一盏极品煎茶与一份润笔小礼。",
+          "effects": [
+            {"kind": "rel", "target": "稗田阿求", "affinity": 5, "trust": 5},
+            {"kind": "stat", "stat": "coins", "delta": 120},
+            {"kind": "stat", "stat": "spirit", "delta": 8}
+          ]
+        },
+        {
+          "label": "拱手谢过，留待改日拜访",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你礼貌辞谢继续赶路，心里记下了稗田邸的这份雅意。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_fortune_peddler",
+      "title": "走街串巷的占卜货郎",
+      "intro": "一位摇着拨浪鼓的云游货郎在{place}街角摆开锦布，宣称只需区区铜钱就能算一卦今日吉凶，还附赠一枚小护符。",
+      "places": [],
+      "cats": ["village"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "花钱求一卦图个好彩头",
+          "coins_cost": 70,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "货郎摇出个上上吉签，把你夸得天花乱坠，你明知多半是生意话，却也忍不住笑逐颜开。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "stat", "stat": "spirit", "delta": 6}
+          ]
+        },
+        {
+          "label": "笑笑摆手不信这套",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你守住了荷包，货郎也不恼，摇着拨浪鼓晃悠到下一条巷子去了。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_broken_cart",
+      "title": "村口歪斜的菜农推车",
+      "intro": "清晨的{place}土路上，一辆装满萝卜青菜的木推车轮轴卡在了石缝里，老菜农使劲推了几下仍纹丝不动。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "morning",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "挽起袖子帮一把抬车脱困",
+          "coins_cost": 0,
+          "body_cost": 8,
+          "spirit_cost": 0,
+          "outcome": "你和老菜农一齐使劲把木车抬出石缝，老人连声道谢，硬往你怀里塞了两根水灵灵的大萝卜和些许谢礼。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 4},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 3},
+            {"kind": "stat", "stat": "satiety", "delta": 10},
+            {"kind": "stat", "stat": "coins", "delta": 100}
+          ]
+        },
+        {
+          "label": "找块木楔垫住帮他省力",
+          "coins_cost": 0,
+          "body_cost": 2,
+          "spirit_cost": 0,
+          "outcome": "巧用杠杆轻松撬出车轮，老菜农赞你聪明伶俐，笑着挥手道别。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 2},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_origami_contest",
+      "title": "街角折纸小摊",
+      "intro": "午后的{place}树荫下，几个心灵手巧的姑娘摆着彩色和纸，正比赛谁折出的纸鹤和纸青蛙最精巧。",
+      "places": [],
+      "cats": ["village"],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "坐下来跟着折一只灵巧纸鹤",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 3,
+          "outcome": "你不经意间往纸鹤里带进一丝微弱灵力，纸鹤竟扑棱着翅膀绕桌飞了一圈，引来满堂惊呼。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 2}
+          ]
+        },
+        {
+          "label": "买几张精致彩纸留作纪念",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "淡雅的樱纹和纸摸起来手感极佳，摊主高兴地多送你一只折好的小纸狐狸。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_night_watch",
+      "title": "夜间打更人的热茶",
+      "intro": "更深露重，{place}的木梆子声在巷口回荡。巡夜的打更人提着灯笼认出了你，热情地邀你在亭下烤烤手。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "night",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "陪他多走半条巷子一起巡夜",
+          "coins_cost": 0,
+          "body_cost": 7,
+          "spirit_cost": 0,
+          "outcome": "夜色安宁无事，打更人感激你的陪伴，不仅请你喝了热姜茶，村中警戒也因此松弛了几分。",
+          "effects": [
+            {"kind": "region", "region": "{region}", "stat": "alert", "delta": -4},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "stat", "stat": "body", "delta": 4}
+          ]
+        },
+        {
+          "label": "道声辛苦便各自回屋歇息",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "互道一声夜安，寂静的街巷让你心神格外平和。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 6}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "village_lantern_riddle",
+      "title": "夜市灯谜小赌局",
+      "intro": "华灯初上，{place}茶坊檐下挂出一排写满字谜的红灯笼，掌柜笑称连猜三题便赠一壶桂花酿。",
+      "places": ["人类村落"],
+      "cats": [],
+      "time": "evening",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "凝神思索连破三道灯谜",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 6,
+          "outcome": "你三猜三中赢得满堂喝彩，不仅抱走一壶甜香桂花酿，还顺带赚了掌柜的彩头钱。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 180},
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 3}
+          ]
+        },
+        {
+          "label": "花钱买杯桂花酿边喝边看热闹",
+          "coins_cost": 80,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "桂花酿清甜微醺，看着旁人抓耳挠腮猜谜的模样别有一番乐趣。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 6},
+            {"kind": "stat", "stat": "drunk", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_omikuji_draw",
+      "title": "神社抽签筒",
+      "intro": "{place}廊前的木签筒被香客们摇得沙沙作响，阳光透过松枝洒在签文架上，引得人心生一试之意。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "投下赛钱虔诚摇出一签",
+          "coins_cost": 50,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "竹签落出赫然是“大吉”二字，签诗清雅吉祥，你心头一暖，灵力也随之充盈起来。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "flag", "name": "神社香火", "delta": 2}
+          ]
+        },
+        {
+          "label": "双手合十默祷而不抽签",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你静心祈愿片刻，清风拂面，只觉胸中杂念一扫而空。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 6},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_stray_fox",
+      "title": "石阶边讨供品的野狐",
+      "intro": "一只毛色蓬松的赤尾野狐蹲在{place}石灯笼旁，歪着脑袋冲你轻叫两声，眼神直勾勾盯着你腰间的包裹。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "买块油豆腐喂给小狐狸",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "野狐叼起油豆腐高兴地绕你转了两圈，临走前从草丛里扒出一枚光洁的古旧铜钱留给你。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 140},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "spirit", "delta": 6}
+          ]
+        },
+        {
+          "label": "轻轻摸摸它的脑袋打个招呼",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "小狐狸眯起眼睛蹭了蹭你的掌心，蓬松的尾巴扫过手腕，随后轻快地钻进了林间。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_old_ema",
+      "title": "褪色的破旧绘马",
+      "intro": "{place}绘马架角落悬着一块被雨水冲淡墨迹的旧木牌，绳结已经松脱，在微风里摇摇欲坠。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "替它重新系紧挂绳并擦净尘土",
+          "coins_cost": 0,
+          "body_cost": 2,
+          "spirit_cost": 0,
+          "outcome": "木牌重新稳稳挂好，一道柔和暖意悄然流过掌心，仿佛承载着昔日许愿者的谢意。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "stat", "stat": "mood", "delta": 6},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2}
+          ]
+        },
+        {
+          "label": "顺手买块新绘马写下自己的心愿",
+          "coins_cost": 80,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你将心愿工整写在新绘马上挂好，看着随风轻摆的木牌，对未来的日子充满了干劲。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "flag", "name": "神社香火", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_lost_pilgrim",
+      "title": "迷路的香客问路",
+      "intro": "一位背着行囊的年轻香客在{place}石阶下左右张望，满脸焦急地向你打听通往主殿与下山回村的捷径。",
+      "places": ["博丽神社", "守矢神社"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "热情带他走一段指明山道",
+          "coins_cost": 0,
+          "body_cost": 6,
+          "spirit_cost": 0,
+          "outcome": "香客顺利找到参拜路线，感激地留给你一包家乡特产干果，并往赛钱箱里多添了香火。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 14},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 3}
+          ]
+        },
+        {
+          "label": "在地上画出路线细心叮嘱",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你清晰指点了几个路标，香客频频点头称谢，欢欢喜喜地顺着石阶上山去了。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 5},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_omamori_blessing",
+      "title": "祈福御守摊前",
+      "intro": "晨光微熹，{place}授与所摆出一排绣着金线的崭新御守，有保佑财运的，也有祈求安康与旅途平安的。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "morning",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "请一枚安康祈福御守贴身佩戴",
+          "coins_cost": 120,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "御守散发出淡淡檀木与灵气清香，佩在身上顿觉神清气爽、脚步轻快。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 10},
+            {"kind": "stat", "stat": "spirit", "delta": 12},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 3}
+          ]
+        },
+        {
+          "label": "驻足欣赏精巧刺绣后微笑离开",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "清晨的神社静谧清雅，看一眼精美的锦囊御守也足以令一天有个好开端。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myouren_sutra_listening",
+      "title": "命莲寺晨钟听经",
+      "intro": "命莲寺大殿传出浑厚悠远的晨钟声与诵经声，晨雾在飞檐间缓缓流转，几只早起的山雀也安静地停在屋脊上。",
+      "places": ["命莲寺"],
+      "cats": [],
+      "time": "morning",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "在廊下静坐听经片刻",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "梵音入耳，浮躁心绪渐渐沉淀下来，你只觉灵力充沛、神思格外澄明。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 16},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "随喜添些香油钱并向白莲合掌",
+          "coins_cost": 100,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "圣白莲微笑还礼，赞叹你的善心，并赠你一碗刚熬好的清甜莲子粥。",
+          "effects": [
+            {"kind": "rel", "target": "圣白莲", "affinity": 5, "trust": 4},
+            {"kind": "stat", "stat": "satiety", "delta": 18},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_fallen_leaves",
+      "title": "满地落叶的参道",
+      "intro": "一阵山风卷过，{place}的石阶上铺满厚厚一层松针与落叶，墙角正好靠着两把竹扫帚。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "拿起竹扫帚把参道扫得干干净净",
+          "coins_cost": 0,
+          "body_cost": 8,
+          "spirit_cost": 0,
+          "outcome": "石阶很快焕然一新，你在落叶堆里还意外扫出一枚亮晶晶的旧铜钱，心里颇有成就感。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 110},
+            {"kind": "flag", "name": "神社香火", "delta": 3},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "踩着沙沙作响的落叶悠闲散步",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "脚下落叶沙沙轻响，阳光温暖地洒在肩头，是一段难得的清闲时光。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 5},
+            {"kind": "stat", "stat": "body", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moriya_wind_chime",
+      "title": "守矢神社的风铃音",
+      "intro": "山巅清风掠过守矢神社檐角，一串青蛙造型的玻璃风铃叮咚作响，引得路过的参拜客纷纷抬头驻足。",
+      "places": ["守矢神社"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "投币祈愿并倾听风神回响",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "清越铃音仿佛涤荡心肺，你感到山巅充沛的灵力顺着清风沁入经脉。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 14},
+            {"kind": "region", "region": "守矢神社", "stat": "prosperity", "delta": 3},
+            {"kind": "rel", "target": "东风谷早苗", "affinity": 3, "trust": 3}
+          ]
+        },
+        {
+          "label": "在栏杆边远眺幻想乡全景",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "山脚下的云海与田野尽收眼底，心胸顿时开阔无比。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hakurei_donation_box",
+      "title": "闪着微光的赛钱箱",
+      "intro": "博丽神社那只略显陈旧的木制赛钱箱静静立在檐下，缝隙里似乎卡着一枚斜着没掉进去的铜板，正反射着午后阳光。",
+      "places": ["博丽神社"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "顺手把它推进箱里再添一份赛钱",
+          "coins_cost": 100,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "清脆的落币声响起，正巧路过的灵梦耳朵一动，嘴角微微上扬，给你倒了杯热绿茶。",
+          "effects": [
+            {"kind": "rel", "target": "博丽灵梦", "affinity": 6, "trust": 4},
+            {"kind": "flag", "name": "神社香火", "delta": 4},
+            {"kind": "stat", "stat": "spirit", "delta": 8}
+          ]
+        },
+        {
+          "label": "帮忙推进去后合掌鞠躬",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "铜钱稳稳落入箱底，你心怀敬意地行了一礼，心里踏实又舒畅。",
+          "effects": [
+            {"kind": "flag", "name": "神社香火", "delta": 2},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "divine_spirit_demonstration",
+      "title": "神灵庙门前的道术演练",
+      "intro": "神灵庙广场上飘荡着淡淡灵火，几名道士装束的身影正在演练吐纳导引之术，周围聚着不少好奇观望的村人。",
+      "places": ["神灵庙"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "跟着学几式吐纳调息法",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "一套导引下来，你只觉气血通畅、灵力盈润，丰聪耳神子远远颔首以示嘉许。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 14},
+            {"kind": "stat", "stat": "body", "delta": 8},
+            {"kind": "rel", "target": "丰聪耳神子", "affinity": 4, "trust": 3}
+          ]
+        },
+        {
+          "label": "鼓掌叫好凑个热闹",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "绚丽的道术火光引得人群阵阵喝彩，你也看得兴致勃勃。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 6},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine_stray_cat_nap",
+      "title": "鸟居下打盹的三花猫",
+      "intro": "一只圆滚滚的三花猫蜷在{place}鸟居下的暖阳里打着呼噜，尾巴尖随着山风一晃一晃，惬意得让人挪不开眼。",
+      "places": [],
+      "cats": ["shrine"],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "在旁边坐下晒太阳轻抚猫咪",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "猫咪舒服地翻了个身露出肚皮，暖洋洋的午后让你倦意全消、心情大好。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "stat", "stat": "body", "delta": 6}
+          ]
+        },
+        {
+          "label": "放轻脚步不打扰它的美梦",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你含笑轻步绕过，心里留下一份温柔的宁静。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myouren_graveyard_lantern",
+      "title": "墓地边摇曳的鬼火灯笼",
+      "intro": "夜色笼罩命莲寺墓地，一簇幽蓝小火苗在石碑间俏皮地蹦跳着，似乎想引路人去看看石阶尽头藏着什么。",
+      "places": ["命莲寺墓地"],
+      "cats": [],
+      "time": "night",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "运起灵力跟过去一探究竟",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 6,
+          "outcome": "原来是只爱恶作剧的小灵火，它见你毫不慌张，吐出一颗晶莹灵珠便一溜烟跑了。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 200},
+            {"kind": "stat", "stat": "spirit", "delta": 10}
+          ]
+        },
+        {
+          "label": "低声念句佛号安抚后离开",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "蓝火温顺地晃了晃熄灭在夜风里，四周顿时恢复了安宁。",
+          "effects": [
+            {"kind": "region", "region": "{region}", "stat": "anomaly", "delta": -2},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forest_glowing_mushroom_pick",
+      "title": "林间偶遇发光蘑菇",
+      "intro": "{place}潮湿的古树根下长出一丛泛着淡紫色微光的奇异蘑菇，菌盖晶莹剔透，散发着奇异的清香。",
+      "places": ["魔法森林", "妖怪狸森林"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "小心采下几朵带去卖给魔理沙或药铺",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "你用帕子仔细包好荧光蘑菇，成色极佳，很快便换来一笔可观的文钱。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 220},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        },
+        {
+          "label": "凝神汲取菌群散发的微弱魔力",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "温润的森林魔力缓缓汇入体内，你只觉灵力饱满，却也留住了林间生机。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 14},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wild_lost_little_fairy",
+      "title": "抽泣的迷路小妖精",
+      "intro": "{place}的灌木丛里传来细微的抽泣声，一只翅膀沾了草屑的小妖精正揉着眼睛，说自己追蝴蝶追丢了同伴。",
+      "places": [],
+      "cats": ["wild", "mountain"],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "帮她拂去草屑并引她回到开阔地",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "小妖精破涕为笑，呼扇着翅膀往你手里塞了一把野草莓，开心得在半空翻了个跟头。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 14},
+            {"kind": "stat", "stat": "mood", "delta": 9}
+          ]
+        },
+        {
+          "label": "掏钱买颗糖果塞给她哄开心",
+          "coins_cost": 30,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "尝到甜味的小妖精立刻忘了哭，哼着不成调的小曲儿飞去寻同伴了。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 7},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kappa_weird_gadget_sale",
+      "title": "河童兜售奇怪零件",
+      "intro": "一只戴着护目镜的河童突然从{place}溪石后探出头，神秘兮兮地掏出一只拧满铜齿轮的便携小风扇，喊着“盟友友情价”向你推销。",
+      "places": ["玄武涧", "妖怪之山", "九天瀑布"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "爽快买下这个稀奇小发明",
+          "coins_cost": 150,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "小风扇虽然嗡嗡作响，风力却意外凉爽，河童眉开眼笑地附赠了一张工坊优惠券。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "body", "delta": 8},
+            {"kind": "rel", "target": "河城荷取", "affinity": 4, "trust": 4}
+          ]
+        },
+        {
+          "label": "指出齿轮啮合的小毛病帮他调试",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "河童一拍脑门大呼佩服，爽快付了你一笔技术顾问费后兴冲冲跑回工坊去了。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 180},
+            {"kind": "region", "region": "妖怪之山", "stat": "prosperity", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bamboo_firefly_path",
+      "title": "竹林深处的萤火小径",
+      "intro": "夜幕下的迷途竹林寂静无声，无数碧绿萤火虫忽然聚成一条流光溢彩的小径，在竹影间缓缓向前延伸。",
+      "places": ["迷途竹林"],
+      "cats": [],
+      "time": "night",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "循着萤火小径缓步前行",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "萤火领你来到一处灵泉竹坳，清冽月华洒满肩头，你的灵力与心神都得到了滋养。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 16},
+            {"kind": "stat", "stat": "mood", "delta": 9}
+          ]
+        },
+        {
+          "label": "站在原处静静欣赏这片夜色",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "荧光在竹叶间明灭飞舞，宛若星河落入林间，令人久久难以忘怀。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lake_ice_prank",
+      "title": "湖畔突如其来的冰雕恶作剧",
+      "intro": "雾之湖岸边的小路上不知被谁冻出一块亮晶晶的滑冰面，远处草丛里正传出几声憋不住的偷笑。",
+      "places": ["雾之湖"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "顺势滑出个漂亮转身逗乐妖精们",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "草丛里的琪露诺和妖精们看得目瞪口呆，纷纷跳出来鼓掌欢呼，气氛热闹极了。",
+          "effects": [
+            {"kind": "rel", "target": "琪露诺", "affinity": 6, "trust": 3},
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "region", "region": "红魔馆", "stat": "festivity", "delta": 3}
+          ]
+        },
+        {
+          "label": "运起微弱灵火融化冰面以免路人滑倒",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 5,
+          "outcome": "冰面化作一滩清水，草丛里传来几声泄气的哼哼，路过的人却都夸你贴心。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "region", "region": "红魔馆", "stat": "alert", "delta": -2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mountain_hidden_hotspring",
+      "title": "山涧偶遇野温泉",
+      "intro": "{place}偏僻的岩石拐角处蒸腾着袅袅白雾，一泓清澈见底的天然温泉静静流淌，四周无人打扰。",
+      "places": ["妖怪之山", "九天瀑布", "玄武涧"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "脱靴泡泡脚舒缓一路疲惫",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "温热泉水裹住双脚，连日奔波的酸痛顷刻消散，整个人焕然一新。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 18},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        },
+        {
+          "label": "舀一捧温泉水洗把脸提神",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "山泉微温清冽，洗去满面风尘，精神顿时振作起来。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "stat", "stat": "body", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sunflower_noon_breeze",
+      "title": "向日葵田的午后暖风",
+      "intro": "太阳花田里金色花浪随风起伏，温暖的阳光带着淡淡花蜜香气扑面而来，令人不由得放慢了脚步。",
+      "places": ["太阳花田"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "沿田埂轻步赏花，不伤一枝一叶",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你在花海中静享片刻宁静，远处撑伞伫立的风见幽香见你懂礼惜花，微微扬起了嘴角。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "rel", "target": "风见幽香", "affinity": 5, "trust": 3}
+          ]
+        },
+        {
+          "label": "替田边被风吹歪的一株小向日葵扶正培土",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "花株重新迎向骄阳，一阵清风拂过，你的心情与灵力皆觉舒畅。",
+          "effects": [
+            {"kind": "rel", "target": "风见幽香", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "spirit", "delta": 8},
+            {"kind": "region", "region": "幻想乡野外", "stat": "festivity", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nameless_hill_lily",
+      "title": "无名之丘的孤铃兰",
+      "intro": "无名之丘草坡上摇曳着大片洁白铃兰，花香清冷淡雅，却隐约带着一丝令人微眩的妖异气息。",
+      "places": ["无名之丘"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "屏息运灵远远观赏片刻",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 3,
+          "outcome": "你在安全距离外静赏这片凄美花海，心境反倒变得分外沉静。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "给花丛边的木人偶留下一颗小糖果",
+          "coins_cost": 30,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "草丛里传来一声细小的轻哼，梅蒂欣似乎收下了这份小小的善意。",
+          "effects": [
+            {"kind": "rel", "target": "梅蒂欣·梅兰可莉", "affinity": 6, "trust": 4},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast_trail_ambush_sparrow",
+      "title": "妖怪兽道上的好奇毛玉",
+      "intro": "两三只圆滚滚的白色毛玉蹦蹦跳跳滚到妖怪兽道中央，挡住去路，像是在好奇地打量你身上有没有带零食。",
+      "places": ["妖怪兽道"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "随手丢几粒点心渣逗它们玩",
+          "coins_cost": 20,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "毛玉们欢快地一拥而上，临滚走前掉下一小块亮晶晶的灵力结晶。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 100},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "轻轻拍手把它们驱散开道",
+          "coins_cost": 0,
+          "body_cost": 2,
+          "spirit_cost": 0,
+          "outcome": "毛玉们受惊似的咕噜噜滚进草丛，兽道立刻畅通无阻。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bamboo_rabbit_trap",
+      "title": "竹林草丛里的胡萝卜陷阱",
+      "intro": "迷途竹林小径旁摆着一根鲜嫩的大胡萝卜，旁边藏着细得几乎看不见的绊马索，多半是妖怪兔们的恶作剧。",
+      "places": ["迷途竹林"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "巧妙拆掉绊索，顺手把胡萝卜收走",
+          "coins_cost": 0,
+          "body_cost": 3,
+          "spirit_cost": 0,
+          "outcome": "你利落地解开机关，远处竹林里传来因幡天为气鼓鼓的跺脚声，你笑着咬了一口清甜胡萝卜。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        },
+        {
+          "label": "在陷阱旁插根树枝提醒后来的路人",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "做了个显眼记号后安心离开，竹林里的路过旅人少了一桩麻烦。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "region", "region": "永远亭", "stat": "alert", "delta": -2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waterfall_meditation_rock",
+      "title": "九天瀑布下的灵气磐石",
+      "intro": "清晨的九天瀑布轰鸣如雷，水雾在朝阳下折射出七彩光晕，岸边一块平滑青石正沐浴在充沛的水灵之中。",
+      "places": ["九天瀑布"],
+      "cats": [],
+      "time": "morning",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "盘膝而坐吐纳瀑布灵气",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "清冽水雾沁入肺腑，灵力如泉涌般在体内流转，整个人精神抖擞。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 20},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "在瀑布边伸展筋骨呼吸晨风",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "负离子满满的山风令你神清气爽，一身疲态尽消。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanuki_leaf_trick",
+      "title": "妖怪狸森林的树叶铜钱",
+      "intro": "黄昏时分，妖怪狸森林路边散落着一串亮闪闪的铜钱，可凑近一瞧，钱孔边缘竟透出一丝淡绿叶脉。",
+      "places": ["妖怪狸森林"],
+      "cats": [],
+      "time": "evening",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "笑着识破幻术，对树梢拱手致意",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "树梢传来一阵爽朗大笑，几只小狸猫拍着肚皮滚了出来，反倒送你一枚货真价实的银币作彩头。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 160},
+            {"kind": "rel", "target": "二岩猯藏", "affinity": 5, "trust": 4},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "装作没看见快步走出林子",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你稳稳避开了妖怪狸的恶作剧，平安走出暮色森林。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scarlet_black_tea_tasting",
+      "title": "红魔馆走廊的红茶品鉴",
+      "intro": "午后的红魔馆长廊飘来馥郁红茶香，推着银色餐车的妖精女仆正准备将两壶新冲的红茶送往庭院茶席，邀你顺口评评火候。",
+      "places": ["红魔馆"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "细品一口并夸赞香气醇厚",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "温润红茶入口回甘，女仆开心得红了脸，又顺手多送你两块刚烤好的黄油司康。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 15},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "rel", "target": "十六夜咲夜", "affinity": 4, "trust": 3}
+          ]
+        },
+        {
+          "label": "留下一小份茶点费表示敬意",
+          "coins_cost": 100,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "咲夜听闻你如此知礼，特地命人回赠了一小罐红魔馆私藏红茶叶。",
+          "effects": [
+            {"kind": "rel", "target": "十六夜咲夜", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "spirit", "delta": 12}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scarlet_dropped_grimoire",
+      "title": "大图书馆角落掉落的魔导书",
+      "intro": "红魔馆书廊僻静处的地毯上躺着一本封面烫金的厚重魔导书，书页微微颤动，似乎是从高架上滑落下来的。",
+      "places": ["红魔馆"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "小心捧起交还给帕秋莉或小恶魔",
+          "coins_cost": 0,
+          "body_cost": 3,
+          "spirit_cost": 0,
+          "outcome": "帕秋莉接过典籍仔细查验无损，向你投来难得的赞许目光，馆中秩序也安稳了一分。",
+          "effects": [
+            {"kind": "rel", "target": "帕秋莉·诺蕾姬", "affinity": 6, "trust": 5},
+            {"kind": "region", "region": "红魔馆", "stat": "anomaly", "delta": -2}
+          ]
+        },
+        {
+          "label": "在放回前悄悄翻看一页符阵图解",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 4,
+          "outcome": "晦涩的五行阵纹竟让你灵光一闪，魔力感应精进不少，随后你轻轻把它放回了原位。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 16},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hakugyokurou_sakura_tea",
+      "title": "西行妖下的落樱茶席",
+      "intro": "白玉楼庭院落英缤纷，一席素雅草席铺在古樱树下，茶壶正冒着袅袅白烟，仿佛专等有缘客前来小坐。",
+      "places": ["白玉楼"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "落座饮茶赏樱片刻",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "花瓣轻落茶盏，清幽茶香令人忘却尘嚣，你感到身心都被温柔抚平。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "stat", "stat": "spirit", "delta": 10}
+          ]
+        },
+        {
+          "label": "顺手帮妖梦添炭续水整理茶具",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "魂魄妖梦惊喜地道谢，端出一碟刚蒸好的樱饼请你品尝，幽幽子也笑眯眯地挥了挥折扇。",
+          "effects": [
+            {"kind": "rel", "target": "魂魄妖梦", "affinity": 6, "trust": 5},
+            {"kind": "rel", "target": "西行寺幽幽子", "affinity": 4, "trust": 2},
+            {"kind": "stat", "stat": "satiety", "delta": 18}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old_capital_drink_challenge",
+      "title": "旧都街头的拼酒挑战",
+      "intro": "旧都灯火辉煌的酒肆门前，两名豪爽的地底妖怪举着大木碗拦住你，大笑着问你敢不敢接下一碗地底烈酒。",
+      "places": ["旧都"],
+      "cats": [],
+      "time": "evening",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "豪气接碗一饮而尽",
+          "coins_cost": 0,
+          "body_cost": 6,
+          "spirit_cost": 0,
+          "outcome": "烈酒入喉如火，满街妖怪轰然叫好，连路过的星熊勇仪也竖起大拇指赞你好酒量！",
+          "effects": [
+            {"kind": "stat", "stat": "drunk", "delta": 22},
+            {"kind": "stat", "stat": "mood", "delta": 12},
+            {"kind": "rel", "target": "星熊勇仪", "affinity": 6, "trust": 5},
+            {"kind": "region", "region": "地底旧都", "stat": "festivity", "delta": 4}
+          ]
+        },
+        {
+          "label": "掏钱请他们喝一壶，自己浅尝辄止",
+          "coins_cost": 120,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "地底妖怪们最重义气，接过好酒大赞你爽快，拉着你聊了半晌旧都趣事。",
+          "effects": [
+            {"kind": "stat", "stat": "drunk", "delta": 8},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "region", "region": "地底旧都", "stat": "prosperity", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chireiden_cute_pet",
+      "title": "地灵殿门前蹭裤脚的地底宠物",
+      "intro": "地灵殿彩绘玻璃门外，一只毛色油亮的小黑猫迈着猫步凑了过来，轻轻蹭着你的裤脚发出咕噜咕噜的撒娇声。",
+      "places": ["地灵殿"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "蹲下来挠挠它的下巴陪它玩一会儿",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "小猫舒服得眯起眼睛，窗后的古明地觉听到动物愉悦的心声，也向你投来柔和的一瞥。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "rel", "target": "古明地觉", "affinity": 5, "trust": 4}
+          ]
+        },
+        {
+          "label": "花点小钱从旧都买条鱼干喂它",
+          "coins_cost": 50,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "小猫欢快地叼着鱼干跑回回廊，火焰猫燐笑着朝你招了招手。",
+          "effects": [
+            {"kind": "rel", "target": "火焰猫燐", "affinity": 6, "trust": 4},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanzu_ancient_coin",
+      "title": "三途川浅滩闪亮的古铜钱",
+      "intro": "三途川迷雾缭绕的砾石滩边，一枚刻着奇异古篆的铜钱半埋在沙里，在微光下闪着幽幽光泽。",
+      "places": ["三途川"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "捡起来交还给渡口的小町",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "小野塚小町接过一看笑道这是哪个糊涂鬼掉的渡资，夸你心地清正，顺手塞给你一枚真铜钱作谢礼。",
+          "effects": [
+            {"kind": "rel", "target": "小野塚小町", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "coins", "delta": 120},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "留在原地不碰冥川之物",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "三途川的钱财自有因果，你心境坦荡地绕过浅滩，灵台更觉清净。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eientei_herb_sorting",
+      "title": "永远亭药廊的奇香药草",
+      "intro": "永远亭木廊下晒着满满几竹匾珍奇草药，山风一吹，几缕药草眼看就要被吹落青苔地。",
+      "places": ["永远亭"],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "赶紧帮忙把药草收拢压好",
+          "coins_cost": 0,
+          "body_cost": 5,
+          "spirit_cost": 0,
+          "outcome": "铃仙刚好抱着药篓出来，见你护住了珍贵药材连连道谢，送你一包提神清心草药茶。",
+          "effects": [
+            {"kind": "rel", "target": "铃仙·优昙华院·因幡", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "body", "delta": 10},
+            {"kind": "stat", "stat": "spirit", "delta": 10}
+          ]
+        },
+        {
+          "label": "掏钱顺便买一包成品安神散",
+          "coins_cost": 120,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "永远亭出品果然药效非凡，服下少许便觉神清气爽、精力充沛。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 16},
+            {"kind": "stat", "stat": "spirit", "delta": 16},
+            {"kind": "region", "region": "永远亭", "stat": "prosperity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old_hell_hot_stone",
+      "title": "旧地狱路边的温热灵石",
+      "intro": "{place}通道旁一块拳头大小的赤红矿石正散发着融融暖意，像是被地底炉火长年炙烤而成的奇石。",
+      "places": ["旧地狱", "间歇泉"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "捧在手心借暖意舒活筋骨",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "温润地热顺着掌心传遍全身，寒湿与疲倦顿时一扫而空。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 14},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "小心地收起一块带去集市换钱",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "这等温玉般的地热矿石在地面十分稀罕，很快卖出了不错的好价钱。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 200}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netherworld_wandering_spirit",
+      "title": "冥界石阶上迷茫的小幽灵",
+      "intro": "一团半透明的小幽灵在{place}石灯笼边打转，似乎忘了自己原本要去哪片花丛晒月亮。",
+      "places": ["冥界", "白玉楼"],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "温和地为它指明庭院方向",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 2,
+          "outcome": "小幽灵开心地晃了晃圆滚滚的身子，留下一缕清凉灵气后飘向了樱花林。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "轻声哼一段安宁小调送它一程",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "幽灵随着旋律欢快地上下起伏，冥界石阶也显得温柔了许多。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "region", "region": "白玉楼", "stat": "festivity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "higan_red_spider_lily",
+      "title": "彼岸花海中的静默片刻",
+      "intro": "无边无际的彼岸花在微风中如赤色波涛般起伏，花影摇曳间，世间喧嚣仿佛都退到了极远处。",
+      "places": ["彼岸"],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "驻足静思，整理近期心绪",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "漫山赤焰般的彼岸花映入眼帘，你心中杂念尽散，灵力愈发澄澈凝练。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 15},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "折一段枯枝在花田边刻下平安记号",
+          "coins_cost": 0,
+          "body_cost": 2,
+          "spirit_cost": 0,
+          "outcome": "四季映姬远远看见你心存敬畏、举止端正，微微点头表示赞许。",
+          "effects": [
+            {"kind": "rel", "target": "四季映姬·夜摩仙那度", "affinity": 4, "trust": 5},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather_sudden_downpour",
+      "title": "突发骤雨屋檐避雨",
+      "intro": "豆大的雨点毫无征兆地倾盆而下，{place}一时水汽朦胧。你连忙闪身躲进一处宽敞屋檐下，已有几位行人同样在檐下甩着衣袖。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": ["rain"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "和同檐避雨的路人闲聊消磨时光",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "听着檐角雨声叮咚，大家天南海北聊得投机，雨停时各自挥手道别，心情格外舒畅。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "body", "delta": 6}
+          ]
+        },
+        {
+          "label": "花点小钱从旁边阿婆那买两杯热茶分享",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "热茶暖胃又暖心，路人们连声道谢，你的好名声又悄悄传开了几分。",
+          "effects": [
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3},
+            {"kind": "stat", "stat": "body", "delta": 8},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season_spring_sakura_blizzard",
+      "title": "春日赏樱花吹雪",
+      "intro": "春风拂过{place}，漫天樱花瓣如雪片般纷扬飘落，连青石小路都铺上一层柔粉花毯。",
+      "places": [],
+      "cats": [],
+      "time": "day",
+      "seasons": ["spring"],
+      "weathers": ["clear", "cloudy"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "停下脚步接住一片飘落的樱瓣",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "淡粉花瓣稳稳落在掌心，春日的生机与灵韵令你心旷神怡。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "stat", "stat": "spirit", "delta": 8}
+          ]
+        },
+        {
+          "label": "买盒春日樱饼坐在树下慢慢品尝",
+          "coins_cost": 80,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "樱叶清香混着甜糯红豆馅，配着漫天樱吹雪，简直是幻想乡最美妙的享受。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 20},
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season_summer_fireflies",
+      "title": "夏夜河畔萤火虫",
+      "intro": "夏夜微风带着草木清香掠过{place}，成群萤火虫在苇丛与溪水上方起舞，点点流光映亮夜空。",
+      "places": [],
+      "cats": [],
+      "time": "night",
+      "seasons": ["summer"],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "摇着蒲扇在夏风里静赏萤火",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "暑气随夜风消散，漫天萤光如梦似幻，你感到身心无比惬意。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "stat", "stat": "body", "delta": 8}
+          ]
+        },
+        {
+          "label": "轻轻追着一团明亮萤火小跑几步",
+          "coins_cost": 0,
+          "body_cost": 4,
+          "spirit_cost": 0,
+          "outcome": "萤火领你在草叶间发现了一枚被露水洗得发亮的漂亮琥珀石。",
+          "effects": [
+            {"kind": "stat", "stat": "coins", "delta": 150},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season_autumn_roasted_yam",
+      "title": "秋日路边烤红薯摊",
+      "intro": "秋风萧瑟，{place}路边飘来一阵焦糖般的诱人香气，一位大叔正掀开炭炉盖子，里面躺着几枚烤得流蜜的红薯。",
+      "places": [],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": ["autumn"],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "买一只热腾腾的大烤红薯边走边吃",
+          "coins_cost": 70,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "掰开烫手的红薯，金黄薯肉香甜软糯，暖意一路从掌心传到心底。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 24},
+            {"kind": "stat", "stat": "body", "delta": 8},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        },
+        {
+          "label": "在炭炉边烤烤手和大叔聊几句秋收",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "炭火温暖驱散了秋凉，听闻今年幻想乡稻谷丰登，你也跟着由衷欣喜。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 5},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season_winter_snowman_duel",
+      "title": "冬日雪人比拼",
+      "intro": "大雪覆盖了{place}的空地，几个兴致高昂的孩童与妖精正热火朝天地滚着雪球，邀你加入他们的雪人创意大赛。",
+      "places": [],
+      "cats": [],
+      "time": "day",
+      "seasons": ["winter"],
+      "weathers": ["snow", "clear"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "撸起袖子堆一座威风凛凛的大雪人",
+          "coins_cost": 0,
+          "body_cost": 8,
+          "spirit_cost": 0,
+          "outcome": "你用枯枝和炭块点睛，堆出的雪人惟妙惟肖，赢得了全场欢呼，浑身也暖和了起来。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 12},
+            {"kind": "region", "region": "{region}", "stat": "festivity", "delta": 4}
+          ]
+        },
+        {
+          "label": "当裁判并买些热甘酒犒劳大家",
+          "coins_cost": 90,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "热甘酒驱散了严寒，大家捧着纸杯笑成一团，冬日的街景格外温馨。",
+          "effects": [
+            {"kind": "stat", "stat": "mood", "delta": 9},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather_scarlet_mist_tide",
+      "title": "绯雾灵气潮汐",
+      "intro": "天际漫起一层淡红绯雾，{place}周遭的空气隐隐震颤，浓郁却略带躁动的灵力在雾气间聚散翻涌。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": ["scarlet_mist"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "趁机引气入体炼化一缕绯雾灵力",
+          "coins_cost": 0,
+          "body_cost": 6,
+          "spirit_cost": 0,
+          "outcome": "虽略耗体力，你却成功将躁动的灵流驯服归于丹田，灵力大涨！",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 24},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        },
+        {
+          "label": "稳守心神布下小阵平复周边异动",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 8,
+          "outcome": "随着灵光轻闪，周边翻涌的绯雾渐渐温顺下来，地区异变度随之回落。",
+          "effects": [
+            {"kind": "region", "region": "{region}", "stat": "anomaly", "delta": -4},
+            {"kind": "flag", "name": "对玩家的评价", "delta": 3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather_morning_mist_bell",
+      "title": "浓雾中的清脆风铃",
+      "intro": "清晨浓雾笼罩{place}，十步之外白茫茫一片。忽然不知从何处传来三声清脆铃音，像是善意的引路之声。",
+      "places": [],
+      "cats": [],
+      "time": "morning",
+      "seasons": [],
+      "weathers": ["mist"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "循着铃声走去看看",
+          "coins_cost": 0,
+          "body_cost": 3,
+          "spirit_cost": 0,
+          "outcome": "拨开薄雾竟是一处清幽茶亭，石桌上留着一盏尚温的清茶与几颗松子糖。",
+          "effects": [
+            {"kind": "stat", "stat": "spirit", "delta": 12},
+            {"kind": "stat", "stat": "satiety", "delta": 10},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "停步凝听待浓雾稍散再行",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "雾气很快随晨阳消散，你从容稳妥地踏上正路。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 6},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season_summer_cicada_shade",
+      "title": "盛夏树荫下的冰镇麦茶",
+      "intro": "烈日炎炎，蝉鸣阵阵，{place}一棵大樟树下摆着一桶冰镇麦茶，旁边竹牌写着“过客自取，随喜投钱”。",
+      "places": [],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": ["summer"],
+      "weathers": ["clear"],
+      "actors": [],
+      "needs_npc": false,
+      "choices": [
+        {
+          "label": "投下铜钱畅饮一大杯冰镇麦茶",
+          "coins_cost": 40,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "清凉麦茶一口灌下，瞬间浇灭满身暑气，整个人神清气爽。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 14},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "region", "region": "{region}", "stat": "prosperity", "delta": 2}
+          ]
+        },
+        {
+          "label": "在浓荫下闭目小憩一会儿",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "微风穿过树叶沙沙作响，短短片刻小憩便恢复了不少精力。",
+          "effects": [
+            {"kind": "stat", "stat": "body", "delta": 10},
+            {"kind": "stat", "stat": "spirit", "delta": 6}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_impromptu_tea",
+      "title": "与{actor}偶遇请茶",
+      "intro": "你在{place}转角正巧撞见{actor}，两人相视一笑。难得偷得浮生半日闲，正好趁此机会叙叙旧。",
+      "places": [],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "大方请{actor}喝一壶好茶配茶点",
+          "coins_cost": 100,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "{actor}欣然应邀，两人对坐品茗聊得十分投机，彼此间的距离又拉近了不少。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 6, "trust": 5},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "satiety", "delta": 10}
+          ]
+        },
+        {
+          "label": "在路边站着寒暄几句近况",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "虽只是片刻闲谈，{actor}的笑声依然让你心情明朗了许多。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 3, "trust": 2},
+            {"kind": "stat", "stat": "mood", "delta": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_joint_riddle",
+      "title": "和{actor}一起解开古怪字谜",
+      "intro": "{actor}正在{place}端详着一张不知从哪吹来的折纸字谜，眉头微蹙，见你走近便顺手递过来问你有没有头绪。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "开动脑筋与{actor}合力破谜",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 4,
+          "outcome": "你灵机一动点破关键，{actor}恍然大悟拍手称妙，两人相视大笑，默契倍增。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 5, "trust": 6},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "stat", "stat": "spirit", "delta": 8}
+          ]
+        },
+        {
+          "label": "胡乱猜个搞笑答案逗乐{actor}",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "{actor}被你一本正经的歪理逗得忍俊不禁，气氛顿时轻松欢快起来。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 5, "trust": 2},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_heavy_luggage",
+      "title": "帮{actor}拎一把重物",
+      "intro": "{actor}正抱着一大摞沉甸甸的包裹走在{place}，步履略显吃力，最上面的小盒子还在微微晃荡。",
+      "places": [],
+      "cats": [],
+      "time": "day",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "快步上前帮{actor}扛走大半包裹",
+          "coins_cost": 0,
+          "body_cost": 8,
+          "spirit_cost": 0,
+          "outcome": "一路稳稳送达目的地，{actor}长舒一口气向你诚挚道谢，还顺手塞给你一点零嘴与谢礼。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 6, "trust": 7},
+            {"kind": "stat", "stat": "coins", "delta": 120},
+            {"kind": "stat", "stat": "mood", "delta": 6}
+          ]
+        },
+        {
+          "label": "帮{actor}扶稳晃动的盒子顺路同行一段",
+          "coins_cost": 0,
+          "body_cost": 3,
+          "spirit_cost": 0,
+          "outcome": "有你在旁照应，{actor}轻松了不少，笑着夸你真是可靠的朋友。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 4, "trust": 4},
+            {"kind": "stat", "stat": "mood", "delta": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_danmaku_exchange",
+      "title": "与{actor}切磋灵力心得",
+      "intro": "在{place}一处开阔地，{actor}见你气息沉稳，兴致勃勃地提议简单比划两招符卡走位、交流一番灵力运用。",
+      "places": [],
+      "cats": [],
+      "time": "afternoon",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "欣然应战，点到为止切磋数合",
+          "coins_cost": 0,
+          "body_cost": 8,
+          "spirit_cost": 6,
+          "outcome": "绚丽光弹在半空交错绽放，一轮切磋后两人都意犹未尽，你对灵力掌控又精进了一层。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 6, "trust": 6},
+            {"kind": "stat", "stat": "spirit", "delta": 18},
+            {"kind": "stat", "stat": "mood", "delta": 9}
+          ]
+        },
+        {
+          "label": "只做口头交流，互相分享见解",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "你们聊起符卡美学与避弹诀窍，{actor}听得频频点头，对你另眼相看。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 4, "trust": 4},
+            {"kind": "stat", "stat": "spirit", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_gossip_swap",
+      "title": "同{actor}交换幻想乡传闻",
+      "intro": "{actor}在{place}冲你神秘地眨了眨眼，压低声音说刚听说了一件挺有意思的幻想乡新鲜事，问你要不要拿情报来换。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "分享你最近听说的趣闻作为交换",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "两人你一言我一语聊得热火朝天，你不仅收获了一手消息，和{actor}也更熟络了。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 5, "trust": 5},
+            {"kind": "stat", "stat": "mood", "delta": 7}
+          ]
+        },
+        {
+          "label": "买两串团子边吃边听{actor}细说",
+          "coins_cost": 60,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "{actor}咬着团子把来龙去脉讲得眉飞色舞，欢声笑语传出老远。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 7, "trust": 4},
+            {"kind": "stat", "stat": "satiety", "delta": 12},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_shared_snack",
+      "title": "和{actor}分食一袋热乎点心",
+      "intro": "{actor}手里提着一纸袋刚买的热乎小点心，在{place}遇见你后，大方地伸手递过来请你一起尝尝。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "欣然接过并认真夸赞味道绝佳",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "点心香甜松软，{actor}见你吃得开心，脸上也洋溢出灿烂的笑容。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 16},
+            {"kind": "stat", "stat": "mood", "delta": 8},
+            {"kind": "rel", "target": "{actor}", "affinity": 5, "trust": 3}
+          ]
+        },
+        {
+          "label": "顺手买两杯热茶回请{actor}配着吃",
+          "coins_cost": 70,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "有茶有点心，两人在路边石凳上享受了一顿简朴却温馨的下午茶。",
+          "effects": [
+            {"kind": "stat", "stat": "satiety", "delta": 16},
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "rel", "target": "{actor}", "affinity": 7, "trust": 5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_evening_stroll",
+      "title": "与{actor}并肩散步看晚霞",
+      "intro": "夕阳将{place}的天空染成温暖的橘红色，{actor}正放慢脚步仰望晚霞，微笑着邀你一同走一段路。",
+      "places": [],
+      "cats": [],
+      "time": "evening",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "陪{actor}慢慢散步聊聊心事",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "晚风轻柔，霞光漫天，你们敞开心扉聊了许多平日难得说出口的话，情谊愈发深厚。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 7, "trust": 6},
+            {"kind": "stat", "stat": "mood", "delta": 10},
+            {"kind": "stat", "stat": "body", "delta": 5}
+          ]
+        },
+        {
+          "label": "静静并肩看日落直至余晖散尽",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 0,
+          "outcome": "无需多言的默契最是动人，目送夕阳西沉后，你只觉内心宁静而充实。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 5, "trust": 5},
+            {"kind": "stat", "stat": "spirit", "delta": 10},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_dropped_keepsake",
+      "title": "帮{actor}找回遗落的小物件",
+      "intro": "{actor}正在{place}路边低头翻找草丛，神色焦急，原来是不小心把一件心爱的随身小挂饰弄丢了。",
+      "places": [],
+      "cats": [],
+      "time": "any",
+      "seasons": [],
+      "weathers": [],
+      "actors": [],
+      "needs_npc": true,
+      "choices": [
+        {
+          "label": "细心沿路帮{actor}一寸寸搜寻",
+          "coins_cost": 0,
+          "body_cost": 6,
+          "spirit_cost": 0,
+          "outcome": "你很快在石缝草叶间找到了那枚闪亮挂饰，{actor}失而复得，满眼感激地向你连声道谢。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 7, "trust": 8},
+            {"kind": "stat", "stat": "mood", "delta": 9}
+          ]
+        },
+        {
+          "label": "运起灵力感应物件残留气息精准定位",
+          "coins_cost": 0,
+          "body_cost": 0,
+          "spirit_cost": 6,
+          "outcome": "一缕微光指引下你三两下就拾起了挂饰，{actor}惊叹你的好本事，对你更加信赖了。",
+          "effects": [
+            {"kind": "rel", "target": "{actor}", "affinity": 6, "trust": 8},
+            {"kind": "stat", "stat": "mood", "delta": 8}
+          ]
+        }
+      ]
+    }
+  ]
+}

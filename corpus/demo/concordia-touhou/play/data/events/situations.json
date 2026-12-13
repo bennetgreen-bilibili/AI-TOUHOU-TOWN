@@ -1,0 +1,784 @@
+{
+  "situations": [
+    {
+      "id": "shrine_incense_drought",
+      "title": "博丽神社香火冷清",
+      "region": "博丽神社",
+      "place": "博丽神社",
+      "key_actor": "博丽灵梦",
+      "trigger": {"stat": "prosperity", "op": "<=", "value": 30},
+      "stage_lines": {
+        "rumbling": "博丽神社最近参拜客稀少，灵梦对着空荡荡的赛钱箱连叹了好几口气。",
+        "escalating": "神社香火迟迟不见起色，连山脚下的摊贩都开始议论博丽神社是不是要关门喝西北风了。",
+        "climax": "灵梦索性把茶几搬到鸟居前打算办场临时茶话会拉拢人气，正缺个帮手张罗。",
+        "aftermath_player": "经你一番张罗，博丽神社的石阶上重新热闹起来，灵梦嘴上不说，眼里却亮了不少。",
+        "aftermath_auto": "魔理沙硬拉着几个熟人上山凑了场热闹，博丽神社总算勉强撑过了这阵冷清。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "prosperity", "delta": -2}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "博丽神社", "stat": "prosperity", "delta": 18},
+        {"kind": "region", "region": "博丽神社", "stat": "festivity", "delta": 10},
+        {"kind": "rel", "target": "博丽灵梦", "affinity": 6, "trust": 5},
+        {"kind": "rel_tag", "target": "博丽灵梦", "tag": "favor", "days": 7},
+        {"kind": "stat", "stat": "coins", "delta": 500}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "prosperity", "delta": 4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "呼朋唤友拉人气", "trust_req": 5, "desc": "凭着人脉招呼熟人上山参拜"},
+        "economy": {"label": "捐献香火与茶点", "coins_cost": 350, "desc": "添些香火钱并买点茶点招待香客"},
+        "help": {"label": "帮忙清扫修缮境内", "body_cost": 10, "desc": "挽起袖子把参道与鸟居拾掇一新"}
+      }
+    },
+    {
+      "id": "village_market_theft",
+      "title": "人间之里集市失窃风波",
+      "region": "人间之里",
+      "place": "人类村落",
+      "key_actor": "上白泽慧音",
+      "trigger": {"stat": "alert", "op": ">=", "value": 18},
+      "stage_lines": {
+        "rumbling": "集市里接连有两家摊位丢了零星点心和铜钱，摊主们私下议论纷纷。",
+        "escalating": "失窃的传闻在村巷里越传越广，村中警戒明显收紧，慧音也开始留心夜里的动静。",
+        "climax": "有村民看见几个鬼鬼祟祟的影子往村口竹篱边溜，眼看就要闹出大乱子。",
+        "aftermath_player": "失窃风波被你妥善平息，集市重归安宁，摊主们见了你都笑着多塞一块点心。",
+        "aftermath_auto": "慧音带着巡夜村民守了两晚，小贼总算没敢再露头，只是村里气氛仍紧绷了几分。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": 6}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": -14},
+        {"kind": "region", "region": "人间之里", "stat": "prosperity", "delta": 8},
+        {"kind": "rel", "target": "上白泽慧音", "affinity": 5, "trust": 7},
+        {"kind": "stat", "stat": "coins", "delta": 750}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": 5}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "联合熟人暗中查访", "trust_req": 8, "desc": "凭信赖向慧音与摊主们摸清线索"},
+        "economy": {"label": "花钱买通消息并设饵", "coins_cost": 450, "desc": "在茶棚打听风声顺藤摸瓜"},
+        "help": {"label": "协助巡逻抓现行", "body_cost": 12, "desc": "蹲守集市巷口把捣乱的家伙拦个正着"}
+      }
+    },
+    {
+      "id": "mansion_tea_shortage",
+      "title": "红魔馆特选红茶告急",
+      "region": "红魔馆",
+      "place": "红魔馆",
+      "key_actor": "十六夜咲夜",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 40},
+      "stage_lines": {
+        "rumbling": "红魔馆茶室库存的顶级锡兰红茶见了底，咲夜正对着采购单微微蹙眉。",
+        "escalating": "大小姐对午后红茶挑剔得很，咲夜频频往返村落与香霖堂寻找替代茶叶。",
+        "climax": "茶会眼看就在眼前，若再凑不齐合心意的茶叶，红魔馆上下怕是要鸡飞狗跳。",
+        "aftermath_player": "你替红魔馆解了红茶燃眉之急，咲夜难得露出一丝真心的笑意，邀你共饮头泡。",
+        "aftermath_auto": "咲夜硬是赶在午茶前调配出一壶拼配红茶，勉强哄住了蕾米莉亚。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "红魔馆", "stat": "alert", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "红魔馆", "stat": "festivity", "delta": 12},
+        {"kind": "rel", "target": "十六夜咲夜", "affinity": 6, "trust": 6},
+        {"kind": "rel", "target": "蕾米莉亚·斯卡蕾特", "affinity": 4, "trust": 3},
+        {"kind": "stat", "stat": "coins", "delta": 1000}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "红魔馆", "stat": "festivity", "delta": -4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "托熟人调货救急", "trust_req": 10, "desc": "借着交情从香霖堂或白玉楼借来好茶"},
+        "economy": {"label": "重金购入上等茶叶", "coins_cost": 650, "desc": "自掏腰包买下珍藏茶叶送去红魔馆"},
+        "help": {"label": "亲赴山林采摘香草拼配", "body_cost": 10, "desc": "帮咲夜跑腿寻觅合适的配茶香料"}
+      }
+    },
+    {
+      "id": "lake_fairy_prank",
+      "title": "雾之湖妖精冰雕闹剧",
+      "region": "红魔馆",
+      "place": "雾之湖",
+      "key_actor": "琪露诺",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 15},
+      "stage_lines": {
+        "rumbling": "雾之湖岸边冒出一排歪歪扭扭的冰雕，妖精们正围着互相吹嘘谁冻得最像。",
+        "escalating": "琪露诺一上头把半条湖畔小路都冻成了冰滑梯，路过的人险些摔了个跟头。",
+        "climax": "一群妖精在湖面大张旗鼓地办起“最强冰雕大赛”，动静大得连红魔馆门前都听得见。",
+        "aftermath_player": "你既捧了场又顺手收拾了冰滑梯，琪露诺得意洋洋地宣布你是她的头号观众。",
+        "aftermath_auto": "午后太阳一晒，冰雕哗啦啦化了一半，妖精们一哄而散各自找乐子去了。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "红魔馆", "stat": "festivity", "delta": 6}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "红魔馆", "stat": "festivity", "delta": 10},
+        {"kind": "rel", "target": "琪露诺", "affinity": 8, "trust": 4},
+        {"kind": "stat", "stat": "mood", "delta": 8}
+      ],
+      "auto_effects": [],
+      "solutions": {
+        "diplomacy": {"label": "当评委顺势哄散妖精", "trust_req": 0, "desc": "给每座冰雕都夸上一句，皆大欢喜"},
+        "economy": {"label": "买些点心分给妖精们", "coins_cost": 260, "desc": "用甜点把闹腾的妖精引到空地上玩"},
+        "help": {"label": "陪琪露诺比划一场收场", "body_cost": 8, "desc": "陪她玩个痛快再把路上的冰清理掉"}
+      }
+    },
+    {
+      "id": "bamboo_lost_traveler",
+      "title": "迷途竹林的迷路访客",
+      "region": "永远亭",
+      "place": "迷途竹林",
+      "key_actor": "藤原妹红",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 8},
+      "stage_lines": {
+        "rumbling": "竹林深处隐约传来呼喊声，似乎有采药的村人一脚踩进了迷路竹径。",
+        "escalating": "天色渐暗，竹林里的雾气浓了起来，永远亭和妹红都注意到了林中的异动。",
+        "climax": "迷路者在竹海里越绕越深，若不赶紧引路出去，怕是要在冷夜里冻坏。",
+        "aftermath_player": "你顺利把迷路者带出竹林，妹红冲你点了点头，永远亭也送来几包草药致谢。",
+        "aftermath_auto": "妹红提着火把在竹林里绕了半夜，总算把人安然送回了村口。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "永远亭", "stat": "alert", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "永远亭", "stat": "alert", "delta": -10},
+        {"kind": "rel", "target": "藤原妹红", "affinity": 6, "trust": 7},
+        {"kind": "rel_tag", "target": "藤原妹红", "tag": "comrade", "days": 7},
+        {"kind": "stat", "stat": "coins", "delta": 650}
+      ],
+      "auto_effects": [],
+      "solutions": {
+        "diplomacy": {"label": "请竹林熟客一同寻人", "trust_req": 6, "desc": "招呼妹红或妖怪兔分头引路"},
+        "economy": {"label": "备好灯笼与热食进林", "coins_cost": 320, "desc": "带着灯火与热茶稳稳把人接出来"},
+        "help": {"label": "凭直觉与灵力辨路搜救", "body_cost": 12, "desc": "循着竹叶风向深入林中带人脱困"}
+      }
+    },
+    {
+      "id": "hakugyokurou_banquet_prep",
+      "title": "白玉楼点心备料告急",
+      "region": "白玉楼",
+      "place": "白玉楼",
+      "key_actor": "魂魄妖梦",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 20},
+      "stage_lines": {
+        "rumbling": "幽幽子突然兴起想办一场赏景茶会，妖梦看着空了一半的食材库犯了愁。",
+        "escalating": "妖梦抱着长长的采购单在石阶上来回奔波，生怕赶不上大小姐的胃口。",
+        "climax": "茶会近在咫尺，后厨还差最后一批樱饼与甜果，妖梦忙得额头直冒汗。",
+        "aftermath_player": "满桌精致茶点准时上齐，幽幽子吃得眉开眼笑，妖梦长舒一口气向你郑重道谢。",
+        "aftermath_auto": "妖梦咬牙通宵赶工，总算勉强端出了够幽幽子塞牙缝的点心。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "白玉楼", "stat": "festivity", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "白玉楼", "stat": "festivity", "delta": 14},
+        {"kind": "rel", "target": "魂魄妖梦", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "西行寺幽幽子", "affinity": 5, "trust": 3},
+        {"kind": "stat", "stat": "satiety", "delta": 25}
+      ],
+      "auto_effects": [],
+      "solutions": {
+        "diplomacy": {"label": "邀熟人各带拿手点心", "trust_req": 6, "desc": "把一场筹备变成热热闹闹的共享茶会"},
+        "economy": {"label": "包圆集市点心摊送去", "coins_cost": 420, "desc": "直接从人间之里采购满满一篮点心"},
+        "help": {"label": "进后厨搭把手揉面烤点心", "body_cost": 10, "desc": "和妖梦一起忙活，香气飘满回廊"}
+      }
+    },
+    {
+      "id": "hakurei_hanami_prep",
+      "title": "博丽神社赏樱宴筹备",
+      "region": "博丽神社",
+      "place": "博丽神社",
+      "key_actor": "博丽灵梦",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 15},
+      "stage_lines": {
+        "rumbling": "博丽神社境内的樱花含苞待放，伊吹萃香已经晃着葫芦吵着要办一场通宵宴会了。",
+        "escalating": "听说神社要开宴会，各路妖怪纷纷递话要来蹭酒，灵梦看着空荡荡的酒缸直犯嘀咕。",
+        "climax": "灯笼还没挂齐、草席也缺几张，客人却已经顺着山道陆陆续续上来了。",
+        "aftermath_player": "樱花树下灯火通明、杯盘交错，灵梦端着茶碗难得露出了舒心的笑容。",
+        "aftermath_auto": "萃香干脆用妖力变出几坛浓酒救场，宴会虽乱成一团，倒也闹腾到天亮。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "festivity", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "博丽神社", "stat": "festivity", "delta": 16},
+        {"kind": "region", "region": "博丽神社", "stat": "prosperity", "delta": 10},
+        {"kind": "rel", "target": "博丽灵梦", "affinity": 6, "trust": 5},
+        {"kind": "rel", "target": "伊吹萃香", "affinity": 5, "trust": 4},
+        {"kind": "stat", "stat": "mood", "delta": 10}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "festivity", "delta": 6}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "协调各路宾客自带酒菜", "trust_req": 6, "desc": "请熟识的妖怪与村民各自带点拿手菜凑成百味宴"},
+        "economy": {"label": "垫钱购置美酒与灯笼", "coins_cost": 480, "desc": "从村里定下好酒与纸灯笼送去神社"},
+        "help": {"label": "铺席挂灯忙前忙后", "body_cost": 12, "desc": "把樱花树下布置得整整齐齐、喜气洋洋"}
+      }
+    },
+    {
+      "id": "hakurei_barrier_crack",
+      "title": "博丽大结界微隙修补",
+      "region": "博丽神社",
+      "place": "博丽神社",
+      "key_actor": "八云紫",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 12},
+      "stage_lines": {
+        "rumbling": "神社后山的风带着一股奇怪的外界铁锈味，偶有零星外界杂物莫名滚落林间。",
+        "escalating": "八云紫撑着阳伞现身鸟居旁，轻摇折扇指出大结界边缘出现了细微的松动。",
+        "climax": "结界微隙泛起淡淡涟漪，若不趁灵气稳固时及时加固，怕会引来不必要的麻烦。",
+        "aftermath_player": "微隙在灵符与隙间之力下平滑弥合，八云紫含笑赞你手法利落，顺手赏了份薄礼。",
+        "aftermath_auto": "八云紫与灵梦联手施术补好了微隙，只是灵梦为此抱怨了整整一下午。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "anomaly", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "博丽神社", "stat": "anomaly", "delta": -14},
+        {"kind": "rel", "target": "八云紫", "affinity": 5, "trust": 7},
+        {"kind": "rel", "target": "博丽灵梦", "affinity": 4, "trust": 4},
+        {"kind": "stat", "stat": "coins", "delta": 800}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "博丽神社", "stat": "anomaly", "delta": -4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "协助紫调度式神定位", "trust_req": 10, "desc": "凭着默契配合八云紫与蓝稳住结界节点"},
+        "economy": {"label": "购入朱砂与上等符纸", "coins_cost": 550, "desc": "备齐修补结界所需的珍贵灵材"},
+        "help": {"label": "灌注灵力协助贴符固阵", "body_cost": 14, "desc": "沿着神社四周亲手布下镇界御币与灵符"}
+      }
+    },
+    {
+      "id": "suzunaan_youma_book",
+      "title": "铃奈庵妖魔书异动",
+      "region": "人间之里",
+      "place": "铃奈庵",
+      "key_actor": "本居小铃",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 10},
+      "stage_lines": {
+        "rumbling": "铃奈庵二楼的旧书架夜里频频传出翻页声，小铃发现新收的几册古籍透着古怪妖气。",
+        "escalating": "书页里的墨迹竟开始自行游走，借书的客人隐约听见书柜里传来细碎的低语。",
+        "climax": "几册妖魔书齐齐震动欲破封而出，小铃死死按住书箱，急得眼眶发红。",
+        "aftermath_player": "妖魔书被安稳封印回樟木箱中，小铃拍着胸口连声道谢，还抄了份珍本秘闻送你。",
+        "aftermath_auto": "灵梦闻讯赶来一记封魔符拍在书箱上，总算没让书里的东西溜进村巷。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "anomaly", "delta": 5},
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": 3}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "人间之里", "stat": "anomaly", "delta": -12},
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": -6},
+        {"kind": "rel", "target": "本居小铃", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "稗田阿求", "affinity": 4, "trust": 4},
+        {"kind": "stat", "stat": "coins", "delta": 650}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": 4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "请阿求与博丽巫女联手鉴定", "trust_req": 8, "desc": "借熟人之力稳妥查明书卷来历并安抚妖气"},
+        "economy": {"label": "购入镇妖樟木与封印墨", "coins_cost": 460, "desc": "花钱配齐封书器具，彻底锁住躁动的书灵"},
+        "help": {"label": "帮小铃整理书阁并贴符镇压", "body_cost": 12, "desc": "一册册清点古籍，把渗出的妖气逐一压回书页"}
+      }
+    },
+    {
+      "id": "terakoya_courage_test",
+      "title": "寺子屋学童试胆大会",
+      "region": "人间之里",
+      "place": "寺子屋",
+      "key_actor": "上白泽慧音",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 20},
+      "stage_lines": {
+        "rumbling": "寺子屋的孩子们不知从哪听来夏夜试胆的故事，课间悄悄画起了村外林道的路线图。",
+        "escalating": "几个胆大的孩童约好傍晚偷偷溜去竹林边探险，慧音察觉风声后眉头紧锁。",
+        "climax": "黄昏将至，孩子们提着纸灯笼已经聚在了寺子屋后门，若无人照看怕要闯进真妖怪的地盘。",
+        "aftermath_player": "你把试胆大会改成有惊无险的村内寻宝，孩子们欢呼雀跃，慧音也长舒了一口气。",
+        "aftermath_auto": "慧音及时把孩子们拦在村口训了一顿，顺带布置了双倍习字课业。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "人间之里", "stat": "festivity", "delta": 12},
+        {"kind": "region", "region": "人间之里", "stat": "alert", "delta": -6},
+        {"kind": "rel", "target": "上白泽慧音", "affinity": 6, "trust": 6},
+        {"kind": "stat", "stat": "mood", "delta": 10},
+        {"kind": "stat", "stat": "coins", "delta": 450}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "festivity", "delta": -3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "请友善妖怪配合演一出吓人戏", "trust_req": 6, "desc": "在安全范围内办一场让孩子们永生难忘的试胆会"},
+        "economy": {"label": "出钱买糖果与彩灯布置路线", "coins_cost": 320, "desc": "用点心奖品把试胆改成热闹的村巷寻宝"},
+        "help": {"label": "亲自带队巡护走完全程", "body_cost": 10, "desc": "提着灯笼陪孩子们在村边走一圈，护他们平安归来"}
+      }
+    },
+    {
+      "id": "myouren_vegetarian_feast",
+      "title": "命莲寺法会素斋风波",
+      "region": "人间之里",
+      "place": "命莲寺",
+      "key_actor": "圣白莲",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 35},
+      "stage_lines": {
+        "rumbling": "命莲寺筹办大法会，听闻免费施斋，连平日不常露面的山野妖怪也打算来凑热闹。",
+        "escalating": "厨房的豆腐与山菜供不应求，几位寺众一边备菜一边还得调解馋嘴妖怪的争执。",
+        "climax": "开斋钟声将近，最后两口大锅的素斋却缺了关键佐料，前院已经排起长长的队伍。",
+        "aftermath_player": "热气腾腾的素斋准时分到每位来客手中，人与妖同席而食，圣白莲合掌向你致以诚挚谢意。",
+        "aftermath_auto": "圣白莲亲自下厨以简洁清粥相待，虽不如预期丰盛，倒也让众人宾至如归。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "festivity", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "人间之里", "stat": "prosperity", "delta": 12},
+        {"kind": "region", "region": "人间之里", "stat": "festivity", "delta": 10},
+        {"kind": "rel", "target": "圣白莲", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "寅丸星", "affinity": 4, "trust": 4},
+        {"kind": "stat", "stat": "satiety", "delta": 20}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "人间之里", "stat": "prosperity", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "号召村中商户随喜供斋", "trust_req": 6, "desc": "借着好名声请菜农与豆腐坊送来新鲜食材"},
+        "economy": {"label": "随喜功德买齐山珍素料", "coins_cost": 400, "desc": "添置香菇、笋干与好油，让素斋香气四溢"},
+        "help": {"label": "进斋堂切菜掌勺搭把手", "body_cost": 12, "desc": "和寺众一起忙活，把上百份素斋利落端上桌"}
+      }
+    },
+    {
+      "id": "scarlet_grimoire_runaway",
+      "title": "大图书馆魔导书暴走",
+      "region": "红魔馆",
+      "place": "红魔馆",
+      "key_actor": "帕秋莉·诺蕾姬",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 12},
+      "stage_lines": {
+        "rumbling": "红魔馆地下大图书馆里一本五行典籍突然自行浮空，书架间刮起带着星屑的小旋风。",
+        "escalating": "魔力紊乱波及周边书廊，十来本魔导书像受惊的鸟群一样扑棱着书页四处乱飞。",
+        "climax": "帕秋莉咳了两声准备强行咏唱镇压，小恶魔抱着一摞书在半空手忙脚乱，眼看就要砸翻药架。",
+        "aftermath_player": "暴走的魔导书被一一归位锁回书架，帕秋莉难得道了声谢，并准许你翻阅几册珍藏笔记。",
+        "aftermath_auto": "帕秋莉强撑病体展开大结界把失控书册全部定住，之后足足在书房歇了两天。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "红魔馆", "stat": "anomaly", "delta": 6}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "红魔馆", "stat": "anomaly", "delta": -15},
+        {"kind": "rel", "target": "帕秋莉·诺蕾姬", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "小恶魔", "affinity": 5, "trust": 5},
+        {"kind": "stat", "stat": "spirit", "delta": 18},
+        {"kind": "stat", "stat": "coins", "delta": 850}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "红魔馆", "stat": "anomaly", "delta": -4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "配合帕秋莉梳理魔力回路", "trust_req": 8, "desc": "按她的指点依次朗诵收束咒文安抚书灵"},
+        "economy": {"label": "买来高纯度魔石吸收溢流", "coins_cost": 520, "desc": "用魔力晶石稳稳吸干暴走典籍多余的魔力"},
+        "help": {"label": "满馆奔跑把飞书逐册捉回", "body_cost": 12, "desc": "帮小恶魔把乱飞的典籍一本本按编号插回书架"}
+      }
+    },
+    {
+      "id": "sanzu_ferry_queue",
+      "title": "三途川渡船大排长龙",
+      "region": "白玉楼",
+      "place": "三途川",
+      "key_actor": "小野塚小町",
+      "trigger": {"stat": "alert", "op": ">=", "value": 8},
+      "stage_lines": {
+        "rumbling": "三途川岸边不知何时排起了长队，几个幽灵交头接耳，却不见撑船死神的踪影。",
+        "escalating": "小町躲在岸边柳树荫下打盹被幽灵们抓了个正着，眼看阎魔大人的巡查时辰就要到了。",
+        "climax": "岸边幽灵越聚越多，彼岸方向隐约传来四季映姬肃穆的脚步声，小町急得直挠头。",
+        "aftermath_player": "渡船井然有序地将积压幽灵尽数渡过三途川，小町如释重负，拍着胸脯说下次请你喝茶。",
+        "aftermath_auto": "小町没能逃过四季映姬的法眼，被当场抓去听了一整个下午的说教。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "白玉楼", "stat": "alert", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "白玉楼", "stat": "alert", "delta": -10},
+        {"kind": "region", "region": "白玉楼", "stat": "prosperity", "delta": 8},
+        {"kind": "rel", "target": "小野塚小町", "affinity": 8, "trust": 6},
+        {"kind": "rel", "target": "四季映姬·夜摩仙那度", "affinity": 3, "trust": 5},
+        {"kind": "stat", "stat": "coins", "delta": 600}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "白玉楼", "stat": "alert", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "替小町安抚排队幽灵", "trust_req": 5, "desc": "讲几段趣闻稳住队列秩序，让小町专心撑船"},
+        "economy": {"label": "备些茶水点心招待候船者", "coins_cost": 300, "desc": "在渡口支起临时茶摊，抱怨声顿时少了大半"},
+        "help": {"label": "帮忙核对渡资与清点船次", "body_cost": 10, "desc": "替小町理顺登船顺序，效率一下子翻了倍"}
+      }
+    },
+    {
+      "id": "eientei_new_elixir_craze",
+      "title": "永远亭新药试喝风潮",
+      "region": "永远亭",
+      "place": "永远亭",
+      "key_actor": "八意永琳",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 35},
+      "stage_lines": {
+        "rumbling": "永远亭研制出一种据说能提神醒脑的新草药饮，帝已经把风声放到了人间之里。",
+        "escalating": "慕名而来的访客挤满了永远亭外廊，铃仙抱着药箱忙得耳朵都垂了下来。",
+        "climax": "几名贪心的买客为抢最后几瓶试饮吵了起来，永琳正缺人手核对药方与安抚人群。",
+        "aftermath_player": "试饮发放有条不紊地完成，永远亭声望大涨，永琳特意留了一瓶精制滋补药剂赠你。",
+        "aftermath_auto": "铃仙发动狂气之瞳勉强稳住秩序，可几箱试饮还是在推搡中打翻了大半。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "永远亭", "stat": "prosperity", "delta": 4},
+        {"kind": "region", "region": "永远亭", "stat": "alert", "delta": 3}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "永远亭", "stat": "prosperity", "delta": 14},
+        {"kind": "region", "region": "永远亭", "stat": "alert", "delta": -6},
+        {"kind": "rel", "target": "八意永琳", "affinity": 6, "trust": 7},
+        {"kind": "rel", "target": "铃仙·优昙华院·因幡", "affinity": 5, "trust": 5},
+        {"kind": "stat", "stat": "body", "delta": 15},
+        {"kind": "stat", "stat": "coins", "delta": 750}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "永远亭", "stat": "prosperity", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "协助永琳宣讲药理定下规矩", "trust_req": 8, "desc": "条理清晰地说明用量与禁忌，众人心服口服"},
+        "economy": {"label": "垫资采购药瓶与包装木盒", "coins_cost": 450, "desc": "把散装试饮分装得体面周全，人人都能领到一份"},
+        "help": {"label": "帮铃仙捣药装瓶并维持秩序", "body_cost": 12, "desc": "在药房里连轴转，赶在日落前补足了全部份量"}
+      }
+    },
+    {
+      "id": "moriya_summit_festival",
+      "title": "守矢神社山顶庙会筹备",
+      "region": "守矢神社",
+      "place": "守矢神社",
+      "key_actor": "东风谷早苗",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 18},
+      "stage_lines": {
+        "rumbling": "早苗兴致勃勃地规划起守矢神社的山顶庙会，打算把外界学来的捞金鱼和苹果糖搬上妖怪之山。",
+        "escalating": "摊位图纸画了厚厚一叠，可山路陡峭，货车与人手都捉襟见肘，早苗忙得团团转。",
+        "climax": "庙会开张在即，彩旗和摊棚还差一大半没搭好，早苗急得差点要动用神迹硬撑。",
+        "aftermath_player": "山顶庙会灯火璀璨、欢声笑语传遍山谷，早苗亮着眼睛拉你一起尝了第一串苹果糖。",
+        "aftermath_auto": "河童们临时架起索道拉货救场，庙会虽迟了半日开张，总算没砸了招牌。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "守矢神社", "stat": "festivity", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "守矢神社", "stat": "festivity", "delta": 16},
+        {"kind": "region", "region": "守矢神社", "stat": "prosperity", "delta": 12},
+        {"kind": "rel", "target": "东风谷早苗", "affinity": 8, "trust": 6},
+        {"kind": "rel_tag", "target": "东风谷早苗", "tag": "favor", "days": 7},
+        {"kind": "stat", "stat": "coins", "delta": 700}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "守矢神社", "stat": "festivity", "delta": 5}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "联络山中天狗与河童协办", "trust_req": 6, "desc": "把妖怪之山的各方力量拧成一股绳共襄盛举"},
+        "economy": {"label": "赞助彩灯与庙会小食原料", "coins_cost": 480, "desc": "出资补齐摊位物资，让山顶热闹非凡"},
+        "help": {"label": "扛木料搭棚挂彩旗", "body_cost": 12, "desc": "陪早苗挥汗如雨，把整条参道装点得喜气洋洋"}
+      }
+    },
+    {
+      "id": "moriya_onbashira_rite",
+      "title": "御柱注连绳换新仪式",
+      "region": "守矢神社",
+      "place": "守矢神社",
+      "key_actor": "八坂神奈子",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 40},
+      "stage_lines": {
+        "rumbling": "守矢神社四角的御柱历经风雨，注连绳已略显陈旧，神奈子决定择吉日行换新大祭。",
+        "escalating": "编织巨型注连绳需要大量新稻草与强壮人手，诹访子也在一旁笑眯眯地打量着谁来担纲。",
+        "climax": "吉时将近，最后一道主柱的巨绳还差几股未绞紧，山风渐大，必须一鼓作气完成。",
+        "aftermath_player": "崭新的注连绳稳稳悬上御柱，神威凛然，神奈子豪爽大笑，许你守矢神社的诚挚祝福。",
+        "aftermath_auto": "神奈子索性亲自动用神力一挥而就，虽省了力气，却少了些众人同心祈福的热闹。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "守矢神社", "stat": "prosperity", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "守矢神社", "stat": "prosperity", "delta": 14},
+        {"kind": "region", "region": "守矢神社", "stat": "festivity", "delta": 10},
+        {"kind": "rel", "target": "八坂神奈子", "affinity": 6, "trust": 7},
+        {"kind": "rel", "target": "洩矢诹访子", "affinity": 5, "trust": 5},
+        {"kind": "stat", "stat": "spirit", "delta": 20}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "守矢神社", "stat": "prosperity", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "号召山麓信众齐心编绳", "trust_req": 8, "desc": "凝聚各方信仰与人气，让换新大祭声势浩大"},
+        "economy": {"label": "购入上等新稻草与金线纸垂", "coins_cost": 520, "desc": "置办最体面的祭祀用材，令御柱焕然一新"},
+        "help": {"label": "撸起袖子参与绞绳拉柱", "body_cost": 14, "desc": "喊着号子把粗重的注连绳稳稳系上御柱"}
+      }
+    },
+    {
+      "id": "kappa_contraption_trial",
+      "title": "河童工坊新机关走水测试",
+      "region": "妖怪之山",
+      "place": "玄武涧",
+      "key_actor": "河城荷取",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 10},
+      "stage_lines": {
+        "rumbling": "玄武涧水声隆隆，荷取带着一群河童在溪边架起一台冒着白烟的奇特水轮机关。",
+        "escalating": "初次试水时压力阀门发出刺耳鸣叫，水花溅得满涧都是，连下游的鱼群都被吓得四散。",
+        "climax": "机关核心过热冒出大片蒸汽，若不赶紧稳住水压并重新校准齿轮，整台宝贝就要散架了。",
+        "aftermath_player": "水轮平稳运转起来，激起一道漂亮的彩虹，荷取兴奋地拍着你的肩称你是最佳盟友。",
+        "aftermath_auto": "机关砰的一声喷出一股高高水柱后彻底哑火，河童们灰头土脸地捞起了零件。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "anomaly", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "妖怪之山", "stat": "anomaly", "delta": -10},
+        {"kind": "region", "region": "妖怪之山", "stat": "prosperity", "delta": 12},
+        {"kind": "rel", "target": "河城荷取", "affinity": 8, "trust": 7},
+        {"kind": "rel_tag", "target": "河城荷取", "tag": "comrade", "days": 7},
+        {"kind": "stat", "stat": "coins", "delta": 800}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "anomaly", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "协调河童分工稳住节奏", "trust_req": 6, "desc": "替急躁的荷取理顺试车流程，避免手忙脚乱"},
+        "economy": {"label": "赞助精铜阀门与黄瓜慰劳", "coins_cost": 460, "desc": "补齐精密零件并备好点心，工坊士气大振"},
+        "help": {"label": "顶着水花手摇泄压阀抢修", "body_cost": 12, "desc": "冲进水雾里和荷取一起把松动的齿轮重新卡紧"}
+      }
+    },
+    {
+      "id": "tengu_scoop_frenzy",
+      "title": "天狗号外抢头条风波",
+      "region": "妖怪之山",
+      "place": "妖怪之山",
+      "key_actor": "射命丸文",
+      "trigger": {"stat": "alert", "op": ">=", "value": 20},
+      "stage_lines": {
+        "rumbling": "妖怪之山上空近来风声鹤唳，几家天狗报社为了抢发头条号外明争暗斗。",
+        "escalating": "文文与果各自举着相机四处追拍猛料，搞得不少路过妖怪生怕被写进八卦专栏。",
+        "climax": "截稿时刻迫在眉睫，一篇捕风捉影的传闻眼看就要印成号外撒遍幻想乡，山中警戒陡升。",
+        "aftermath_player": "你帮文文敲定了一篇既精彩又翔实的正经特稿，号外大卖，山中谣言也随之平息。",
+        "aftermath_auto": "号外终究还是满天飞舞，半真半假的八卦让妖怪之山热闹又混乱了好几天。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "alert", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "妖怪之山", "stat": "alert", "delta": -12},
+        {"kind": "region", "region": "妖怪之山", "stat": "festivity", "delta": 8},
+        {"kind": "rel", "target": "射命丸文", "affinity": 7, "trust": 6},
+        {"kind": "stat", "stat": "coins", "delta": 700}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "alert", "delta": 4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "提供独家一手见闻换下谣言", "trust_req": 8, "desc": "凭可靠情报说服文文改发更有分量的专题报道"},
+        "economy": {"label": "出资赞助特刊印制与校对", "coins_cost": 420, "desc": "用充裕预算换取细致核实，杜绝乌龙号外"},
+        "help": {"label": "跟着文文跑遍山林实地核查", "body_cost": 12, "desc": "翻山越岭查证线索，拿到最扎实的现场素材"}
+      }
+    },
+    {
+      "id": "forest_glowing_mushrooms",
+      "title": "魔法森林发光蘑菇大丰收",
+      "region": "妖怪之山",
+      "place": "魔法森林",
+      "key_actor": "雾雨魔理沙",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 25},
+      "stage_lines": {
+        "rumbling": "连日微雨过后，魔法森林深处的腐木上冒出一大片泛着幽蓝微光的珍稀魔力蘑菇。",
+        "escalating": "魔理沙提着大竹篮乐得合不拢嘴，可林间飘散的发光孢子也引来了不少贪吃的妖怪。",
+        "climax": "荧光蘑菇群进入成熟巅峰，再不趁灵气最盛时妥善采收，孢子就要化作漫天迷雾了。",
+        "aftermath_player": "你们满载而归，魔理沙大方地分了你几朵上品魔菇，还说要拿来改良新魔药。",
+        "aftermath_auto": "魔理沙一个人背着半人高的蘑菇筐踉跄回家，剩下的蘑菇则被森林里的松鼠和妖精分了个精光。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "anomaly", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "妖怪之山", "stat": "prosperity", "delta": 12},
+        {"kind": "region", "region": "妖怪之山", "stat": "anomaly", "delta": -6},
+        {"kind": "rel", "target": "雾雨魔理沙", "affinity": 8, "trust": 6},
+        {"kind": "stat", "stat": "spirit", "delta": 15},
+        {"kind": "stat", "stat": "coins", "delta": 650}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "妖怪之山", "stat": "prosperity", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "约熟人分片采收共享收获", "trust_req": 5, "desc": "与魔理沙和林间熟客定好界限，避免争抢浪费"},
+        "economy": {"label": "买来防孢面罩与保鲜药罐", "coins_cost": 360, "desc": "装备齐全再入林，每一朵上品蘑菇都完好无损"},
+        "help": {"label": "钻进林间帮魔理沙采摘搬运", "body_cost": 12, "desc": "在幽蓝菌群间仔细挑选，装满整整三大篮"}
+      }
+    },
+    {
+      "id": "old_capital_drinking_contest",
+      "title": "旧都酒街豪饮大赛",
+      "region": "地底旧都",
+      "place": "旧都",
+      "key_actor": "星熊勇仪",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 20},
+      "stage_lines": {
+        "rumbling": "旧都酒街挂起成排红灯笼，星熊勇仪单手托着星熊杯，豪言要办一场不分鬼怪的豪饮大赛。",
+        "escalating": "各路地底妖怪纷纷报名，酒馆掌柜乐开了花，却也担心这群酒豪把整条街的酒缸都喝空。",
+        "climax": "擂台鼓声震天，勇仪站在街心高声邀战，眼看气氛热到极点，再没人压场怕要掀翻酒棚。",
+        "aftermath_player": "一场酣畅淋漓的豪饮大赛尽兴收场，勇仪朗声大赞你好胆色，酒街也赚得盆满钵满。",
+        "aftermath_auto": "勇仪一连喝倒了十来位挑战者后独自满饮收官，酒街第二天遍地都是打鼾的酒客。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "festivity", "delta": 6}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "地底旧都", "stat": "festivity", "delta": 16},
+        {"kind": "region", "region": "地底旧都", "stat": "prosperity", "delta": 10},
+        {"kind": "rel", "target": "星熊勇仪", "affinity": 8, "trust": 6},
+        {"kind": "rel_tag", "target": "星熊勇仪", "tag": "drinking_buddy", "days": 7},
+        {"kind": "stat", "stat": "mood", "delta": 12},
+        {"kind": "stat", "stat": "coins", "delta": 750}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "festivity", "delta": 5}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "定下酒令把拼酒变成雅赛", "trust_req": 6, "desc": "用行酒令与助兴表演既保住热闹又不至于闹事"},
+        "economy": {"label": "豪气包下三坛陈年鬼酒助兴", "coins_cost": 500, "desc": "请全场酒客同饮佳酿，赢得满街喝彩"},
+        "help": {"label": "亲自登台陪勇仪对饮三碗", "body_cost": 14, "desc": "硬接鬼族豪气，喝得畅快淋漓赢得满堂尊敬"}
+      }
+    },
+    {
+      "id": "chireiden_pet_escape",
+      "title": "地灵殿宠物大脱逃",
+      "region": "地底旧都",
+      "place": "地灵殿",
+      "key_actor": "古明地觉",
+      "trigger": {"stat": "alert", "op": ">=", "value": 15},
+      "stage_lines": {
+        "rumbling": "地灵殿回廊的偏门不知被谁撞开，几只调皮的小动物趁乱溜进了旧地狱的岔路。",
+        "escalating": "觉揉着眉心倾听远处零碎的动物心声，阿燐推着小车在庭院外焦急地四处搜寻。",
+        "climax": "这群小家伙一路闹到了旧都街口，把摊贩的鱼干和小物件翻得乱七八糟。",
+        "aftermath_player": "脱逃的宠物一只不少地回到地灵殿，觉难得展颜微笑，轻声谢你替她省了大心。",
+        "aftermath_auto": "阿燐和阿空费了九牛二虎之力才把宠物们哄回地灵殿，庭院花圃却被踩塌了一片。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "alert", "delta": 5}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "地底旧都", "stat": "alert", "delta": -12},
+        {"kind": "rel", "target": "古明地觉", "affinity": 7, "trust": 7},
+        {"kind": "rel", "target": "火焰猫燐", "affinity": 5, "trust": 5},
+        {"kind": "stat", "stat": "coins", "delta": 700}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "alert", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "借觉的读心指引精准围堵", "trust_req": 8, "desc": "顺着宠物们的心思提前在巷口温和拦截"},
+        "economy": {"label": "买来满袋小鱼干与坚果引诱", "coins_cost": 350, "desc": "用香喷喷的零食把贪吃的小家伙们乖乖骗回笼"},
+        "help": {"label": "和阿燐分头跑巷把宠物抱回", "body_cost": 12, "desc": "在地底长巷里东奔西跑，把每只小动物稳妥送归"}
+      }
+    },
+    {
+      "id": "geyser_steam_surge",
+      "title": "间歇泉蒸汽暴涨异动",
+      "region": "地底旧都",
+      "place": "间歇泉",
+      "key_actor": "灵乌路空",
+      "trigger": {"stat": "anomaly", "op": ">=", "value": 15},
+      "stage_lines": {
+        "rumbling": "间歇泉深处传来沉闷的轰鸣，地底炉火似乎比往常旺了几分，滚烫白汽直冲洞顶。",
+        "escalating": "阿空歪着头摆弄着控制臂，灼热气浪顺着通道涌向旧都，连石壁都摸起来发烫。",
+        "climax": "蒸汽压力逼近临界，若不尽快泄压降温，间歇泉怕是要把半座地底通道蒸成桑拿房。",
+        "aftermath_player": "炉火输出恢复平稳，间歇泉重新化作温润暖雾，阿空开心地拍着翅膀夸你真厉害。",
+        "aftermath_auto": "觉急忙远程喊停了阿空的胡闹，间歇泉喷发了好一阵才渐渐平息下来。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "anomaly", "delta": 6}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "地底旧都", "stat": "anomaly", "delta": -15},
+        {"kind": "region", "region": "地底旧都", "stat": "alert", "delta": -6},
+        {"kind": "rel", "target": "灵乌路空", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "古明地觉", "affinity": 4, "trust": 4},
+        {"kind": "stat", "stat": "coins", "delta": 850}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "地底旧都", "stat": "anomaly", "delta": -3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "耐心引导阿空按步骤调低炉温", "trust_req": 6, "desc": "用通俗好懂的口诀帮阿空稳稳收住核熔炉出力"},
+        "economy": {"label": "购入河童冷却阀紧急加装", "coins_cost": 540, "desc": "花钱调来耐高温泄压件，迅速把蒸汽压了下去"},
+        "help": {"label": "冒着热浪开启备用分流管道", "body_cost": 14, "desc": "顶着滚滚蒸汽把过剩热量安全导进冷却池"}
+      }
+    },
+    {
+      "id": "sunflower_field_bloom",
+      "title": "太阳花田花季盛放",
+      "region": "幻想乡野外",
+      "place": "太阳花田",
+      "key_actor": "风见幽香",
+      "trigger": {"stat": "festivity", "op": ">=", "value": 8},
+      "stage_lines": {
+        "rumbling": "太阳花田迎来了难得一见的盛放期，漫山金黄向日葵随风起伏，香气传出数里。",
+        "escalating": "不少好奇的妖精与路人探头探脑想溜进花田摘花，风见幽香撑着阳伞静静望向田埂，笑意莫测。",
+        "climax": "几只不知死活的小妖精正要扑向最娇艳的花丛，眼看幽香眼底已闪过一丝危险的红光。",
+        "aftermath_player": "花田毫发无损，游人们也在安全赏花道上大饱眼福，幽香含笑赠你一朵晨露未干的向日葵。",
+        "aftermath_auto": "幽香轻轻挥动阳伞释放出一缕威压，吓得所有冒失者屁滚尿流地逃出了花田。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "alert", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "festivity", "delta": 14},
+        {"kind": "region", "region": "幻想乡野外", "stat": "alert", "delta": -8},
+        {"kind": "rel", "target": "风见幽香", "affinity": 7, "trust": 6},
+        {"kind": "stat", "stat": "mood", "delta": 12}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "alert", "delta": 4}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "向幽香提议划出赏花小径", "trust_req": 8, "desc": "以爱花之心打动幽香，让游人远观而不伤一瓣"},
+        "economy": {"label": "购置木栅与花肥细心养护", "coins_cost": 380, "desc": "为花田修好围栏并添上养料，幽香颇为满意"},
+        "help": {"label": "帮幽香劝离顽皮妖精并浇水", "body_cost": 10, "desc": "顶着烈日把花田边打理得井井有条"}
+      }
+    },
+    {
+      "id": "kirisame_grimoire_bazaar",
+      "title": "雾雨邸旧魔导具清理集市",
+      "region": "幻想乡野外",
+      "place": "雾雨邸",
+      "key_actor": "爱丽丝·玛格特洛依德",
+      "trigger": {"stat": "prosperity", "op": ">=", "value": 15},
+      "stage_lines": {
+        "rumbling": "雾雨邸门前堆满了魔理沙多年来“借”来的杂物与旧魔导具，连进门都得侧着身子。",
+        "escalating": "爱丽丝实在看不下去，干脆放出人偶帮着分类清点，索性打算在林边办场旧物清理集市。",
+        "climax": "听说有稀奇古怪的魔导具出售，各方买家蜂拥而至，其中几件没贴标签的玩意还在滋滋冒火星。",
+        "aftermath_player": "旧物集市办得既安全又红火，雾雨邸总算露出了地板，爱丽丝微笑着送你一只精致小人偶挂件。",
+        "aftermath_auto": "一只旧魔导具突然炸出一团五彩烟花，把买家吓跑了一半，屋子倒也勉强清出条过道。"
+      },
+      "escalate_effects": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "prosperity", "delta": 4}
+      ],
+      "resolve_rewards": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "prosperity", "delta": 14},
+        {"kind": "region", "region": "幻想乡野外", "stat": "festivity", "delta": 8},
+        {"kind": "rel", "target": "爱丽丝·玛格特洛依德", "affinity": 7, "trust": 6},
+        {"kind": "rel", "target": "雾雨魔理沙", "affinity": 5, "trust": 4},
+        {"kind": "stat", "stat": "coins", "delta": 750}
+      ],
+      "auto_effects": [
+        {"kind": "region", "region": "幻想乡野外", "stat": "prosperity", "delta": 3}
+      ],
+      "solutions": {
+        "diplomacy": {"label": "帮忙鉴宝定价并招呼买家", "trust_req": 6, "desc": "把每件奇特旧物都介绍得头头是道，卖了个好价钱"},
+        "economy": {"label": "掏钱收下几件压箱底的珍品", "coins_cost": 450, "desc": "挑出最具潜力的魔导具带走，顺手帮她们腾空库房"},
+        "help": {"label": "帮人偶搬运货箱并排查隐患", "body_cost": 12, "desc": "把冒火星的危险物件挑出来妥善封存，集市井井有条"}
+      }
+    }
+  ]
+}

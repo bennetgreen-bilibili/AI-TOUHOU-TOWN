@@ -3,7 +3,9 @@
 
 设计要点：
 - 480×640 纵向自机，60 帧定步长更新，固定 seed 可复现；
-- 弹幕种类由数据描述（kind/interval/n/speed），sidequest 模板只填数据；
+- 自机真实弹道：高速 3 路宽扇面散射 / Shift 低速 3 路集中高伤光束，需对准敌机输出；
+- 敌机血量低于 55% 触发符卡宣言阶段（清弹转场 + 符卡横幅 + 8 字走位 + 强化弹幕）；
+- 玩家按 X 释放自机符卡（清屏 + 伤害 + 宣言横幅）；
 - 胜负与数值全部可测，窗口层只负责画和收键。
 """
 
@@ -12,15 +14,18 @@ import random
 
 W, H = 480, 640
 PLAYER_R = 3.2
+ENEMY_R = 26.0
 GRAZE_R = 20.0
 SPEED_NORMAL = 250.0
 SPEED_FOCUS = 105.0
-SHOT_CD = 0.085
-SHOT_DMG = 1.0
+SHOT_CD = 0.08
+PBULLET_SPEED = 680.0
+PBULLET_R = 5.0
 BULLET_R = 4.2
-BOMB_DMG = 70.0
-BOMB_INVULN = 1.5
-KINDS = ("ring", "aimed", "rain", "spiral")
+BOMB_DMG = 65.0
+BOMB_INVULN = 1.6
+SPELL_HP_RATIO = 0.55
+KINDS = ("ring", "aimed", "rain", "spiral", "flower", "burst")
 
 
 class Battle(object):
@@ -33,12 +38,13 @@ class Battle(object):
         self.t = 0.0
         self.state = "running"
         self.bullets = []
+        self.pbullets = []
         self.player = {
             "x": W / 2.0, "y": H - 96.0, "r": PLAYER_R,
             "hp": 3, "hp_max": 3, "lives": int(self.spec.get("lives", 3)),
             "bombs": int(self.spec.get("bombs", 2)),
             "invuln": 0.0, "focused": False, "graze": 0, "hits": 0,
-            "shot_cd": 0.0,
+            "shot_cd": 0.0, "hits_dealt": 0,
         }
         hp = float(self.spec.get("enemy_hp", 520))
         self.enemy = {
@@ -46,12 +52,19 @@ class Battle(object):
             "x": W / 2.0, "y": 108.0,
             "hp": hp, "hp_max": hp,
             "phase": 0, "phase_t": 0.0, "spawn_t": 0.0,
+            "hit_flash": 0.0,
+            "spell_name": self.spec.get("spell_name") or "",
+            "spell_active": False,
         }
         self.phases = list(self.spec.get("phases") or [])
         if not self.phases:
             self.phases = [{"kind": "ring", "interval": 0.7, "n": 10, "speed": 110}]
         self.flash = 0.0
         self.bomb_flash = 0.0
+        self.spell_banner_t = 0.0
+        self.spell_banner_text = ""
+        self.player_banner_t = 0.0
+        self.player_banner_text = ""
 
     # ------------------------------------------------------------------ 主循环
     def update(self, dt, inp=None):
@@ -62,6 +75,10 @@ class Battle(object):
         self.t += dt
         self.flash = max(0.0, self.flash - dt)
         self.bomb_flash = max(0.0, self.bomb_flash - dt)
+        self.spell_banner_t = max(0.0, self.spell_banner_t - dt)
+        self.player_banner_t = max(0.0, self.player_banner_t - dt)
+        self.enemy["hit_flash"] = max(0.0, self.enemy["hit_flash"] - dt)
+
         p = self.player
         p["invuln"] = max(0.0, p["invuln"] - dt)
         p["shot_cd"] = max(0.0, p["shot_cd"] - dt)
@@ -71,30 +88,111 @@ class Battle(object):
         if vx and vy:
             vx *= 0.70710678
             vy *= 0.70710678
-        sp = SPEED_FOCUS if inp.get("focus") else SPEED_NORMAL
-        p["x"] = min(W - 14.0, max(14.0, p["x"] + vx * sp * dt))
-        p["y"] = min(H - 14.0, max(72.0, p["y"] + vy * sp * dt))
-        p["focused"] = bool(inp.get("focus"))
+        focused = bool(inp.get("focus"))
+        sp = SPEED_FOCUS if focused else SPEED_NORMAL
+        nx = p["x"] + vx * sp * dt
+        ny = p["y"] + vy * sp * dt
+        # 支持触屏/鼠标相对拖拽位移（单指滑屏不挡自机，低速模式降灵敏度便于微调）
+        rdx = float(inp.get("dx") or 0.0)
+        rdy = float(inp.get("dy") or 0.0)
+        if rdx or rdy:
+            sens = 0.55 if focused else 1.0
+            nx += max(-28.0, min(28.0, rdx * sens))
+            ny += max(-28.0, min(28.0, rdy * sens))
+        p["x"] = min(W - 14.0, max(14.0, nx))
+        p["y"] = min(H - 14.0, max(72.0, ny))
+        p["focused"] = focused
 
         if inp.get("bomb") and p["bombs"] > 0:
             self._bomb()
+            if self.state != "running":
+                return
 
         if p["shot_cd"] <= 0.0:
             p["shot_cd"] = SHOT_CD
-            self.enemy["hp"] -= SHOT_DMG
-            if self.enemy["hp"] <= 0:
-                self.enemy["hp"] = 0.0
-                self.state = "won"
-                return
+            self._fire_player()
 
         self._enemy_update(dt)
+        self._move_pbullets(dt)
+        if self.state != "running":
+            return
         self._move_bullets(dt)
         self._collide()
+
+    # ------------------------------------------------------------------ 自机弹道
+    def _fire_player(self):
+        p = self.player
+        px, py = p["x"], p["y"] - 10.0
+        if p["focused"]:
+            # 低速聚焦：三道平行密集高伤光束，适合对准敌机抢输出
+            for dx in (-7.0, 0.0, 7.0):
+                self.pbullets.append({
+                    "x": px + dx, "y": py, "vx": 0.0, "vy": -PBULLET_SPEED * 1.15,
+                    "dmg": 0.55, "focused": True,
+                })
+        else:
+            # 高速散射：三路扇面，走位灵活时更容易蹭到敌机
+            for dx, vx in ((-8.0, -75.0), (0.0, 0.0), (8.0, 75.0)):
+                self.pbullets.append({
+                    "x": px + dx, "y": py, "vx": vx, "vy": -PBULLET_SPEED,
+                    "dmg": 0.42, "focused": False,
+                })
+
+    def _move_pbullets(self, dt):
+        e = self.enemy
+        ex, ey = e["x"], e["y"]
+        hit_r2 = (ENEMY_R + PBULLET_R) ** 2
+        alive = []
+        for b in self.pbullets:
+            b["x"] += b["vx"] * dt
+            b["y"] += b["vy"] * dt
+            if b["y"] < -20 or b["x"] < -20 or b["x"] > W + 20:
+                continue
+            dx = b["x"] - ex
+            dy = b["y"] - ey
+            if dx * dx + dy * dy <= hit_r2:
+                self._damage_enemy(b["dmg"])
+                self.player["hits_dealt"] += 1
+                if self.state != "running":
+                    self.pbullets = []
+                    return
+                continue
+            alive.append(b)
+        self.pbullets = alive
+
+    def _damage_enemy(self, dmg):
+        e = self.enemy
+        e["hp"] -= float(dmg)
+        e["hit_flash"] = 0.06
+        if e["hp"] <= 0:
+            e["hp"] = 0.0
+            self.bullets = []
+            self.state = "won"
+            return
+        if (not e["spell_active"] and e["hp_max"] >= 30
+                and e["hp"] <= e["hp_max"] * SPELL_HP_RATIO):
+            self._trigger_spell()
+
+    def _trigger_spell(self):
+        """血量进入符卡阶段：清屏转场 + 弹出符卡宣言。"""
+        e = self.enemy
+        e["spell_active"] = True
+        self.bullets = []
+        self.spell_banner_t = 2.4
+        self.spell_banner_text = e["spell_name"] or ("%s · 终符" % e["name"])
+        e["phase"] = (e["phase"] + 1) % len(self.phases)
+        e["phase_t"] = 0.0
+        e["spawn_t"] = 0.0
 
     # ------------------------------------------------------------------ 敌机
     def _enemy_update(self, dt):
         e = self.enemy
-        e["x"] = W / 2.0 + math.sin(self.t * 0.55) * 130.0
+        if e["spell_active"]:
+            e["x"] = W / 2.0 + math.sin(self.t * 0.72) * 140.0
+            e["y"] = 108.0 + math.sin(self.t * 1.44) * 22.0
+        else:
+            e["x"] = W / 2.0 + math.sin(self.t * 0.55) * 125.0
+            e["y"] = 108.0
         ph = self.phases[e["phase"] % len(self.phases)]
         e["phase_t"] += dt
         e["spawn_t"] += dt
@@ -105,6 +203,8 @@ class Battle(object):
             e["spawn_t"] = 0.0
             ph = self.phases[e["phase"] % len(self.phases)]
         interval = max(0.08, float(ph.get("interval", 0.6)))
+        if e["spell_active"]:
+            interval = max(0.08, interval * 0.88)
         guard = 0
         while e["spawn_t"] >= interval and guard < 6:
             e["spawn_t"] -= interval
@@ -116,6 +216,9 @@ class Battle(object):
         n = max(1, min(64, int(ph.get("n", 8))))
         speed = float(ph.get("speed", 110))
         e = self.enemy
+        if e["spell_active"]:
+            n = min(64, int(round(n * 1.15)))
+            speed = round(speed * 1.08, 1)
         if kind == "ring":
             off = self.rng.random() * math.pi * 2
             for i in range(n):
@@ -129,13 +232,25 @@ class Battle(object):
                 self._add(e["x"], e["y"], math.cos(a) * speed, math.sin(a) * speed, "aimed")
         elif kind == "rain":
             for _ in range(n):
-                self._add(self.rng.uniform(14, W - 14), -8,
-                          0.0, speed, "rain")
+                self._add(self.rng.uniform(14, W - 14), -8, 0.0, speed, "rain")
         elif kind == "spiral":
             a0 = self.t * 2.2
             for i in range(n):
                 a = a0 + 2 * math.pi * i / n
                 self._add(e["x"], e["y"], math.cos(a) * speed, math.sin(a) * speed, "spiral")
+        elif kind == "flower":
+            a0 = self.t * 1.9
+            for i in range(n):
+                a = a0 + 2 * math.pi * i / n
+                self._add(e["x"], e["y"], math.cos(a) * speed, math.sin(a) * speed, "flower")
+                b = -a0 + 2 * math.pi * i / n
+                self._add(e["x"], e["y"], math.cos(b) * speed * 0.78, math.sin(b) * speed * 0.78, "spiral")
+        elif kind == "burst":
+            off = self.rng.random() * math.pi * 2
+            for i in range(n):
+                a = off + 2 * math.pi * i / n
+                sp = speed * (0.85 + 0.3 * (i % 2))
+                self._add(e["x"], e["y"], math.cos(a) * sp, math.sin(a) * sp, "burst")
 
     def _add(self, x, y, vx, vy, kind):
         self.bullets.append({"x": x, "y": y, "vx": vx, "vy": vy,
@@ -161,7 +276,7 @@ class Battle(object):
             if d2 <= (b["r"] + p["r"]) ** 2:
                 if p["invuln"] <= 0:
                     self._hit()
-                continue                      # 命中的弹消失
+                continue
             if not b["grazed"] and d2 <= GRAZE_R ** 2 + (b["r"] + p["r"]) ** 2:
                 b["grazed"] = True
                 p["graze"] += 1
@@ -188,11 +303,10 @@ class Battle(object):
         p["bombs"] -= 1
         p["invuln"] = max(p["invuln"], BOMB_INVULN)
         self.bullets = []
-        self.enemy["hp"] -= BOMB_DMG
-        self.bomb_flash = 0.5
-        if self.enemy["hp"] <= 0:
-            self.enemy["hp"] = 0.0
-            self.state = "won"
+        self.bomb_flash = 0.55
+        self.player_banner_t = 1.6
+        self.player_banner_text = self.spec.get("player_spell") or "符卡解放"
+        self._damage_enemy(BOMB_DMG)
 
     # ------------------------------------------------------------------ 结算
     def result(self):
@@ -207,6 +321,7 @@ class Battle(object):
             "enemy": e["name"],
             "enemy_hp": round(float(e["hp"]), 1),
             "enemy_hp_max": round(float(e["hp_max"]), 1),
+            "spell_triggered": bool(e["spell_active"]),
         }
 
 

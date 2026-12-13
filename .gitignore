@@ -30,6 +30,7 @@ corpus/data/vectors.db
 
 # 密钥（不要提交）
 api.ini
+**/API配置.txt
 corpus/demo/concordia-touhou/dist/API配置.txt
 corpus/demo/concordia-touhou/run_play.ini
 

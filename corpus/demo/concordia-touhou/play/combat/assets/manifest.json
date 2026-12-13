@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "logical_canvas": [480, 640],
+  "aspect_ratio": "3:4",
+  "backgrounds": {
+    "shrine": "bg_shrine.png",
+    "lake": "bg_lake.png",
+    "mansion": "bg_mansion.png"
+  },
+  "effects": {
+    "magic_circle": "magic_circle.png"
+  },
+  "bullets": {
+    "ring": "bullet_ring.png",
+    "aimed": "bullet_aimed.png",
+    "rain": "bullet_rain.png",
+    "spiral": "bullet_spiral.png",
+    "flower": "bullet_flower.png",
+    "burst": "bullet_burst.png",
+    "player_fast": "pbullet_fast.png",
+    "player_focus": "pbullet_focus.png"
+  },
+  "sprites": {
+    "博丽灵梦": "sprite_reimu.png",
+    "雾雨魔理沙": "sprite_marisa.png",
+    "十六夜咲夜": "sprite_sakuya.png",
+    "东风谷早苗": "sprite_sanae.png",
+    "魂魄妖梦": "sprite_youmu.png",
+    "琪露诺": "sprite_cirno.png",
+    "蕾米莉亚·斯卡蕾特": "sprite_remilia.png",
+    "芙兰朵露·斯卡蕾特": "sprite_flandre.png",
+    "_default": "sprite_generic.png"
+  },
+  "cutin_convention": "cutin_<role_key>.png (e.g. cutin_reimu.png, transparent PNG, recommended 256x320)"
+}

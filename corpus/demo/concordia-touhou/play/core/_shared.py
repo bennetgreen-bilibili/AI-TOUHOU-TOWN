@@ -24,7 +24,7 @@ DATA = os.path.join(HERE, "playdata_world.json")
 
 CLAMP = {
     "body": (0, 100), "spirit": (0, 100), "mood": (-100, 100), "drunk": (0, 100),
-    "satiety": (0, 100), "coins": (0, 9999),
+    "satiety": (0, 100), "coins": (0, 9999999),
     "aff": (-100, 100), "flag": (-100, 100),
 }
 STAT_NAMES = {"body": "体力", "spirit": "灵力", "mood": "心情", "drunk": "醉意",
@@ -306,3 +306,92 @@ DEFAULT_DATA = {
     "flags": {"村中警戒": 20, "神社香火": 15, "对玩家的评价": 0},
     "facts": [],
 }
+
+
+REUSABLE_KINDS = ("tool", "weapon", "book", "key")
+CONSUMABLE_KINDS = ("food", "drink", "consumable")
+REUSABLE_NAME_HINTS = (
+    "御币", "八卦炉", "魔导书", "御守", "测速仪", "图纸", "底片", "零件",
+    "刀", "剑", "扇", "镜", "相机", "怀表", "扫帚", "人偶", "宝塔", "葫芦", "伞",
+)
+
+
+def item_is_consumable(it):
+    """三档道具消耗判断：可复用器具绝不被删；带 left 的按次数扣；吃食/消耗品用完即删。"""
+    if not isinstance(it, dict):
+        return True
+    if "consumable" in it:
+        return bool(it["consumable"])
+    st = it.get("state") or {}
+    if isinstance(st.get("left"), int):
+        return True
+    kind = str(it.get("kind") or "")
+    if kind in REUSABLE_KINDS:
+        return False
+    if kind in CONSUMABLE_KINDS:
+        return True
+    label = str(it.get("label") or "")
+    if any(k in label for k in REUSABLE_NAME_HINTS):
+        return False
+    return True
+
+
+def item_usage_tag(it):
+    """返回给人与 AI 看的简洁用途标签：可复用 / 余N / 一次性。"""
+    if not item_is_consumable(it):
+        return "可复用"
+    st = (it or {}).get("state") or {}
+    if isinstance(st.get("left"), int):
+        return "余%d" % max(0, int(st["left"]))
+    return "一次性"
+
+
+def consume_item_from_bag(items, it):
+    """安全消耗一件背包道具，返回 (状态, 剩余次数)：kept | decremented | removed。"""
+    if not item_is_consumable(it):
+        return "kept", None
+    st = it.get("state")
+    if isinstance(st, dict) and isinstance(st.get("left"), int):
+        left = int(st["left"]) - 1
+        if left > 0:
+            st["left"] = left
+            return "decremented", left
+    if it in items:
+        items.remove(it)
+    return "removed", 0
+
+
+# 按具体道具合理性定制双轨冷却：(关键字列表, 日常分钟冷却, 战中回合冷却, 冷却理由)
+# 无冷却的日常工具（如扫帚、图纸、底片、零件）或一次性吃食均不强加冷却。
+ITEM_COOLDOWN_PROFILES = (
+    (("八卦炉",), 30, 2, "炉身发烫，正待散热"),
+    (("御守",), 180, 3, "御守微光暂歇，需静待灵气回充"),
+    (("魔导书", "妖魔书", "经卷"), 60, 2, "刚翻完秘典，神思还需缓一缓"),
+    (("测速仪", "相机", "怀表"), 30, 2, "器械刚用过，正在重新校准上弦"),
+    (("御币", "宝塔"), 20, 1, "法器灵气尚未平复"),
+    (("楼观", "白楼", "刀", "剑", "人偶"), 15, 1, "需略作整势重聚灵丝"),
+)
+
+
+def item_cooldown_spec(it):
+    """返回某件具体道具的 (日常分钟冷却, 战中回合冷却, 冷却理由)。"""
+    if not isinstance(it, dict):
+        return 0, 0, ""
+    if "world_cd" in it or "battle_cd" in it:
+        return (max(0, int(it.get("world_cd") or 0)),
+                max(0, int(it.get("battle_cd") or 0)),
+                str(it.get("cd_reason") or "尚在冷却中"))
+    if item_is_consumable(it):
+        return 0, 0, ""
+    label = str(it.get("label") or "")
+    for keys, wcd, bcd, reason in ITEM_COOLDOWN_PROFILES:
+        if any(k in label for k in keys):
+            return wcd, bcd, reason
+    return 0, 0, ""
+
+
+def item_world_cd_left(it, now_minutes):
+    """返回该道具在当前世界时间下剩余的日常冷却分钟（0 表示可用）。"""
+    st = (it or {}).get("state") or {}
+    until = int(st.get("cd_until") or 0)
+    return max(0, until - int(now_minutes))

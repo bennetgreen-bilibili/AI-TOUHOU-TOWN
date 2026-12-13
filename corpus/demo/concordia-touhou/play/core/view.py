@@ -1,13 +1,26 @@
 # -*- coding: utf-8 -*-
 """play/core/view.py —— 由 world.py 机械拆分（B3）。"""
 from core._shared import rel_label
+from core import routines as routines_mod
+from core import effects as effects_mod
+from core import situations as situations_mod
+from core import traits as traits_mod
+from core import economy as economy_mod
+from core import ventures as ventures_mod
+from core import groups as groups_mod
 
 
 class ViewMixin(object):
     def describe_state(self):
         me = self.actor(self.player) or {}
         lines = []
-        lines.append("时间：第 %d 天 %02d:%02d" % self.fmt())
+        cal = self.calendar()
+        w_info = self.weather() if hasattr(self, "weather") else {"label": "晴"}
+        lines.append("时间：%s（第 %d 天｜%s·%s）" % (
+            self.clock_text(), self.fmt()[0], w_info.get("label", "晴"), cal.get("moon", "")))
+        chints = routines_mod.player_commitment_hints(self)
+        if chints:
+            lines.append("当下约定：" + "；".join(chints[:2]))
         ident = me.get("identity") or "/".join(me.get("tags", []))
         if me.get("ability"):
             ident = ident + "，" + me["ability"]
@@ -25,6 +38,23 @@ class ViewMixin(object):
             hints.append("灵力见底，用不了几次符卡")
         if hints:
             lines.append("体征：" + "；".join(hints))
+        buffs = effects_mod.active_buffs(me, self.minutes)
+        buff_labels = [b.get("label") for b in buffs if b.get("label")]
+        if 20 <= int(me.get("drunk", 0)) <= 55:
+            buff_labels.insert(0, "微醺(社交更顺)")
+        if int(me.get("satiety", 0)) >= 75:
+            buff_labels.append("饱足(心境舒畅)")
+        if buff_labels:
+            lines.append("当下状态增益：" + "、".join(buff_labels[:4]))
+        t_labels = traits_mod.trait_labels(self)
+        if t_labels:
+            lines.append("你的名号：" + "、".join(t_labels[:4]))
+        v_lines = ventures_mod.summary_lines(self)
+        if v_lines:
+            lines.append("你的产业：" + "；".join(v_lines[:2]))
+        g_lines = groups_mod.summary_lines(self)
+        if g_lines:
+            lines.append("所属团体：" + g_lines[0])
         lines.append("位置：%s·%s" % (me.get("place"), me.get("sub")))
         bag = [it.get("label") for it in self.items_of()]
         lines.append("身上：" + ("、".join(bag) if bag else "空着手"))
@@ -47,10 +77,14 @@ class ViewMixin(object):
             bits = []
             for n in here[:8]:
                 a = self.actor(n)
-                v = self._rel(self.player, n)
-                bits.append("%s（%s，%s %+d）"
+                rel_info = self.relation(self.player, n)
+                v = rel_info["affinity"]
+                tr = rel_info["trust"]
+                tgs = [t.get("label") for t in (rel_info.get("tags") or []) if t.get("label")]
+                tag_txt = (" [%s]" % "/".join(tgs[:2])) if tgs else ""
+                bits.append("%s（%s，%s %+d/信赖%+d%s）"
                             % (n, "醒着" if a.get("awake", True) else "睡着",
-                               rel_label(v), v))
+                               rel_label(v), v, tr, tag_txt))
             lines.append("同房间里：" + "、".join(bits))
         else:
             lines.append("同房间里：没有别人")
@@ -77,6 +111,18 @@ class ViewMixin(object):
         if nbs:
             lines.append("从这里出发（步行分钟）：" + "、".join("%s %d" % (n, w) for n, w in nbs))
         lines.append("世界：" + " ".join("%s%d" % (k, v) for k, v in self.d["flags"].items()))
+        reg = effects_mod.region_of_place(ps)
+        rst = self.region_state(reg)
+        f_st = self.faction_standing(reg)
+        lines.append("所在区域：%s（繁盛%d 警戒%d 异变%d 节庆%d｜派系声望%+d）"
+                     % (reg, rst.get("prosperity", 0), rst.get("alert", 0),
+                        rst.get("anomaly", 0), rst.get("festivity", 0), f_st))
+        atm = effects_mod.region_atmosphere_hints(self, ps)
+        if atm:
+            lines.append("区域氛围：" + "；".join(atm[:2]))
+        sit_lines = situations_mod.summary_lines(self)
+        if sit_lines:
+            lines.append("幻想乡近况：" + "；".join(sit_lines[:2]))
         recent = [f for f in self.d["facts"][-3:]]
         if recent:
             lines.append("最近发生：" + "；".join(f["text"] for f in recent))

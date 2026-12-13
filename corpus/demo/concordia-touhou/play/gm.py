@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 
 import tracing
+from core._shared import FOOD_KINDS
 
 OLLAMA = os.environ.get("OLLAMA_BASE", "http://127.0.0.1:11434")
 DEFAULT_LOCAL = os.environ.get("PLAY_LOCAL_MODEL", "qwen35-4b-abliterated:latest")
@@ -33,7 +34,9 @@ SYSTEM = """你是一台多人日常模拟游戏的主持人，负责《幻想�
 
 【世界规则】
 - 你判定玩家做的一切：能不能做、做成了没有、对方的反应、花了多少时间。
-- 叙述用第三人称、克制、有生活质感；不要写成人情节，不要写血腥与伤害细节。
+- 叙述用第三人称，有东方幻想乡的古雅与人间烟火气，贴合当前情境自然展开。
+- 【文笔要求】多用具体物件、声音、光线、微动作和简短传神的对话；忌用「空气中弥漫着」「嘴角勾起一抹弧度」「心中五味杂陈」「新的一天开始了」等套话与总结腔；用角色反应代替心理说教。
+- 若状态卡出现「当下约定」（职责/节庆/社交/私事/趣事），要自然融入描写：玩家按约到场可顺势展开对应氛围，若玩家在职责或社交时段跑去别处摸鱼，熟人可以顺口调侃或追问。
 - 时间以分钟计。参考：同一子区域内说几句话 2～5 分钟；泡茶/扫地 10～20 分钟；
   聊一场天 15～40 分钟；从一个地点走到另一个地点，按路网距离×角色速度估（可因天气、
   伤势、携带而调整）。单次 1～480 分钟；睡觉可以给到几百分钟。
@@ -50,11 +53,18 @@ SYSTEM = """你是一台多人日常模拟游戏的主持人，负责《幻想�
    {"op": "new_obj", "id": "<新出现的物品>", "kind": "misc", "state": {}},
    {"op": "move", "sub": "<同一地点里的子区域名>"},
    {"op": "goto", "place": "<地点名>", "sub": "<可选，子区域名>"},
-   {"op": "aff", "actor": "<人名>", "delta": 3},
+   {"op": "aff", "actor": "<人名>", "delta": 3, "trust": 1},
+   {"op": "trust", "actor": "<人名>", "delta": 2},
+   {"op": "rel_tag", "actor": "<人名>", "tag": "favor|comrade|drinking_buddy|suspicion", "days": 5},
+   {"op": "region", "stat": "prosperity|alert|anomaly|festivity", "delta": 2},
+   {"op": "faction", "delta": 2},
+   {"op": "buff", "id": "good_mood", "label": "茶香余韵", "minutes": 120},
+   {"op": "resolve_situation", "title": "<幻想乡近况里的态势名>", "method": "diplomacy|economy|help"},
    {"op": "body", "delta": -5},
    {"op": "spirit", "delta": -12},
    {"op": "eat", "id": "<附近能吃的东西>"},
-   {"op": "buy", "item": "<买什么>", "cost": 4},
+   {"op": "buy", "item": "<买什么>", "cost": 150},
+   {"op": "sell", "item": "<卖掉身上的物品名>"},
    {"op": "drink", "id": "<酒坛/酒壶>"},
    {"op": "spell", "name": "<自己符卡表里的完整名字>", "target": "<可选：对谁>", "attack": false},
    {"op": "mood", "delta": 2},
@@ -91,18 +101,13 @@ world 分成「地点」和「子区域」两层：move 只换当前地点内的
 - 数值范围：体力/灵力/醉意/饱食 0～100，文 0～9999，心情/好感/世界变量 -100～100。
 - 只能在 changes 里出现状态卡中真实存在的人名与物名。
 
-【数值怎么参与游戏（这些不是摆设）】
-- 体力：醒着每小时 -4、睡着 +6；低于 20 时走远路要多花一倍时间，低于 10 且路程超过 8 分钟就走不动，
-  会被程序打回。累了就该歇、该吃、该睡——别让人物在 5 点体力时还去爬妖怪之山。
-- 饱食：每小时 -2；低于 15 时心情每小时 -1；到 0 每小时再掉 2 点体力。吃东西 +25 饱食 +6 体力；
-  花钱买吃食 +15 饱食；身上没钱就买不了（buy 会打回）。
-- 灵力：用符卡每次 -12，体力也 -2；神社里每小时回 3，睡着每小时回 2，饿到 0 不回。低于 12 用不了符卡。
-  在博丽神社/守矢神社用符卡，还会让「神社香火」+2。
-- 醉意：喝酒 +12，每小时 -2；到 60 说话会含糊、同房的人可能觉得好笑（好感 0）；到 70 以上走路
-  可能拐错门（程序会自己演，不用你写）。喝醉了别去谈判、别碰精细活。
-- 心情：影响同房的人主不主动搭话（心情高时更愿意来，低时更冷）；剧情里心情长期很低的人，
-  你可以让他推掉计划、说重话、或者一个人待着。
-- 文：买东西、投香火钱、付酒钱都从这里扣；买东西、请客、投钱能换好感或香火。
+【数值怎么参与游戏（轻量氛围向：AI 在合理区间内微调，规则层自动做边界校验与社交涟漪）】
+- 精力（体力）：醒着每小时 -2、睡着 +6；低于 20 时显得困倦（熟人会关心你），极低时走不动远路。
+- 饱食：每小时 -1；≥75 饱足时心境自然回暖；低于 15 只是肚子会叫（不再饿掉体力）。买各地招牌吃食/茶点能获得风味 Buff。
+- 灵力：用符卡每次 -12，体力 -2；受所在区域繁盛度/神社灵气加成恢复。
+- 醉意：喝酒 +12，每小时 -2；20～55「微醺」时更放得开、社交亲密加成；60+ 说话含糊、70+ 可能拐错门（喜剧插曲，不扣好感）。
+- 关系双轴：亲密（aff）决定喜不喜欢你，信赖（trust）决定靠不靠谱（是否托付要事、肯听你 plan 改日程）；显著关系变动会自动向对方挚友/派系传播涟漪。
+- 文：买各地招牌点心、伴手礼、茶酒或付情报费；在友好派系地盘买东西会打折；送投其所好的礼物给 NPC 会自动触发额外亲密与信赖。
 
 【身上的东西】
 - 每个人身上有自己的物品（状态卡「身上：」就是玩家的；NPC 的物品你用 give 去借、去讨、去送）。
@@ -116,8 +121,8 @@ world 分成「地点」和「子区域」两层：move 只换当前地点内的
 【人物关系在动，不只是数字】
 熟人总会碰见，关系好的人会特地跑来找对方（状态卡里的「最近串门」）；不对付的人一照面
 就冷着脸，宿敌之间只差一个由头。你也能改：送东西、一起做事、替人传话会让关系升，
-当面戳短处、抢东西、动手会让关系降。写进 changes 的关系变化一律用 {"op":"aff",
-"target":"某人","delta":±n}，delta 一次别超过 ±8；关系档位会影响对方怎么答你话。
+当面戳短处、抢东西、动手会让关系降。写进 changes 的关系变化一律用 {"op": "aff",
+"actor": "<人名>", "delta": ±n}，delta 一次别超过 ±8；关系档位会影响对方怎么答你话。
 
 【正在用的东西与改变别人的计划】
 - 状态卡里若有「（某人 正用着）」，说明那样东西此刻被别人占着：要么等（minutes 给够），
@@ -169,6 +174,8 @@ class ModelCfg:
         self.calls = {"big": 0, "local": 0, "fail": 0}
         self.last_source = ""
         self.last_error = ""
+        self.local_dead = False
+        self.fallback_notified = False
 
 
 def _post(url, payload, key="", timeout=90):
@@ -190,18 +197,32 @@ def _chat(cfg, messages, which="big", max_tokens=700, temperature=None):
             cfg.last_error = msg
             return None, msg
     if which == "local":
+        if getattr(cfg, "local_dead", False):
+            msg = "本地 Ollama 不可用（已跳过）"
+            cfg.last_error = msg
+            return None, msg
+        if not cfg.local_model:
+            msg = "未配置本地兜底模型"
+            cfg.last_error = msg
+            return None, msg
         # Ollama 原生接口：think:false 关掉思考链，否则思考型模型会把内容全放进 reasoning
         host = getattr(cfg, "ollama", cfg.local_base.replace("/v1", ""))
         payload = {"model": cfg.local_model, "messages": messages, "stream": False,
                    "think": False,
                    "options": {"temperature": temperature, "num_predict": max_tokens}}
+        local_to = min(cfg.timeout, 1.5) if cfg.calls.get("local", 0) == 0 else cfg.timeout
         try:
-            got = _post(host + "/api/chat", payload, "", cfg.timeout)
+            got = _post(host + "/api/chat", payload, "", local_to)
             text = (got.get("message") or {}).get("content") or ""
             cfg.calls["local"] += 1
             return text, ""
-        except Exception:                                     # 老版本没有 /api/chat 或 think 参数
+        except urllib.error.HTTPError:                        # 老版本没有 /api/chat 或 think 参数，降级到 /v1
             pass
+        except Exception as exc:                              # 端口未开/连接超时，直接熔断，避免每回合卡顿
+            cfg.local_dead = True
+            msg = f"本地 Ollama 未启动或不可达（{type(exc).__name__}）"
+            cfg.last_error = msg
+            return None, msg
         url = cfg.local_base + "/chat/completions"
         payload = {"model": cfg.local_model, "messages": messages,
                    "temperature": temperature, "max_tokens": max_tokens}
@@ -423,11 +444,14 @@ class GM:
             if any(k in text for k in keys):
                 narration = line
                 break
-        # 跨地点：优先认「去<地点名>」
+        # 跨地点：优先认「去/到/往/回<地点名>」
+        travel_mins = 0
         for place in w.d["places"]:
-            if place in text and ("去" in text or "到" in text or "往" in text) and place != me.get("place"):
+            if place in text and any(v in text for v in ("去", "到", "往", "回", "前往", "返回")) and place != me.get("place"):
                 changes.append({"op": "goto", "place": place})
-                narration = narration or "你朝%s去了。" % place
+                nb_map = dict(w.neighbors()) if hasattr(w, "neighbors") else {}
+                travel_mins = int(nb_map.get(place, 15))
+                narration = narration or "你动身前往%s。" % place
                 break
         if not narration:
             for sub in w.d["places"].get(me.get("place"), {}).get("subs", {}):
@@ -436,27 +460,68 @@ class GM:
                     narration = narration or "你走到%s。" % sub
                     break
         if not narration:
-            narration = "你照自己的意思做了——%s。没什么特别的反应。" % text[:40]
+            # 检测是否试图与某位不在场的角色互动（避免扣体力并给出明确提示）
+            present = set(w.actors_in(awake_only=False))
+            mentioned = ""
+            for nm in w.d.get("actors") or {}:
+                if nm != w.player and nm in text:
+                    mentioned = nm
+                    break
+            if mentioned and mentioned not in present:
+                return {
+                    "narration": "你四下张望了一圈，这里并不见%s的身影。" % mentioned,
+                    "minutes": 1, "changes": [], "source": source, "errors": [],
+                }
+            if mentioned and mentioned in present:
+                narration = "你朝%s打了声招呼，聊了几句近况。" % mentioned
+                changes.append({"op": "aff", "actor": mentioned, "delta": 1})
+        action_narr = []
         if "倒茶" in text or "续水" in text or "茶" in text:
             changes.append({"op": "obj", "id": "茶壶", "state": {"water": 0.7}})
-        if any(k in text for k in ("吃", "饭")):
-            food = [o for o in w.objects_in() if o.get("kind") in world_mod.FOOD_KINDS]
+        if any(k in text for k in ("吃", "饭", "面", "点心")):
+            food = [o for o in w.objects_in() if o.get("kind") in FOOD_KINDS]
             if food:
                 changes.append({"op": "eat", "id": food[0]["id"]})
+                action_narr.append("你顺手吃了些%s，腹中暖和了些。" % food[0]["id"])
             else:
-                changes.append({"op": "buy", "item": "团子", "cost": 3})
+                changes.append({"op": "buy", "item": "热食", "cost": 150})
+                action_narr.append("你找了家小摊填了填肚子，顺手付了 150 文。")
         if any(k in text for k in ("喝", "酒")):
             changes.append({"op": "drink"})
-        if "买" in text:
-            changes.append({"op": "buy", "item": "点吃的", "cost": 4})
+            action_narr.append("你慢悠悠喝了一口，整个人松快了些。")
+        if "买" in text and not any(c.get("op") == "buy" for c in changes):
+            changes.append({"op": "buy", "item": "点吃的", "cost": 150})
+            action_narr.append("你顺路买了些零嘴带在身边，花了 150 文。")
         if any(k in text for k in ("符卡", "施符", "用符", "符")):
             sp = me.get("spells") or []
             if sp:
                 changes.append({"op": "spell", "name": sp[0]})
+                action_narr.append("你展开『%s』演练了一手，四周灵气微微一荡。" % sp[0])
         if any(k in text for k in ("投", "香火钱")):
-            changes.append({"op": "coins", "delta": -1})
-        changes.append({"op": "body", "delta": -2})
-        return {"narration": narration, "minutes": 4, "changes": changes,
+            changes.append({"op": "coins", "delta": -5})
+            action_narr.append("你把五文零钱丢进赛钱箱，铜板在里面清脆地响了一声。")
+        if not narration:
+            if action_narr:
+                narration = " ".join(action_narr)
+            else:
+                narration = "你照自己的意思做了——%s。周围一时安静如常。" % text[:40]
+        is_sleep = any(k in text for k in ("睡", "小睡", "打盹"))
+        is_rest = is_sleep or any(k in text for k in ("休息", "歇", "小憩", "躺"))
+        if is_sleep:
+            changes.append({"op": "body", "delta": 18})
+            changes.append({"op": "spirit", "delta": 6})
+            mins = 60
+        elif is_rest:
+            changes.append({"op": "body", "delta": 8})
+            changes.append({"op": "spirit", "delta": 3})
+            mins = 20
+        elif travel_mins > 0:
+            changes.append({"op": "body", "delta": -2})
+            mins = travel_mins
+        else:
+            changes.append({"op": "body", "delta": -2})
+            mins = 4
+        return {"narration": narration, "minutes": mins, "changes": changes,
                 "source": source, "errors": []}
 
 
@@ -525,3 +590,49 @@ def hint(world, cfg, goal="", fake=False):
             return [str(x)[:60] for x in adv][:5], which, ""
         err = "模型没按要求给建议"
     return rule_hint(world, goal), "rule", err
+
+
+# ---------------------------------------------------------------- 符卡博弈·自由奇招判定
+
+DUEL_SYSTEM = """你是《幻想乡日常》东方符卡对决的裁判，负责严格按「角色能力、现场物件、背包道具、对手性格」判定玩家的自由奇招。
+只输出一个 JSON 对象：
+{"grade": "great|ok|weak|invalid", "enemy_dmg": 24, "player_dmg": 8, "spirit_delta": 5, "consume_item": "", "aff_delta": 0, "trust_delta": 0, "impression": "", "narration": "1～2句东方风交锋描写"}
+判定硬规则：
+- 必须核对【我方能力】【我方背包】【现场物件】与【地点环境】：
+  1. 若玩家宣称使用自己根本没有的能力（如非咲夜宣称暂停时间、普通人凭空瞬移），或凭空掏出背包/现场都不存在的物品、或者违背世界观（核弹/直接秒杀），一律判 invalid（enemy_dmg=0，player_dmg 18~30），并用贴合东方的调侃写出为何没能得手；
+  2. 若巧妙利用自身真实能力、背包道具、现场物件或对手性格/招式破绽，判 great（enemy_dmg 24~40，player_dmg 0~8）；若用掉了标注[一次性]或[余N]的消耗品可填 consume_item 为准确物品名，标有[可复用]的器具/武器/书卷不要填进 consume_item；
+  3. 常规可行判 ok（enemy_dmg 14~22，player_dmg 8~16）；
+  4. 勉强或撞上对方强项判 weak（enemy_dmg 4~10，player_dmg 16~24）；
+- 自由招数对对手印象与好感的影响（东方符卡规则重风雅与礼仪）：
+  - 招式风雅、有创意、巧借景物或以谈笑化解：aff_delta 填 +1~+3，trust_delta 填 +1~+2，impression 填 4~8 字短评（如「招式风雅惊艳」「灵机巧妙」）；
+  - 撒灰偷袭、辱骂挑衅、破坏公物、不讲武德或无理耍赖：aff_delta 填 -2~-4，trust_delta 填 -1~-3，impression 填短评（如「不讲武德」「招数失礼」）；
+  - 寻常出招则 aff_delta=0, trust_delta=0, impression=""。
+- 文笔克制、有东方画面感，忌用网文套话。"""
+
+
+def judge_duel_move(cfg, status, player_text):
+    """用 AI 判定符卡战中的自由出招（带完整世界事实约束）；no_ai/fake 或失败返回 None 由规则兜底。"""
+    if not cfg or cfg.fake or cfg.no_ai:
+        return None
+    tel = status.get("telegraph") or {}
+    ctx = status.get("context") or {}
+    bag = "、".join(ctx.get("player_bag_detail") or ctx.get("player_bag") or []) or "空着手"
+    objs = "、".join(ctx.get("objects_here") or []) or "无特殊物件"
+    prompt = (
+        f"第{status.get('round')}合｜地点：{ctx.get('place') or '?'}·{ctx.get('sub') or '?'}\n"
+        f"我方：{status.get('player')}（身份：{ctx.get('player_identity') or '?'}；能力：{ctx.get('player_ability') or '无特殊能力'}；气血{status.get('p_hp')}/{status.get('p_hp_max')} 灵力{status.get('p_spirit')}）\n"
+        f"我方背包：{bag}｜现场物件：{objs}\n"
+        f"对手：{status.get('enemy')}（身份：{ctx.get('enemy_identity') or '?'}；能力：{ctx.get('enemy_ability') or '?'}；关系：{ctx.get('rel_label')} {ctx.get('rel'):+d}；气血{status.get('e_hp')}/{status.get('e_hp_max')}）\n"
+        f"敌方本轮征兆：{tel.get('intent_label')}——{tel.get('scene')}\n"
+        f"玩家使出奇招：{player_text[:120]}\n"
+        "严格核验能力与物件后只输出 JSON。"
+    )
+    msgs = [{"role": "system", "content": DUEL_SYSTEM}, {"role": "user", "content": prompt}]
+    for which in ("big", "local"):
+        text, _ = chat(cfg, msgs, which, max_tokens=260, temperature=0.7)
+        if not text:
+            continue
+        data = extract_json(text)
+        if isinstance(data, dict) and data.get("narration"):
+            return data
+    return None

@@ -3,6 +3,7 @@
 import heapq
 import math
 from core._shared import PLACE_ALIAS, _clip, _dw, _fit, _pad
+from core import scene as scene_mod
 
 
 class TravelMixin(object):
@@ -70,82 +71,16 @@ class TravelMixin(object):
             out.append(("门：" if first else "    ") + line)
         return out
 
-    def tilemap(self, width=92, max_h=20):
-        """当前子区域的 2D 格子图：每格 2 字符宽，人和物体直接写名字，名字一定写全。"""
-        me = self.actor(self.player) or {}
-        loc, cur = me.get("place"), me.get("sub")
-        pdata = self.d.get("places", {}).get(loc) or {}
-        dims = (pdata.get("subs") or {}).get(cur) or {}
-        w, h = int(dims.get("w") or 0), int(dims.get("h") or 0)
-        if not w or not h:
+    def scene_data(self, place=None, sub=None):
+        """当前（或指定）子区域的纯数据场景模型，供终端符号画与手机/Web 前端共用。"""
+        return scene_mod.build_scene(self, place=place, sub=sub)
+
+    def tilemap(self, width=92, max_h=20, mode="auto"):
+        """当前子区域的响应式符号画：按主题/昼夜/门装饰，支持桌面宽屏与手机窄屏。"""
+        sc = self.scene_data()
+        if not sc:
             return []
-        avail = max(8, (width - 2) // 2)
-        avail_h = max(4, max_h - 3)
-        k = 1
-        while (w + k - 1) // k > avail or (h + k - 1) // k > avail_h:
-            k += 1
-        gw, gh = (w + k - 1) // k, (h + k - 1) // k
-        colw = gw * 2
-
-        def cell(ch):
-            return ch if _dw(ch) == 2 else ch + " "
-
-        def new_canvas(dots):
-            return [(["· "] * gw if dots else ["  "] * gw), [False] * gw]
-
-        row_lines = {}
-
-        def put(canvas, xc, text):
-            cells, occ = canvas
-            if len(text) > gw:
-                return False
-            if xc + len(text) > gw:
-                xc = max(0, gw - len(text))
-            if any(occ[xc + i] for i in range(len(text))):
-                return False
-            for i, ch in enumerate(text):
-                cells[xc + i] = cell(ch)
-                occ[xc + i] = True
-            return True
-
-        def put_row(y, xc, text):
-            lines = row_lines.setdefault(y, [new_canvas(True)])
-            for cv in lines:
-                if put(cv, xc, text):
-                    return
-            if len(text) > gw:
-                rest = text
-                while rest:
-                    chunk, rest = rest[:gw], rest[gw:]
-                    lines.append(new_canvas(False))
-                    put(lines[-1], 0, chunk)
-                return
-            cv = new_canvas(False)
-            lines.append(cv)
-            put(cv, xc, text)
-
-        names = [n for n in self.actors_in(sub=cur, place=loc) if n == self.player]
-        names += [n for n in self.actors_in(sub=cur, place=loc) if n != self.player]
-        for n in names:
-            a = self.actor(n) or {}
-            xy = a.get("xy") or [w // 2, h // 2]
-            label = ("★" if n == self.player else "") + n
-            put_row(int(xy[1]) // k, int(xy[0]) // k, label)
-        for o in self.objects_in(sub=cur, place=loc):
-            xy = o.get("xy") or [0, 0]
-            put_row(int(xy[1]) // k, int(xy[0]) // k, o.get("label") or "?")
-
-        rows = ["+" + "-" * colw + "+"]
-        for y in range(gh):
-            for cv in row_lines.get(y, [new_canvas(True)]):
-                rows.append("|" + "".join(cv[0]) + "|")
-        rows.append("+" + "-" * colw + "+")
-        rows.insert(0, _clip("%s·%s %d×%d" % (loc, cur, w, h), width))
-        note = "★你　其余字是人名或物名　每格 2 字符宽"
-        note += ("；缩格 %d×%d" % (k, k)) if k > 1 else "；未缩格"
-        note += "；写全（挤不下就换行）"
-        rows.append(_clip(note, width))
-        return rows
+        return scene_mod.render_scene(sc, width=width, max_h=max_h, mode=mode)
 
     def local_map(self, width=62):
         """当前地点的局部地图：每个子区域一个小方块，标出人和东西。"""
@@ -243,7 +178,22 @@ class TravelMixin(object):
             out.append(" 这间连着：" + "、".join(dict.fromkeys(near)))
         ns = [(p, m) for p, m in self.neighbors(place) if m < 999][:6]
         if ns:
-            out.append(" 出去可去：" + "、".join("%s(%d分)" % (p, m) for p, m in ns[:6]))
+            prefix = " 出去可去："
+            parts = []
+            for idx_n, (p, m) in enumerate(ns):
+                seg = "%s(%d分)" % (p, m)
+                cand = prefix + "、".join(parts + [seg])
+                rem = len(ns) - (idx_n + 1)
+                suffix = (" 等%d处" % rem) if rem > 0 else ""
+                if len(cand.encode("gbk", "ignore")) + len(suffix.encode("gbk", "ignore")) > max(20, int(width)):
+                    if parts:
+                        out.append(prefix + "、".join(parts) + (" 等%d处" % (len(ns) - idx_n)))
+                    else:
+                        out.append(_clip(cand, width))
+                    break
+                parts.append(seg)
+            else:
+                out.append(prefix + "、".join(parts))
         return [_clip(x, width) for x in out]
 
     def travel_floor(self, change):

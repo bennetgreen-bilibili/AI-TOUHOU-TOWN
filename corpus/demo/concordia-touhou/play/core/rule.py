@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 """play/core/rule.py —— 由 world.py 机械拆分（B3）。"""
-from core._shared import CLAMP, FOOD_KINDS, FORTUNE_SPOTS
+from core._shared import (
+    CLAMP, FOOD_KINDS, FORTUNE_SPOTS,
+    consume_item_from_bag, item_cooldown_spec, item_world_cd_left,
+)
+from core import effects as effects_mod
+from core import economy as economy_mod
+from core import situations as situations_mod
 
 
 class RuleMixin(object):
-    def apply(self, change):
+    def apply(self, change, from_gm=False):
         if not isinstance(change, dict):
             return "改动必须是对象"
         op = change.get("op")
@@ -80,26 +86,82 @@ class RuleMixin(object):
             self.add_fact("%s来到了%s·%s" % (self.player, place, me["sub"]), visible=0.4, kind="travel")
             return None
         if op in ("body", "spirit", "mood", "drunk", "satiety", "coins"):
-            who = self.actor(change.get("actor") or self.player)
-            if not who:
-                return "没有「%s」这个人" % change.get("actor")
-            lo, hi = CLAMP[op]
-            who[op] = max(lo, min(hi, int(who.get(op, 0)) + int(change.get("delta", 0))))
-            return None
+            res = effects_mod.apply_effect(self, {
+                "kind": "stat", "stat": op,
+                "actor": change.get("actor") or self.player,
+                "delta": int(change.get("delta", 0)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
         if op == "aff":
-            a = self.actor(change.get("actor") or "")
-            if not a:
-                return "没有「%s」这个人" % change.get("actor")
+            actor_key = change.get("actor") or ""
             other = change.get("target") or self.player
-            aff = a.setdefault("aff", {})
-            aff[other] = max(-100, min(100, int(aff.get(other, 0)) + int(change.get("delta", 0))))
+            if not actor_key and change.get("target") and change.get("target") != self.player:
+                actor_key = change.get("target")
+                other = self.player
+            res = effects_mod.apply_effect(self, {
+                "kind": "rel", "actor": other, "target": actor_key,
+                "affinity": int(change.get("delta", 0)),
+                "trust": int(change.get("trust", 0)),
+            }, from_gm=from_gm, source="rule")
+            if not res["ok"]:
+                return "没有「%s」这个人" % (change.get("actor") or change.get("target"))
             return None
+        if op == "trust":
+            actor_key = change.get("actor") or change.get("target") or ""
+            res = effects_mod.apply_effect(self, {
+                "kind": "rel", "actor": self.player, "target": actor_key,
+                "affinity": 0, "trust": int(change.get("delta", 0)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else ("没有「%s」这个人" % actor_key)
+        if op == "rel_tag":
+            actor_key = change.get("actor") or change.get("target") or ""
+            res = effects_mod.apply_effect(self, {
+                "kind": "rel_tag", "actor": self.player, "target": actor_key,
+                "tag": change.get("tag"), "label": change.get("label"),
+                "days": change.get("days"), "remove": bool(change.get("remove", False)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
+        if op == "region":
+            res = effects_mod.apply_effect(self, {
+                "kind": "region",
+                "region": change.get("region"),
+                "place": change.get("place") or self.here_place(),
+                "stat": change.get("stat"),
+                "delta": int(change.get("delta", 0)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
+        if op == "faction":
+            res = effects_mod.apply_effect(self, {
+                "kind": "faction",
+                "faction": change.get("faction"),
+                "place": change.get("place") or self.here_place(),
+                "delta": int(change.get("delta", 0)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
+        if op == "buff":
+            res = effects_mod.apply_effect(self, {
+                "kind": "buff",
+                "actor": change.get("actor") or self.player,
+                "id": change.get("id") or "flavor",
+                "label": change.get("label") or "好心情",
+                "minutes": int(change.get("minutes") or 120),
+                "effects": change.get("effects") or {},
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
         if op == "flag":
-            name = change.get("name")
-            if name not in self.d["flags"]:
-                return "没有「%s」这个变量" % name
-            self.d["flags"][name] = max(-100, min(100, int(self.d["flags"][name]) + int(change.get("delta", 0))))
-            return None
+            res = effects_mod.apply_effect(self, {
+                "kind": "flag", "name": change.get("name"),
+                "delta": int(change.get("delta", 0)),
+            }, from_gm=from_gm, source="rule")
+            return None if res["ok"] else res["error"]
+        if op == "resolve_situation":
+            ok, msg = situations_mod.resolve_situation(
+                self, change.get("id") or change.get("title") or self.here_place(),
+                method=str(change.get("method") or "help"),
+            )
+            if ok and msg:
+                self.narration.append(msg)
+            return None if ok else msg
         if op == "sleep":
             a = self.actor(change.get("actor") or self.player)
             if not a:
@@ -220,14 +282,23 @@ class RuleMixin(object):
             return "这里没有能直接吃的东西（可以花几文钱买）"
         if op == "buy":
             item = str(change.get("item") or "吃食")[:20]
-            cost = max(0, min(50, int(change.get("cost") or 4)))
+            # 若未显式指定 cost 且命中当前区域招牌商铺，走完整经济/Buff 闭环
+            if change.get("cost") is None and economy_mod.find_shop_item(self, item):
+                ok, msg, _ = economy_mod.buy_item(self, item, consume_now=change.get("consume"))
+                return None if ok else msg
+            cost = max(0, min(5000, int(change.get("cost") or 4)))
             if int(me.get("coins", 0)) < cost:
                 return "你身上只有 %d 文，买不起%s（要 %d 文）" % (int(me.get("coins", 0)), item, cost)
-            me["coins"] = int(me.get("coins", 0)) - cost
-            me["satiety"] = min(100, int(me.get("satiety", 60)) + 15)
-            me["mood"] = max(-100, min(100, int(me.get("mood", 0)) + 1))
+            effects_mod.apply_effect(self, {"kind": "stat", "stat": "coins", "delta": -cost}, source="buy")
+            effects_mod.apply_effect(self, {"kind": "stat", "stat": "satiety", "delta": 15}, source="buy")
+            effects_mod.apply_effect(self, {"kind": "stat", "stat": "mood", "delta": 1}, source="buy")
+            effects_mod.apply_effect(self, {"kind": "region", "place": self.here_place(), "stat": "prosperity", "delta": 1}, source="buy")
             self.add_fact("%s花了 %d 文买%s" % (self.player, cost, item), visible=0.2, kind="buy")
             return None
+        if op == "sell":
+            item = str(change.get("item") or change.get("label") or "")
+            ok, msg, _ = economy_mod.sell_item(self, item)
+            return None if ok else msg
         if op == "drink":
             o = self.obj(change.get("id") or change.get("label") or "")
             if o:
@@ -311,12 +382,26 @@ class RuleMixin(object):
                 self.add_fact("你得到「%s」" % label, visible=0.25, kind="item")
             else:
                 self.add_fact("你把「%s」给了%s" % (label, to), visible=0.3, kind="item")
+                # 玩家主动送礼给 NPC：按角色喜好自动提升亲密与信赖，并触发涟漪
+                if not change.get("from"):
+                    tags = (item.get("state") or {}).get("tags") or []
+                    aff_b, trust_b, note = economy_mod.gift_reaction(to, label, item.get("kind") or "misc", tags)
+                    effects_mod.apply_effect(self, {
+                        "kind": "rel", "actor": self.player, "target": to,
+                        "affinity": aff_b, "trust": trust_b,
+                    }, source="gift")
+                    if note:
+                        self.narration.append(note)
             return None
         if op == "use_item":
             label = str(change.get("label") or change.get("item") or "")[:20]
             it = self.item_of(label)
             if not it:
                 return "你身上没有「%s」" % label
+            left_cd = item_world_cd_left(it, self.minutes)
+            if left_cd > 0:
+                _, _, reason = item_cooldown_spec(it)
+                return "「%s」还不能再用（%s，还差 %d 分钟）" % (label, reason or "冷却中", left_cd)
             eff = change.get("effect") or {}
             if not isinstance(eff, dict):
                 return "effect 必须是对象"
@@ -325,8 +410,11 @@ class RuleMixin(object):
                     lo, hi = CLAMP[k]
                     me[k] = max(lo, min(hi, int(me.get(k, 0)) + int(eff[k])))
             self.add_fact("你用了「%s」" % label, visible=0.15, kind="item")
+            wcd, _, _ = item_cooldown_spec(it)
+            if wcd > 0:
+                it.setdefault("state", {})["cd_until"] = self.minutes + wcd
             if change.get("consume", True):
-                me["items"].remove(it)
+                consume_item_from_bag(me["items"], it)
             return None
         if op == "drop":
             label = str(change.get("label") or change.get("item") or "")[:20]
@@ -359,12 +447,20 @@ class RuleMixin(object):
         if len(self.d["facts"]) > 400:
             self.d["facts"] = self.d["facts"][-400:]
 
-    def rumor_on_meet(self, who):
+    def rumor_on_meet(self, who, cooldown=0):
         a = self.actor(who)
         if not a:
             return ""
+        if cooldown > 0:
+            last_min = int(self.d.get("_last_rumor_min", -999))
+            if self.minutes - last_min < cooldown:
+                return ""
         for f in reversed(self.d["facts"][-80:]):
-            if who in (f.get("known") or []) or f.get("kind") == "arrive":
+            known = f.get("known") or []
+            if who in known or f.get("heard_by_player") or f.get("kind") in ("arrive", "walk", "travel", "chat", "nod", "cold"):
+                continue
+            ftxt = str(f.get("text") or "").strip()
+            if not ftxt or "你" in ftxt or (self.player and self.player in ftxt):
                 continue
             age = self.day - f["day"]
             if age > 3 or age < 0:
@@ -374,6 +470,8 @@ class RuleMixin(object):
             if self.rnd.random() >= p:
                 continue
             f.setdefault("known", []).append(who)
+            f["heard_by_player"] = True
+            self.d["_last_rumor_min"] = self.minutes
             via = (f.get("via") or {}).get(who)
             other = [n for n in (f.get("known") or []) if n != who]
             heard = via or (other[0] if other else "")
