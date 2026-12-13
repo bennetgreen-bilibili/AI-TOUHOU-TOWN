@@ -273,8 +273,7 @@ class SpellDuel(object):
         en = w.actor(self.enemy_name) or {}
         rel = w._rel(w.player, self.enemy_name) if self.enemy_name in (w.d.get("actors") or {}) else 0
         try:
-            from core._shared import rel_label as _rl
-            rl = _rl(rel)
+            rl = w.rel_display(w.player, self.enemy_name) if hasattr(w, "rel_display") else "陌生人"
         except Exception:
             rl = "陌生人"
         bag_detail = []

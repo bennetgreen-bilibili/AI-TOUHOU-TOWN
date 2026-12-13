@@ -8,6 +8,8 @@ P1 重设计要点：
 """
 
 from core import effects as effects_mod
+from core import bonds as bonds_mod
+from core._shared import rel_label
 
 
 class RelationMixin(object):
@@ -95,9 +97,9 @@ class RelationMixin(object):
             entry["_synced"] = aff_val
 
     def relation(self, a, b):
-        """返回 a 与 b 的完整多维关系视图（含活跃标签与不睦修正后的有效亲密）。"""
+        """返回 a 与 b 的完整多维关系视图（含结构关系 bond、活跃标签与不睦修正后的有效亲密）。"""
         if not a or not b or a == b:
-            return {"affinity": 0, "trust": 0, "tags": []}
+            return {"affinity": 0, "trust": 0, "bond": "", "bond_note": "", "tags": []}
         entry = self._seed_rel_entry(a, b)
         # 清理过期标签
         now = self.minutes
@@ -108,11 +110,67 @@ class RelationMixin(object):
         aff = int(entry.get("affinity", 0))
         if self._feud(a, b):
             aff = max(-100, aff - 25)
+        bond, bond_note = self._resolve_bond(a, b, entry)
         return {
             "affinity": max(-100, min(100, aff)),
             "trust": max(-100, min(100, int(entry.get("trust", 0)))),
+            "bond": bond,
+            "bond_note": bond_note,
             "tags": list(keep),
         }
+
+    def _resolve_bond(self, a, b, entry=None):
+        """解析一对角色的结构性关系标识（如 姐妹、主仆、式神、师徒）。"""
+        if not a or not b or a == b:
+            return "", ""
+        if entry is None:
+            entry = self._relations().get(self._rel_key(a, b))
+        if isinstance(entry, dict) and entry.get("bond") is not None:
+            b_val = str(entry.get("bond") or "").strip()
+            b_note = str(entry.get("bond_note") or "").strip()
+            if b_val:
+                return b_val, b_note
+        meta_pairs = (self.d.get("meta") or {}).get("relation_pairs")
+        return bonds_mod.lookup_canonical_bond(a, b, meta_pairs=meta_pairs)
+
+    def rel_bond(self, a, b):
+        """返回 a 与 b 的结构关系标识（如 姐妹/主仆/师徒），无则返回空串。"""
+        return self._resolve_bond(a, b)[0]
+
+    def rel_bond_note(self, a, b):
+        """返回 a 与 b 的结构关系说明，无则返回空串。"""
+        return self._resolve_bond(a, b)[1]
+
+    def set_rel_bond(self, a, b, bond, note=""):
+        """设置或覆盖一对角色的结构关系标识。"""
+        if not a or not b or a == b:
+            return
+        entry = self._seed_rel_entry(a, b)
+        entry["bond"] = str(bond or "").strip()[:16]
+        if note:
+            entry["bond_note"] = str(note).strip()[:40]
+
+    def rel_display(self, a, b):
+        """返回综合关系标识：有结构关系时为「姐妹·挚友」「主仆·不对付」等，否则为好感档位。"""
+        if not a or not b or a == b:
+            return "陌生人"
+        tier = rel_label(self._rel(a, b))
+        bond = self.rel_bond(a, b)
+        return bonds_mod.format_rel_display(bond, tier)
+
+    def bonds_of(self, name):
+        """列出某角色在当前世界中的所有结构关系 [(other, bond, note), ...]。"""
+        actors = self.d.get("actors") or {}
+        if not name or name not in actors:
+            return []
+        out = []
+        for other in actors:
+            if other == name:
+                continue
+            bond, note = self._resolve_bond(name, other)
+            if bond:
+                out.append((other, bond, note))
+        return out
 
     def trust(self, a, b):
         return self.relation(a, b)["trust"]

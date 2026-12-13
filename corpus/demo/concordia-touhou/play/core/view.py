@@ -82,9 +82,10 @@ class ViewMixin(object):
                 tr = rel_info["trust"]
                 tgs = [t.get("label") for t in (rel_info.get("tags") or []) if t.get("label")]
                 tag_txt = (" [%s]" % "/".join(tgs[:2])) if tgs else ""
+                disp = self.rel_display(self.player, n)
                 bits.append("%s（%s，%s %+d/信赖%+d%s）"
                             % (n, "醒着" if a.get("awake", True) else "睡着",
-                               rel_label(v), v, tr, tag_txt))
+                               disp, v, tr, tag_txt))
             lines.append("同房间里：" + "、".join(bits))
         else:
             lines.append("同房间里：没有别人")
@@ -93,12 +94,13 @@ class ViewMixin(object):
         for i, a in enumerate(others):
             for b in others[i + 1:]:
                 v = self._rel(a, b)
-                if abs(v) >= 8:
-                    link.append((abs(v), a, b, v))
+                bond = self.rel_bond(a, b)
+                if abs(v) >= 8 or bond:
+                    link.append((abs(v) + (20 if bond else 0), a, b, v))
         link.sort(reverse=True)
         if link:
             lines.append("他们之间：" + "、".join(
-                "%s—%s %s(%+d)" % (a, b, rel_label(v), v)
+                "%s—%s %s(%+d)" % (a, b, self.rel_display(a, b), v)
                 for _, a, b, v in link[:3]))
         vs = [x for x in (self.d.get("visits") or []) if x.get("place") == ps]
         if vs:

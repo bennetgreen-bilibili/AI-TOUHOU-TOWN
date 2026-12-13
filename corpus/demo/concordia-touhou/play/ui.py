@@ -269,7 +269,25 @@ class UI(object):
         else:
             print("    （暂无记录——只收录了能确认的符卡，不编造）")
         if name != w.player:
-            print("  对你：%s（%+d）" % (rel_tier(aff), aff))
+            rel_info = w.relation(w.player, name) if hasattr(w, "relation") else {"affinity": aff, "trust": 0, "bond": "", "bond_note": "", "tags": []}
+            v = rel_info["affinity"]
+            disp = w.rel_display(w.player, name) if hasattr(w, "rel_display") else rel_tier(v)
+            note = rel_info.get("bond_note") or ""
+            tgs = [t.get("label") for t in (rel_info.get("tags") or []) if t.get("label")]
+            extra = []
+            if note:
+                extra.append(note)
+            if tgs:
+                extra.append("标签：" + "、".join(tgs[:3]))
+            suffix = ("　" + "｜".join(extra)) if extra else ""
+            print("  对你：%s（%+d）%s" % (disp, v, suffix))
+        if hasattr(w, "bonds_of"):
+            my_bonds = w.bonds_of(name)
+            if my_bonds:
+                b_txt = "、".join("%s（%s）" % (o, b) for o, b, _ in my_bonds[:6])
+                if len(my_bonds) > 6:
+                    b_txt += " 等 %d 人" % len(my_bonds)
+                print("  人际：%s" % b_txt)
         f = w._feud(w.player, name)
         if f:
             left = max(0, int(f.get("until", 0)) - w.minutes)
@@ -311,33 +329,53 @@ class UI(object):
             print("    · %s（%s）%s" % (it.get("label"), tag, extra))
 
     def show_relations(self, w):
-        """关系表：按档位分组 + 全乡不睦 + 统计。"""
+        """关系表：按档位分组（同时标注姐妹/主仆等关系标识）+ 全乡不睦 + 统计。"""
         actors = w.d.get("actors") or {}
-        me = w.actor(w.player)
-        aff = me.get("aff") or {}
         groups = {"挚友": [], "熟人": [], "不对付": [], "宿敌": []}
+        bonded_neutral = []
         for n in actors:
             if n == w.player:
                 continue
-            v = aff.get(n, 0)
+            v = w._rel(w.player, n) if hasattr(w, "_rel") else ((w.actor(w.player) or {}).get("aff") or {}).get(n, 0)
+            bond = w.rel_bond(w.player, n) if hasattr(w, "rel_bond") else ""
+            matched = False
             for label, lo, hi in (("挚友", 25, 999), ("熟人", 8, 24),
                                   ("不对付", -29, -14), ("宿敌", -100, -30)):
                 if lo <= v <= hi:
-                    groups[label].append((n, v))
+                    groups[label].append((n, v, bond))
+                    matched = True
                     break
+            if not matched and bond:
+                bonded_neutral.append((n, v, bond))
         print("")
         print("  " + "─" * 54)
         print("  关系表　　你：%s　　全乡 %d 人" % (w.player, len(actors)))
+        def _fmt_row(n, v, bond):
+            a = actors.get(n) or {}
+            tags = []
+            if bond:
+                tags.append(bond)
+            if hasattr(w, "rel_tags"):
+                for t in w.rel_tags(w.player, n):
+                    lb = t.get("label")
+                    if lb and lb not in tags:
+                        tags.append(lb)
+            tag_s = (" [%s]" % "·".join(tags[:2])) if tags else ""
+            return "   %s%s（%+d）　在 %s·%s" % (n, tag_s, v, a.get("place"), a.get("sub"))
+
         for label in ("挚友", "熟人", "不对付", "宿敌"):
-            rows = sorted(groups[label], key=lambda x: -x[1])
+            rows = sorted(groups[label], key=lambda x: (-1 if x[2] else 0, -x[1]))
             if not rows:
                 continue
             print("  ── %s ──" % label)
-            for n, v in rows[:12]:
-                a = actors.get(n) or {}
-                print("   %s（%+d）　在 %s·%s" % (n, v, a.get("place"), a.get("sub")))
+            for n, v, bond in rows[:12]:
+                print(_fmt_row(n, v, bond))
             if len(rows) > 12:
                 print("   …另有 %d 人同档" % (len(rows) - 12))
+        if bonded_neutral:
+            print("  ── 身份关系（平淡） ──")
+            for n, v, bond in sorted(bonded_neutral, key=lambda x: -x[1])[:12]:
+                print(_fmt_row(n, v, bond))
         feuds = w._feuds()
         if feuds:
             print("  ── 不睦（全乡） ──")
@@ -346,7 +384,7 @@ class UI(object):
                 left = max(0, int(f.get("until", 0)) - w.minutes)
                 print("   %s ↔ %s　%s（还要 %d 小时）" % (
                     parts[0], parts[1], f.get("reason") or "说不上来", left // 60))
-        total = sum(len(v) for v in groups.values())
+        total = sum(len(v) for v in groups.values()) + len(bonded_neutral)
         print("  ── 统计：%s ──" % "　".join("%s %d" % (k, len(v)) for k, v in groups.items()))
         print("  其余 %d 人是点头之交" % max(0, len(actors) - 1 - total))
         print("  " + "─" * 54)
@@ -402,7 +440,11 @@ class UI(object):
             label_of = None
         for n in here:
             tag = ""
-            if label_of:
+            if hasattr(w, "rel_display"):
+                lb = w.rel_display(w.player, n)
+                if lb and lb != "陌生人":
+                    tag = "（%s）" % lb
+            elif label_of:
                 lb = label_of(w._rel(w.player, n))
                 if lb != "陌生人":
                     tag = "（%s）" % lb
@@ -504,11 +546,14 @@ class UI(object):
             bits = []
             for n in here[:3]:
                 a = w.actor(n) or {}
-                try:
-                    import world as _W
-                    lb = _W.rel_label(w._rel(w.player, n))
-                except Exception:
-                    lb = "好感"
+                if hasattr(w, "rel_display"):
+                    lb = w.rel_display(w.player, n)
+                else:
+                    try:
+                        import world as _W
+                        lb = _W.rel_label(w._rel(w.player, n))
+                    except Exception:
+                        lb = "好感"
                 bits.append("%s(%s %s%+d)" % (n, "醒着" if a.get("awake", True) else "睡着",
                                               lb, w._rel(w.player, n)))
             if len(here) > 3:
@@ -613,7 +658,7 @@ class UI(object):
             for n in here[:6]:
                 a = w.actor(n) or {}
                 v = w._rel(w.player, n)
-                lb = rel_tier(v)
+                lb = w.rel_display(w.player, n) if hasattr(w, "rel_display") else rel_tier(v)
                 st = "" if a.get("awake", True) else "·睡着"
                 bits.append("%s(%s%+d%s)" % (n, lb, v, st))
             if len(here) > 6:

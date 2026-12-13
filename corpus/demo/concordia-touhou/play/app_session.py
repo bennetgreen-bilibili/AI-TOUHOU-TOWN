@@ -115,8 +115,9 @@ class GameSession(object):
                 "awake": bool(a.get("awake", True)),
                 "rel": v,
                 "trust": rel_info["trust"],
+                "rel_bond": rel_info.get("bond") or "",
                 "rel_tags": [t.get("label") for t in (rel_info.get("tags") or []) if t.get("label")],
-                "rel_label": world_mod.rel_label(v),
+                "rel_label": w.rel_display(w.player, n),
             })
 
         local_quests = []
