@@ -251,7 +251,8 @@ class UI(object):
         print("  %s" % name)
         print("  %s｜%s" % (ident, a.get("desc") or "（角色卡上没写人设）"))
         if a.get("ability"):
-            print("  能力：%s" % a["ability"])
+            from core import abilities as _ab_mod
+            print("  能力：%s" % _ab_mod.ability_summary(name, a))
         if a.get("aliases"):
             print("  别名：%s" % "、".join(a["aliases"]))
         if a.get("residence_text"):
@@ -264,8 +265,15 @@ class UI(object):
         sp = a.get("spells") or []
         print("  符卡：")
         if sp:
+            from core import abilities as _ab_mod
+            loadout = _ab_mod.build_spell_loadout(name, a)
+            by_nm = {c["name"]: c for c in loadout}
             for x in sp:
-                print("    · %s" % x)
+                c = by_nm.get(x)
+                if c:
+                    print("    · %s  [%s｜耗灵%d：%s]" % (x, c["label"], c["cost"], c["brief"]))
+                else:
+                    print("    · %s" % x)
         else:
             print("    （暂无记录——只收录了能确认的符卡，不编造）")
         if name != w.player:

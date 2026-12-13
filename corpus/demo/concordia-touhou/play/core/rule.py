@@ -8,6 +8,7 @@ from core import effects as effects_mod
 from core import economy as economy_mod
 from core import events as events_mod
 from core import situations as situations_mod
+from core import species as species_mod
 
 
 class RuleMixin(object):
@@ -74,7 +75,8 @@ class RuleMixin(object):
             if dist is None:
                 return "从%s去不了%s" % (me.get("place"), place)
             tags0 = me.get("tags", [])
-            if int(me.get("body", 100)) < 10 and dist > 8 and "飞行" not in tags0 and "瞬移" not in tags0:
+            prof0 = species_mod.classify_species(self.player, me)
+            if int(me.get("body", 100)) < 10 and dist > 8 and "瞬移" not in tags0 and not prof0["can_teleport"] and not prof0["hourai"]:
                 return "你累得抬不动腿，走不了这么远（先歇一会儿，或换条近路）"
             floor = self.travel_floor(change) or 1
             if int(change.get("minutes") or 0) and int(change["minutes"]) < floor:
@@ -85,6 +87,18 @@ class RuleMixin(object):
             sp = self.d["places"][place]["subs"][me["sub"]]
             me["xy"] = [max(1, sp["w"] // 2), max(1, sp["h"] // 2)]
             self.add_fact("%s来到了%s·%s" % (self.player, place, me["sub"]), visible=0.4, kind="travel")
+            # 吸血鬼踏入流水之地或无遮挡烈日/雨幕时的即时体征反应
+            haz = species_mod.vampire_hazard(self, me, name=self.player, place=place, sub=me["sub"])
+            if haz["running_water"] >= 2:
+                me["body"] = max(0, int(me.get("body", 60)) - 5)
+                me["mood"] = max(-100, int(me.get("mood", 0)) - 3)
+                self.narration.append("流水气息扑面而来，吸血鬼的本能令你倍感不适，只得紧贴岸边避开水势。")
+            elif haz["rain"] >= 2:
+                me["body"] = max(0, int(me.get("body", 60)) - 3)
+                self.narration.append("细雨如流水般打落，未带雨具令你颇为难受。")
+            elif haz["sunlight"] >= 2:
+                me["body"] = max(0, int(me.get("body", 60)) - 3)
+                self.narration.append("白昼烈日灼人，没有阳伞遮蔽令你有些头晕乏力。")
             return None
         if op in ("body", "spirit", "mood", "drunk", "satiety", "coins"):
             res = effects_mod.apply_effect(self, {
@@ -315,9 +329,14 @@ class RuleMixin(object):
                 name = o.get("label")
             else:
                 name = "酒"
-            me["drunk"] = min(100, int(me.get("drunk", 0)) + 12)
+            drunk_dv, mood_b, spirit_b, sp_note = species_mod.species_drink_effects(self.player, me, base_drunk=12)
+            me["drunk"] = min(100, int(me.get("drunk", 0)) + drunk_dv)
             me["satiety"] = min(100, int(me.get("satiety", 60)) + 3)
-            me["mood"] = max(-100, min(100, int(me.get("mood", 0)) + 1))
+            me["mood"] = max(-100, min(100, int(me.get("mood", 0)) + 1 + mood_b))
+            if spirit_b:
+                me["spirit"] = min(100, int(me.get("spirit", 60)) + spirit_b)
+            if sp_note:
+                self.narration.append(sp_note)
             self.add_fact("%s喝了点%s" % (self.player, name), visible=0.25, kind="drink")
             return None
         if op == "spell":

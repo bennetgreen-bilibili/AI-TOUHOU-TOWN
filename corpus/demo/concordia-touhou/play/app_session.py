@@ -683,15 +683,8 @@ class GameSession(object):
         """在无头会话内直接推进文字符卡回合博弈，打完自动结算。"""
         ctx = self.active_duel
         d = ctx["duel"]
-        opts = d.options()
-        key_map = {"1": "graze", "2": "spell", "3": "guard"}
-        if text in key_map:
-            act, free = key_map[text], ""
-        elif text == "4":
-            act, free = opts[3]["action"], ""
-        elif text.lower() in ("quit", "escape", "退出", "撤退", "认输"):
-            act, free = "quit", ""
-        else:
+        act, free = d.parse_input(text)
+        if not act:
             act, free = "free", text
 
         ai_judge = lambda st, t: gm_mod.judge_duel_move(self.cfg, st, t)

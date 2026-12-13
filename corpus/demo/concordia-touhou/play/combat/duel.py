@@ -13,6 +13,7 @@ import random
 from core._shared import (
     consume_item_from_bag, item_cooldown_spec, item_is_consumable, item_usage_tag,
 )
+from core import abilities as abilities_mod
 
 MAX_ROUNDS = 8
 SPELL_COST = 18
@@ -113,6 +114,90 @@ ENEMY_FLAVOR = {
         "feint": "她甩了甩衣袖，几簇跳跃的火苗封住了左右闪避的空地。",
         "charge": "「热身结束了！」不死鸟的羽翼在她身后彻底舒展，热浪扑面！",
     },
+    "博丽灵梦": {
+        "volley": "红白御札如漫天花雨般四散旋开，看似随性却暗合阵势。",
+        "focus": "灵梦手腕一抖，数枚阴阳玉带着凌厉灵压直逼你胸前！",
+        "feint": "她轻飘飘在半空折转，几张追踪灵符不紧不慢地绕向你身侧。",
+        "charge": "红白巫女并指结印，耀眼的博丽灵光在她周身层层绽放！",
+    },
+    "帕秋莉·诺蕾姬": {
+        "volley": "魔导书哗啦翻页，火水木金土五色弹幕沿着精妙几何轨交织铺开。",
+        "focus": "她轻咳一声点出指尖，一道炽烈如日轮的光柱穿透书架尘埃射来！",
+        "feint": "帕秋莉静静悬浮原地，几枚幽蓝水弹划出刁钻弧线试探虚实。",
+        "charge": "七曜魔力在魔导书上空飞速旋转，空气顿时沉重而灼热！",
+    },
+    "八云紫": {
+        "volley": "一道道漆黑隙间在四周悄然裂开，无数紫红光弹从死角鱼贯涌出。",
+        "focus": "紫轻摇折扇，半空隙间骤然张大，凌厉的境界光束直锁要害！",
+        "feint": "她掩口轻笑，身影在隙间里若隐若现，几道散弹不紧不慢地封住退路。",
+        "charge": "「动与静的境界，可要看仔细了。」四周空间开始发出细微的扭曲声！",
+    },
+    "西行寺幽幽子": {
+        "volley": "粉白樱瓣与幽蓝蝶弹如春风过境般绵密铺开，美得令人屏息。",
+        "focus": "幽幽子折扇轻指，一群苍白冥蝶收束成线，无声无息扑向你面门！",
+        "feint": "她优雅地旋身半圈，几缕游魂般的青色光弹随风飘来。",
+        "charge": "巨大的幽冥樱影在她身后缓缓盛开，漫天蝶光正向掌心聚拢！",
+    },
+    "爱丽丝·玛格特洛依德": {
+        "volley": "十余具人偶齐齐展臂，红蓝交错的丝线弹幕织成密不透风的罗网。",
+        "focus": "上海人偶提枪疾冲，借着魔力丝线牵引直刺你的破绽！",
+        "feint": "爱丽丝指尖轻弹魔丝，几具人偶绕到侧翼射出试探性激光。",
+        "charge": "魔导书光辉大盛，整排人偶同时举起光枪进入齐射阵型！",
+    },
+    "射命丸文": {
+        "volley": "团扇一挥，狂风卷着漫天红叶与风刃弹幕劈头盖脸压了下来。",
+        "focus": "文文身影瞬间拉出一道残影，挟着音爆般的罡风直冲你而来！",
+        "feint": "她一边在半空绕圈一边举起相机咔嚓一闪，顺手甩出几道风弹。",
+        "charge": "「抓拍到好角度了！」旋风在她脚下急速盘旋，风压骤然飙升！",
+    },
+    "铃仙·优昙华院·因幡": {
+        "volley": "绯红眼眸微微一闪，视野里的弹幕瞬间重影交错、真假难辨。",
+        "focus": "铃仙抬手指尖连点，几发锐利的月面波弹沿着诡异折线直逼要害！",
+        "feint": "她轻巧后跃，几道淡紫催眠波纹在空气里荡开试探步法。",
+        "charge": "赤色瞳光骤然炽盛，四周景物仿佛都在狂气波长里微微晃动！",
+    },
+    "伊吹萃香": {
+        "volley": "葫芦口倾出漫天密弹，大大小小的光球像骤雨般砸满全场。",
+        "focus": "萃香咧嘴一笑，手中灵力骤然凝成一颗沉重无比的巨岩光球砸来！",
+        "feint": "她摇摇晃晃灌了口酒，随手甩出几串捉摸不定的酒雾弹幕。",
+        "charge": "「这才像话嘛！」鬼族的恐怖怪力与雾气在她周身轰然沸腾！",
+    },
+    "比那名居天子": {
+        "volley": "绯想之剑挥出漫天彩霞般的灵气弹，伴着要石虚影层层压下。",
+        "focus": "天子高举绯想之剑劈落，一道赤金剑气携着地鸣直斩而来！",
+        "feint": "她踩着要石居高临下俯视，随手洒下几轮带着挑衅意味的环弹。",
+        "charge": "「尝尝天人的气魄吧！」绯色云霞在她头顶翻涌汇聚，威势骇人！",
+    },
+    "古明地觉": {
+        "volley": "第三只眼幽光微闪，竟化出你熟悉的心象弹幕铺天盖地涌来。",
+        "focus": "觉轻声叹息，数道粉蓝心波精准预判了你的落脚点直刺而来！",
+        "feint": "她抱臂静立，几圈缓缓扩散的心形光弹封住了外围走位。",
+        "charge": "「让我看看，你心里最怕的弹幕是什么呢？」第三只眼骤然亮起！",
+    },
+    "古明地恋": {
+        "volley": "无意识绽放的蔷薇弹幕毫无章法地满场乱飞，反倒更难捉摸。",
+        "focus": "恋恋蹦跳着贴近过来，几道冷不防的暗红玫瑰刺直戳破绽！",
+        "feint": "她哼着小调在视野边缘飘忽游走，洒下几串轻飘飘的心弹。",
+        "charge": "「好玩的游戏要开始咯～」无数荆棘与蔷薇光影在她身后铺开！",
+    },
+    "灵乌路空": {
+        "volley": "控制棒轰然作响，炽白耀眼的核热光弹如烈日碎屑般倾泻而下！",
+        "focus": "阿空举起右臂控制棒，一颗刺目炽热的迷你太阳呼啸着砸向你！",
+        "feint": "她拍动黑翼在半空盘旋，甩出几轮滚烫的橙红火球试探。",
+        "charge": "警告般的蜂鸣响彻全场，刺目的白炽核热正在她掌心急剧膨胀！",
+    },
+    "圣白莲": {
+        "volley": "超人卷轴自行展开，金紫交辉的法轮弹幕如莲华般层层绽放。",
+        "focus": "白莲合十念诵真言，身影化作紫电般的残光欺身压来！",
+        "feint": "她乘着柔和佛光游走外圈，洒下几道规整优雅的莲瓣弹。",
+        "charge": "魔导卷轴辉光大作，浩荡而温暖的魔力在她周身节节攀升！",
+    },
+    "丰聪耳神子": {
+        "volley": "七星剑轻划，十道璀璨金光如诏令般在半空织出华丽光网。",
+        "focus": "神子目光如炬，七星剑直指你的破绽，一道凌厉金芒破空而来！",
+        "feint": "她从容踱步，几道灵巧的星芒弹幕试探着逼近你的身位。",
+        "charge": "「来，让我听听你的愿望吧！」万千圣光在她身后如星河聚拢！",
+    },
 }
 
 DEFAULT_FLAVOR = {
@@ -162,9 +247,46 @@ class SpellDuel(object):
         self.rng = random.Random(self.seed)
 
         self.enemy_name = self.spec.get("enemy") or "对手"
-        self.enemy_spell = self.spec.get("spell_name") or ("%s · 秘传符卡" % self.enemy_name)
         self.player_name = (getattr(world, "player", "") if world is not None else "") or self.spec.get("player") or "你"
-        self.player_spell = self.spec.get("player_spell") or "灵符「一击必中」"
+
+        me = (world.actor(world.player) if world is not None else None) or {}
+        en = (world.actor(self.enemy_name) if world is not None else None) or {}
+
+        # 个体特殊能力原型与被动机制
+        self.player_ab = abilities_mod.classify_ability(self.player_name, me)
+        self.enemy_ab = abilities_mod.classify_ability(self.enemy_name, en)
+
+        # 多符卡配置（若 spec 明确传入列表则优先使用，否则从角色档案与正典库补全）
+        raw_p_spells = list(self.spec.get("player_spells") or [])
+        if raw_p_spells:
+            self.player_spells = [
+                abilities_mod.classify_spell(sp, i, len(raw_p_spells))
+                for i, sp in enumerate(raw_p_spells[:4])
+            ]
+        else:
+            fb_p = [self.spec.get("player_spell")] if self.spec.get("player_spell") else None
+            self.player_spells = abilities_mod.build_spell_loadout(
+                self.player_name, me, fallback_spells=fb_p
+            )
+        self.player_spell = self.spec.get("player_spell") or (
+            self.player_spells[0]["name"] if self.player_spells else "灵符「一击必中」"
+        )
+
+        raw_e_spells = list(self.spec.get("enemy_spells") or [])
+        if raw_e_spells:
+            self.enemy_spells = list(raw_e_spells)
+        else:
+            fb_e = [self.spec.get("spell_name")] if self.spec.get("spell_name") else None
+            e_loadout = abilities_mod.build_spell_loadout(
+                self.enemy_name, en, fallback_spells=fb_e
+            )
+            self.enemy_spells = [c["name"] for c in e_loadout]
+        if self.spec.get("spell_name") and self.spec.get("spell_name") not in self.enemy_spells:
+            self.enemy_spells.append(self.spec.get("spell_name"))
+        self.enemy_spell = self.spec.get("spell_name") or (
+            self.enemy_spells[-1] if self.enemy_spells else ("%s · 秘传符卡" % self.enemy_name)
+        )
+        self.enemy_spell_stage = 0  # 0=常规 1=一符 2=终符
 
         # 敌我数值：直接与日常体征和战斗难度挂钩
         diff_stars = int(self.spec.get("difficulty", 2) or 2)
@@ -172,18 +294,18 @@ class SpellDuel(object):
         self.e_hp_max = max(65, int(round(float(self.spec.get("enemy_hp", 80)) * hp_scale)))
         self.e_hp = self.e_hp_max
         self.p_hp_max = 100
-        me = (world.actor(world.player) if world is not None else None) or {}
         body = int(me.get("body", 80) or 80)
         self.p_hp = self.p_hp_max if body >= 40 else max(48, body + 28)
         self.p_spirit = int(me.get("spirit", 60) or 60)
         self.drunk = int(me.get("drunk", 0) or 0)
-        self.momentum = 0
+        self.momentum = int(self.player_ab.get("start_momentum", 0))
         self.graze_count = 0
         self.hits_taken = 0
         self.round = 1
         self.state = "running"  # running | won | lost | timeout | closed
         self.spell_active = False
         self.charged_next = False
+        self.enemy_weakened = False
         self.notes = list(self.spec.get("notes") or [])
         self.history = []
         self.used_free_tags = {}
@@ -192,8 +314,8 @@ class SpellDuel(object):
         self.free_trust = 0
         self.free_impressions = []
 
-        # 难度缩放（1★ 温和，3★+ 有明显压迫感）
-        self.e_dmg_mul = 0.78 + diff_stars * 0.16
+        # 难度缩放（1★ 温和，3★+ 有明显压迫感；叠加我方特殊能力对敌方弹幕的削弱）
+        self.e_dmg_mul = (0.78 + diff_stars * 0.16) * float(self.player_ab.get("enemy_dmg_mul", 1.0))
         self.intent = self._roll_intent()
 
     # ------------------------------------------------------------------ 敌方招式与预告
@@ -240,23 +362,65 @@ class SpellDuel(object):
                 return it
         return None
 
+    def spell_cost(self, card):
+        """计算某张符卡的实际耗灵（计入角色能力修正）。"""
+        base = int((card or {}).get("cost", SPELL_COST))
+        delta = int(self.player_ab.get("spell_cost_delta", 0))
+        return max(8, base + delta)
+
+    def _spell_option_label(self, card):
+        cost = self.spell_cost(card)
+        burst_tag = "，★势头爆发" if self.momentum >= 2 else ""
+        return "宣言符卡[%s]：%s（耗灵 %d｜%s%s）" % (
+            card.get("label", "均衡"), card.get("name", self.player_spell),
+            cost, card.get("brief", ""), burst_tag,
+        )
+
     def options(self):
-        """返回当前回合给玩家展示的 4 个标准按钮选项（外加自由输入奇招）。"""
+        """返回当前回合给玩家展示的按钮选项（1~4 保持经典键位，5~7 展开其余符卡）。"""
+        first_card = self.player_spells[0] if self.player_spells else {
+            "name": self.player_spell, "label": "均衡", "cost": SPELL_COST, "brief": "攻守兼备"
+        }
         opts = [
             {"key": "1", "action": "graze", "label": "擦弹周旋（贴弹避险、回灵蓄势）"},
-            {"key": "2", "action": "spell", "label": "宣言符卡：%s（耗灵 %d%s）" % (
-                self.player_spell, SPELL_COST,
-                "，★势头蓄成·极意爆发" if self.momentum >= 2 else "")},
+            {"key": "2", "action": "spell:0", "label": self._spell_option_label(first_card)},
             {"key": "3", "action": "guard", "label": "灵力结界（稳守卸力、伺机反震）"},
         ]
         food = self.available_food()
         if food:
+            heal_mul = float(self.player_ab.get("item_heal_mul", 1.0))
+            hp_g = int(round(28 * heal_mul))
+            sp_g = int(round(18 * heal_mul))
             opts.append({"key": "4", "action": "item",
-                         "label": "服用「%s」（回气血 +28、回灵 +18）" % food["label"]})
+                         "label": "服用「%s」（回气血 +%d、回灵 +%d）" % (food["label"], hp_g, sp_g)})
         else:
             opts.append({"key": "4", "action": "strike",
                          "label": "寻常弹幕牵制（零消耗稳扎稳打）"})
+        # 多符卡：第 2～4 张符卡依次放在 5/6/7 键
+        for idx, card in enumerate(self.player_spells[1:4], start=1):
+            opts.append({
+                "key": str(4 + idx),
+                "action": "spell:%d" % idx,
+                "label": self._spell_option_label(card),
+            })
         return opts
+
+    def parse_input(self, raw):
+        """统一解析玩家输入（兼容 1..N 选项键、符卡名、撤退与自由奇招）。"""
+        txt = str(raw or "").strip()
+        if not txt:
+            return "", ""
+        if txt.lower() in ("quit", "escape", "run", "q", "退出", "撤退", "认输"):
+            return "quit", ""
+        for opt in self.options():
+            if txt == opt["key"]:
+                return opt["action"], ""
+        # 直接输入己方某张符卡的名字（或关键词）也可直接施放
+        for idx, card in enumerate(self.player_spells):
+            nm = card.get("name") or ""
+            if nm and (txt == nm or (len(txt) >= 3 and txt in nm)):
+                return "spell:%d" % idx, ""
+        return "free", txt
 
     def world_context(self):
         """提取当前战局的真实世界事实（能力、背包、现场物件、地点、好感）供裁判核验。"""
@@ -310,6 +474,13 @@ class SpellDuel(object):
             "p_spirit": self.p_spirit, "momentum": self.momentum,
             "enemy": self.enemy_name, "e_hp": self.e_hp, "e_hp_max": self.e_hp_max,
             "spell_active": self.spell_active, "enemy_spell": self.enemy_spell,
+            "enemy_spells": list(self.enemy_spells),
+            "player_spells": [dict(c) for c in self.player_spells],
+            "player_passive": "%s（%s）" % (self.player_ab["passive_label"], self.player_ab["passive_desc"])
+            if self.player_ab.get("ability_text") else "",
+            "enemy_passive": "%s" % self.enemy_ab["passive_label"]
+            if self.enemy_ab.get("ability_text") else "",
+            "enemy_weakened": self.enemy_weakened,
             "telegraph": self.telegraph(),
             "options": self.options(),
             "notes": list(self.notes),
@@ -325,7 +496,23 @@ class SpellDuel(object):
             self.state = "won"
             lines.append("随着最后一波弹幕散成星屑，%s收势退开一步，胜负已分！" % self.enemy_name)
             return
-        if not self.spell_active and self.e_hp <= int(self.e_hp_max * 0.55):
+        # 多阶段符卡宣言：若敌方有多张符卡，75% 血开一符，40% 血开终符；单卡维持 55% 触发
+        if len(self.enemy_spells) >= 2:
+            if self.enemy_spell_stage < 2 and self.e_hp <= int(self.e_hp_max * 0.40):
+                self.enemy_spell_stage = 2
+                self.spell_active = True
+                self.enemy_spell = self.enemy_spells[-1]
+                self.charged_next = True
+                lines.append("【终符宣言】%s灵力彻底解放，绚丽法阵映亮全场——『%s』！" % (
+                    self.enemy_name, self.enemy_spell))
+            elif self.enemy_spell_stage < 1 and self.e_hp <= int(self.e_hp_max * 0.75):
+                self.enemy_spell_stage = 1
+                self.spell_active = True
+                self.enemy_spell = self.enemy_spells[0]
+                lines.append("【符卡宣言】%s神色一凛，周身灵光化作华丽法阵——『%s』！" % (
+                    self.enemy_name, self.enemy_spell))
+        elif not self.spell_active and self.e_hp <= int(self.e_hp_max * 0.55):
+            self.enemy_spell_stage = 2
             self.spell_active = True
             self.charged_next = True
             lines.append("【符卡宣言】%s神色一凛，周身灵光骤然化作华丽法阵——『%s』！" % (
@@ -363,82 +550,133 @@ class SpellDuel(object):
         e_base = INTENTS[intent]["dmg"] * self.e_dmg_mul
         chip = 0
         if self.spell_active:
-            e_base *= 1.22
-            chip = 6  # 符卡阶段弹幕余波压迫，避免满血白嫖
+            e_base *= 1.22 if self.enemy_spell_stage >= 2 else 1.12
+            chip = 6 if self.enemy_spell_stage >= 2 else 4  # 符卡阶段弹幕余波压迫，避免满血白嫖
         lines = []
+        if self.enemy_weakened:
+            self.enemy_weakened = False
+            e_base *= 0.75
+            chip = max(0, chip - 2)
+            lines.append("（%s方才遭干扰节拍大乱，这一轮攻势明显弱了几分！）" % self.enemy_name)
         p_dmg = 0
         e_dmg = e_base
+
+        graze_sp_b = int(self.player_ab.get("graze_spirit_bonus", 0))
+        guard_sp_b = int(self.player_ab.get("guard_spirit_bonus", 0))
+        guard_dmg_m = float(self.player_ab.get("guard_dmg_mul", 1.0))
+        cnt_dmg_b = int(self.player_ab.get("counter_dmg_bonus", 0))
+        cnt_sp_b = int(self.player_ab.get("counter_spirit_bonus", 0))
 
         if act == "graze":
             if intent == "volley":
                 self.graze_count += 3
-                self.p_spirit = min(100, self.p_spirit + 18)
+                sp_gain = 18 + graze_sp_b + cnt_sp_b
+                self.p_spirit = min(100, self.p_spirit + sp_gain)
                 self.momentum = min(3, self.momentum + 1)
-                p_dmg = 16
+                p_dmg = 16 + cnt_dmg_b
                 e_dmg = chip
                 extra = "，余波轻擦衣角" if chip else ""
-                lines.append("你贴着光弹边缘踏步穿行，衣袂被灵风带起——擦弹回灵 +18，顺势反打了一轮%s！" % extra)
+                lines.append("你贴着光弹边缘踏步穿行，衣袂被灵风带起——擦弹回灵 +%d，顺势反打了一轮%s！" % (sp_gain, extra))
             elif intent == "charge":
                 self.graze_count += 1
-                self.p_spirit = min(100, self.p_spirit + 12)
+                sp_gain = 12 + graze_sp_b
+                self.p_spirit = min(100, self.p_spirit + sp_gain)
                 self.charged_next = True
                 p_dmg = 8
                 e_dmg = 0
-                lines.append("你趁机绕场调息回灵 +12，但也没能打断%s的咏唱，下回合要小心！" % self.enemy_name)
+                lines.append("你趁机绕场调息回灵 +%d，但也没能打断%s的咏唱，下回合要小心！" % (sp_gain, self.enemy_name))
             elif intent == "feint":
                 self.graze_count += 2
-                self.p_spirit = min(100, self.p_spirit + 12)
+                sp_gain = 12 + graze_sp_b
+                self.p_spirit = min(100, self.p_spirit + sp_gain)
                 p_dmg = 10
                 e_dmg = e_base * 0.45
-                lines.append("你在试探弹幕里游刃有余地穿梭，回灵 +12，略略擦破点衣角。")
+                lines.append("你在试探弹幕里游刃有余地穿梭，回灵 +%d，略略擦破点衣角。" % sp_gain)
             else:  # focus
                 self.graze_count += 1
-                self.p_spirit = min(100, self.p_spirit + 6)
+                sp_gain = 6 + graze_sp_b
+                self.p_spirit = min(100, self.p_spirit + sp_gain)
                 p_dmg = 6
                 e_dmg = e_base * 0.95
                 lines.append("对方这一击凝而不散、直锁落点，你勉强侧身却仍被劲风扫中！")
 
-        elif act == "spell":
-            if self.p_spirit < SPELL_COST:
+        elif act == "spell" or act.startswith("spell:"):
+            s_idx = 0
+            if ":" in act:
+                try:
+                    s_idx = int(act.split(":", 1)[1])
+                except ValueError:
+                    s_idx = 0
+            if not self.player_spells:
+                card = {"name": self.player_spell, "id": "balanced", "label": "均衡",
+                        "cost": SPELL_COST, "dmg_mul": 1.0, "incoming_mul": 1.0,
+                        "momentum_gain": 0, "weaken_next": False}
+            else:
+                card = self.player_spells[max(0, min(len(self.player_spells) - 1, s_idx))]
+            sp_name = card.get("name") or self.player_spell
+            cost = self.spell_cost(card)
+            style_dmg = float(card.get("dmg_mul", 1.0)) * float(self.player_ab.get("spell_dmg_mul", 1.0))
+            in_mul = float(card.get("incoming_mul", 1.0))
+            if self.p_spirit < cost:
                 lines.append("你想展开『%s』，却觉丹田灵力见底（需 %d 灵力），只得仓促甩出几发寻常弹幕！" % (
-                    self.player_spell, SPELL_COST))
+                    sp_name, cost))
                 p_dmg = 9
                 e_dmg = e_base * 1.0
             else:
-                self.p_spirit -= SPELL_COST
+                self.p_spirit -= cost
                 burst = 1.45 if self.momentum >= 2 else 1.0
                 burst_note = ""
                 if self.momentum >= 2:
                     self.momentum = 0
                     burst_note = "（积攒的势头轰然爆发！）"
                 if intent == "charge":
-                    p_dmg = 44 * burst
+                    p_dmg = (44 + cnt_dmg_b) * style_dmg * burst
                     e_dmg = 0
                     self.charged_next = False
+                    if cnt_sp_b:
+                        self.p_spirit = min(100, self.p_spirit + cnt_sp_b)
                     lines.append("【破符！】你抢在咏唱成型前高喝『%s』%s，璀璨灵光正中空门，生生打断了%s的蓄力！" % (
-                        self.player_spell, burst_note, self.enemy_name))
+                        sp_name, burst_note, self.enemy_name))
                 elif intent == "feint":
-                    p_dmg = 32 * burst
-                    e_dmg = e_base * 0.35
+                    p_dmg = (32 + cnt_dmg_b) * style_dmg * burst
+                    e_dmg = e_base * 0.35 * in_mul
                     lines.append("你抓准%s步法松散的刹那展开『%s』%s，正面对轰彻底压过对方气焰！" % (
-                        self.enemy_name, self.player_spell, burst_note))
+                        self.enemy_name, sp_name, burst_note))
                 elif intent == "volley":
-                    p_dmg = 22 * burst
-                    e_dmg = e_base * 0.85
-                    lines.append("你迎着密弹硬开『%s』%s，光浪劈开半片弹海，却也被密集流弹击中不少。" % (
-                        self.player_spell, burst_note))
+                    p_dmg = 22 * style_dmg * burst
+                    e_dmg = e_base * 0.85 * in_mul
+                    if card.get("id") == "ward":
+                        lines.append("你迎着密弹张开『%s』%s，结界光幕稳稳挡下大半弹雨并反推回去！" % (
+                            sp_name, burst_note))
+                    else:
+                        lines.append("你迎着密弹硬开『%s』%s，光浪劈开半片弹海，却也被密集流弹击中不少。" % (
+                            sp_name, burst_note))
                 else:  # focus
-                    p_dmg = 20 * burst
-                    e_dmg = e_base * 0.95
-                    lines.append("『%s』%s与%s的强攻正面硬撼，气浪四散，你被震得连退数步！" % (
-                        self.player_spell, burst_note, self.enemy_name))
+                    p_dmg = 20 * style_dmg * burst
+                    e_dmg = e_base * 0.95 * in_mul
+                    if card.get("id") == "ward":
+                        lines.append("你以『%s』%s正面架住%s的狙击强攻，光壁震鸣间卸去大半劲力！" % (
+                            sp_name, burst_note, self.enemy_name))
+                    else:
+                        lines.append("『%s』%s与%s的强攻正面硬撼，气浪四散，你被震得连退数步！" % (
+                            sp_name, burst_note, self.enemy_name))
+                # 符卡战术特效
+                if card.get("momentum_gain"):
+                    self.momentum = min(3, self.momentum + int(card["momentum_gain"]))
+                    lines.append("（速攻抢拍得手，势头 +%d！）" % int(card["momentum_gain"]))
+                if card.get("weaken_next"):
+                    self.enemy_weakened = True
+                    lines.append("（干扰生效，%s下回合的攻势将被削弱！）" % self.enemy_name)
 
         elif act == "guard":
-            self.p_spirit = min(100, self.p_spirit + 8)
+            sp_gain = 8 + guard_sp_b
+            self.p_spirit = min(100, self.p_spirit + sp_gain)
             if intent == "focus":
                 self.momentum = min(3, self.momentum + 1)
-                p_dmg = 18
-                e_dmg = chip
+                p_dmg = 18 + cnt_dmg_b
+                e_dmg = chip * guard_dmg_m
+                if cnt_sp_b:
+                    self.p_spirit = min(100, self.p_spirit + cnt_sp_b)
                 extra = "，结界边缘微微震颤" if chip else ""
                 lines.append("你指尖结印撑起澄明结界，将%s志在必得的强攻稳稳卸开，余波反震得对方身形一滞%s！" % (
                     self.enemy_name, extra))
@@ -449,20 +687,23 @@ class SpellDuel(object):
                 lines.append("你稳守阵脚提防偷袭，而%s趁机把咏唱推向了顶峰！" % self.enemy_name)
             else:
                 p_dmg = 6
-                e_dmg = e_base * 0.40
-                lines.append("你撑起灵力结界稳住身位，任由弹幕在光幕外叮当作响地弹开，趁隙回灵 +8。")
+                e_dmg = e_base * 0.40 * guard_dmg_m
+                lines.append("你撑起灵力结界稳住身位，任由弹幕在光幕外叮当作响地弹开，趁隙回灵 +%d。" % sp_gain)
 
         elif act == "item":
             food = self.available_food()
             if food and self.world is not None:
                 items = (self.world.actor(self.world.player) or {}).get("items") or []
                 status_c, left = consume_item_from_bag(items, food)
-                self.p_hp = min(self.p_hp_max, self.p_hp + 28)
-                self.p_spirit = min(100, self.p_spirit + 18)
+                heal_mul = float(self.player_ab.get("item_heal_mul", 1.0))
+                hp_gain = int(round(28 * heal_mul))
+                sp_gain = int(round(18 * heal_mul))
+                self.p_hp = min(self.p_hp_max, self.p_hp + hp_gain)
+                self.p_spirit = min(100, self.p_spirit + sp_gain)
                 e_dmg = e_base * 0.45
                 tail = ("（还剩 %d 份）" % left) if status_c == "decremented" else ""
-                lines.append("你趁弹幕间隙匆忙咽下「%s」%s，暖意化开，气血与灵力顿时回升不少！" % (
-                    food["label"], tail))
+                lines.append("你趁弹幕间隙匆忙咽下「%s」%s，暖意化开，气血 +%d、灵力 +%d！" % (
+                    food["label"], tail, hp_gain, sp_gain))
             else:
                 p_dmg = 13
                 e_dmg = e_base * 0.85

@@ -47,14 +47,22 @@ class Battle(object):
             "shot_cd": 0.0, "hits_dealt": 0,
         }
         hp = float(self.spec.get("enemy_hp", 520))
+        self.enemy_spells = list(self.spec.get("enemy_spells") or [])
+        if self.spec.get("spell_name") and self.spec.get("spell_name") not in self.enemy_spells:
+            self.enemy_spells.append(self.spec.get("spell_name"))
+        self.player_spells = list(self.spec.get("player_spells") or [])
+        if not self.player_spells and self.spec.get("player_spell"):
+            self.player_spells = [self.spec.get("player_spell")]
+        self._bomb_cast_count = 0
         self.enemy = {
             "name": self.spec.get("enemy", "?"),
             "x": W / 2.0, "y": 108.0,
             "hp": hp, "hp_max": hp,
             "phase": 0, "phase_t": 0.0, "spawn_t": 0.0,
             "hit_flash": 0.0,
-            "spell_name": self.spec.get("spell_name") or "",
+            "spell_name": self.spec.get("spell_name") or (self.enemy_spells[-1] if self.enemy_spells else ""),
             "spell_active": False,
+            "spell_stage": 0,
         }
         self.phases = list(self.spec.get("phases") or [])
         if not self.phases:
@@ -169,9 +177,19 @@ class Battle(object):
             self.bullets = []
             self.state = "won"
             return
-        if (not e["spell_active"] and e["hp_max"] >= 30
-                and e["hp"] <= e["hp_max"] * SPELL_HP_RATIO):
-            self._trigger_spell()
+        if e["hp_max"] >= 30:
+            if len(self.enemy_spells) >= 2:
+                if e["spell_stage"] < 2 and e["hp"] <= e["hp_max"] * 0.40:
+                    e["spell_stage"] = 2
+                    e["spell_name"] = self.enemy_spells[-1]
+                    self._trigger_spell()
+                elif e["spell_stage"] < 1 and e["hp"] <= e["hp_max"] * 0.75:
+                    e["spell_stage"] = 1
+                    e["spell_name"] = self.enemy_spells[0]
+                    self._trigger_spell()
+            elif not e["spell_active"] and e["hp"] <= e["hp_max"] * SPELL_HP_RATIO:
+                e["spell_stage"] = 2
+                self._trigger_spell()
 
     def _trigger_spell(self):
         """血量进入符卡阶段：清屏转场 + 弹出符卡宣言。"""
@@ -305,7 +323,12 @@ class Battle(object):
         self.bullets = []
         self.bomb_flash = 0.55
         self.player_banner_t = 1.6
-        self.player_banner_text = self.spec.get("player_spell") or "符卡解放"
+        if self.player_spells:
+            sp_txt = self.player_spells[self._bomb_cast_count % len(self.player_spells)]
+            self._bomb_cast_count += 1
+        else:
+            sp_txt = self.spec.get("player_spell") or "符卡解放"
+        self.player_banner_text = sp_txt
         self._damage_enemy(BOMB_DMG)
 
     # ------------------------------------------------------------------ 结算

@@ -244,11 +244,14 @@ def add_buff(actor, buff_id, label, until, effects=None):
     return entry
 
 
-def social_multiplier(actor, now_minutes):
-    """计算当前角色从微醺/美食 Buff 获得的社交亲和倍率（轻量正向增益）。"""
+def social_multiplier(actor, now_minutes, name=""):
+    """计算当前角色从微醺/美食 Buff 获得的社交亲和倍率（轻量正向增益，按种族调整微醺区间）。"""
+    from core import species as species_mod
     mul = 1.0
     drunk = int((actor or {}).get("drunk", 0))
-    if 20 <= drunk <= 55:
+    prof = species_mod.classify_species(name, actor)
+    lo_d, hi_d = prof["drunk_sweet_spot"]
+    if lo_d <= drunk <= hi_d:
         mul *= 1.25  # 微醺：更放得开、聊得来
     for b in active_buffs(actor, now_minutes):
         sm = float((b.get("effects") or {}).get("social_mul") or 1.0)
@@ -345,7 +348,7 @@ def apply_effect(world, effect, from_gm=False, source=""):
         # 玩家发起的正向亲密变动享微醺/美食 Buff 轻加成
         if aff_dv > 0 and world.player in (a_name, b_name) and effect.get("apply_buffs", True):
             me_a = world.actor(world.player) or {}
-            mul = social_multiplier(me_a, world.minutes)
+            mul = social_multiplier(me_a, world.minutes, name=world.player)
             if me_a.get("place") == me_a.get("home"):
                 home_ups = set(world.d.get("home_upgrades") or [])
                 if "bookshelf" in home_ups:

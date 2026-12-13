@@ -8,6 +8,7 @@ from core import situations as situations_mod
 from core import ventures as ventures_mod
 from core import groups as groups_mod
 from core import homestead as homestead_mod
+from core import species as species_mod
 
 
 class ScheduleMixin(object):
@@ -180,31 +181,81 @@ class ScheduleMixin(object):
 
     def _hour_tick(self, at):
         m = at % 1440
+        hh = m // 60
+        is_night = (hh >= 19 or hh < 6)
+        wcode = str((self.weather(at) or {}).get("code") or "clear") if hasattr(self, "weather") else "clear"
+        full_moon = species_mod.is_full_moon_night(self, at)
         for name, a in self.d["actors"].items():
-            sl = a.get("sleep") or [1380, 360]
-            s, e = sl[0], sl[1]
-            asleep = (s <= m or m < e) if s > e else (s <= m < e)
+            prof = species_mod.classify_species(name, a)
+            asleep = species_mod.is_asleep(a, at, name=name)
             a["awake"] = not asleep
             if asleep:
-                a["body"] = min(100, a.get("body", 60) + 6)
-            elif m >= 360:
-                # 轻量氛围向：自然体力消耗放缓，不轻易卡死探索节奏
-                a["body"] = max(0, a.get("body", 60) - 2)
-            if m >= 360 and m < 1380:
-                a["satiety"] = max(0, a.get("satiety", 60) - 1)
+                a["body"] = min(100, a.get("body", 60) + prof["sleep_body_regen"])
+            else:
+                # 轻量氛围向：按种族体力消耗；蓬莱人低体力时自愈极快
+                if prof["hourai"] and int(a.get("body", 60)) < 50:
+                    a["body"] = min(100, a.get("body", 60) + 4)
+                elif not prof["nocturnal"] or is_night:
+                    a["body"] = max(0, a.get("body", 60) - prof["body_decay"])
+                else:
+                    a["body"] = max(0, a.get("body", 60) - prof["body_decay"])
+
+            # 饱食：无需进食的种族（妖精/亡灵/人偶/神明/妖怪魔法使等）不自然掉饱食，也不因低饱食掉心情
+            if prof["satiety_decay"] > 0 and not asleep:
+                a["satiety"] = max(0, a.get("satiety", 60) - prof["satiety_decay"])
                 if a.get("satiety", 60) >= 75:
                     a["mood"] = min(100, a.get("mood", 0) + 1)
                 elif a.get("satiety", 100) < 15:
                     a["mood"] = max(-100, a.get("mood", 0) - 1)
-            # 酒醒：每小时降 2 点醉意
+            elif int(a.get("satiety", 60)) >= 75 and not asleep:
+                a["mood"] = min(100, a.get("mood", 0) + 1)
+
+            # 酒醒：按种族醒酒速度（鬼族醒酒更快）
             if a.get("drunk", 0) > 0:
-                a["drunk"] = max(0, a.get("drunk", 0) - 2)
-            # 灵力：结合地点灵气、区域繁盛度、天气/月相与风味 Buff 恢复
+                a["drunk"] = max(0, a.get("drunk", 0) - prof["drunk_sober_rate"])
+
+            # 吸血鬼日光与流水（含户外雨幕）影响
+            if prof["key"] == "vampire" and not asleep:
+                haz = species_mod.vampire_hazard(self, a, name=name, at=at)
+                if haz["sunlight"] == 2:
+                    a["body"] = max(0, a.get("body", 60) - 4)
+                    a["mood"] = max(-100, a.get("mood", 0) - 2)
+                elif haz["sunlight"] == 1:
+                    a["body"] = max(0, a.get("body", 60) - 1)
+                if haz["running_water"] >= 2:
+                    a["body"] = max(0, a.get("body", 60) - 5)
+                    a["mood"] = max(-100, a.get("mood", 0) - 3)
+                if haz["rain"] == 2:
+                    a["body"] = max(0, a.get("body", 60) - 4)
+                    a["mood"] = max(-100, a.get("mood", 0) - 2)
+                elif haz["rain"] == 1:
+                    a["body"] = max(0, a.get("body", 60) - 1)
+
+            # 灵力：结合地点灵气、区域繁盛度、天气/月相、种族特性与风味 Buff 恢复
             spirit_bonus = effects_mod.region_spirit_bonus(self, a.get("place"))
             if hasattr(self, "weather"):
                 spirit_bonus += int((self.weather(at) or {}).get("spirit_bonus", 0))
             if hasattr(self, "calendar") and (m >= 1140 or m < 300):
                 spirit_bonus += int((self.calendar(at) or {}).get("moon_spirit_bonus", 0))
+            if is_night and prof["night_spirit_bonus"] > 0:
+                spirit_bonus += prof["night_spirit_bonus"]
+            if prof["outdoor_spirit_bonus"] > 0 and not species_mod.is_indoor(a.get("place"), a.get("sub")):
+                spirit_bonus += prof["outdoor_spirit_bonus"]
+            if prof["faith_spirit"]:
+                prosp = effects_mod.region_stat(self, a.get("place"), "prosperity")
+                if prosp >= 50:
+                    spirit_bonus += 2
+                elif prosp >= 30:
+                    spirit_bonus += 1
+            if prof["water_affinity"] and (
+                species_mod.is_water_spot(a.get("place"), a.get("sub"))
+                or (wcode == "rain" and not species_mod.is_indoor(a.get("place"), a.get("sub")))
+            ):
+                spirit_bonus += 2
+                if not asleep:
+                    a["mood"] = min(100, a.get("mood", 0) + 1)
+            if prof["full_moon_form"] and full_moon:
+                spirit_bonus += 3
             for b in effects_mod.active_buffs(a, at):
                 spirit_bonus += int((b.get("effects") or {}).get("spirit_regen", 0))
             if name == self.player and a.get("place") == a.get("home"):
@@ -225,8 +276,6 @@ class ScheduleMixin(object):
                 a["spirit"] = min(100, a.get("spirit", 60) + 2 + min(1, spirit_bonus))
             elif spirit_bonus > 0:
                 a["spirit"] = min(100, a.get("spirit", 60) + spirit_bonus)
-            if m < 360 or m >= 1380:
-                a["awake"] = False
 
     def _room_lines(self, at):
         """同房的人按关系档位跟你互动：熟人搭话、陌生人敷衍、宿敌没好脸。"""

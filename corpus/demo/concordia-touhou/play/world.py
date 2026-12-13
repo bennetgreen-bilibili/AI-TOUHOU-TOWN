@@ -26,6 +26,8 @@ from core import events as events_mod
 from core import effects as effects_mod
 from core import economy as economy_mod
 from core import groups as groups_mod
+from core import species as species_mod
+from core import abilities as abilities_mod
 
 
 def _migrate_v1_to_v2(d):
@@ -114,6 +116,9 @@ class World(ClockMixin, ActorMixin, TravelMixin, ObjectMixin, ScheduleMixin,
         self.narration = []
         self._recent_events = []
         self.d.setdefault("feuds", {})
+        for nm, a in (self.d.get("actors") or {}).items():
+            species_mod.apply_species_defaults(nm, a)
+            abilities_mod.sync_actor_spells(nm, a)
         groups_mod.ensure_groups(self)
 
     SAVE_SCHEMA = 3

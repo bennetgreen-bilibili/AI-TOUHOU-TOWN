@@ -8,6 +8,8 @@ from core import traits as traits_mod
 from core import economy as economy_mod
 from core import ventures as ventures_mod
 from core import groups as groups_mod
+from core import species as species_mod
+from core import abilities as abilities_mod
 
 
 class ViewMixin(object):
@@ -27,20 +29,28 @@ class ViewMixin(object):
         lines.append("你：%s（%s）体力%d 灵力%d 心情%+d 醉意%d 饱食%d 文%d"
                      % (self.player, ident, me.get("body", 0), me.get("spirit", 60),
                         me.get("mood", 0), me.get("drunk", 0), me.get("satiety", 0), me.get("coins", 0)))
+        prof = species_mod.classify_species(self.player, me)
         hints = []
         if me.get("body", 100) < 20:
             hints.append("你累得眼皮发沉，走远路会慢很多")
-        if me.get("satiety", 100) < 15:
+        if prof["satiety_decay"] > 0 and me.get("satiety", 100) < 15:
             hints.append("肚子在叫，再不吃要掉体力")
-        if me.get("drunk", 0) >= 60:
+        if me.get("drunk", 0) >= max(60, prof["drunk_misstep_threshold"] - 10):
             hints.append("酒劲上头，说话和走路都不太稳")
         if me.get("spirit", 100) < 20:
             hints.append("灵力见底，用不了几次符卡")
         if hints:
             lines.append("体征：" + "；".join(hints))
+        sp_hints = species_mod.species_status_hints(self, self.player, me)
+        if sp_hints:
+            lines.append("种族状态：" + "；".join(sp_hints))
+        ab_sum = abilities_mod.ability_summary(self.player, me)
+        if ab_sum:
+            lines.append("特殊能力：" + ab_sum)
         buffs = effects_mod.active_buffs(me, self.minutes)
         buff_labels = [b.get("label") for b in buffs if b.get("label")]
-        if 20 <= int(me.get("drunk", 0)) <= 55:
+        lo_d, hi_d = prof["drunk_sweet_spot"]
+        if lo_d <= int(me.get("drunk", 0)) <= hi_d:
             buff_labels.insert(0, "微醺(社交更顺)")
         if int(me.get("satiety", 0)) >= 75:
             buff_labels.append("饱足(心境舒畅)")
@@ -83,8 +93,11 @@ class ViewMixin(object):
                 tgs = [t.get("label") for t in (rel_info.get("tags") or []) if t.get("label")]
                 tag_txt = (" [%s]" % "/".join(tgs[:2])) if tgs else ""
                 disp = self.rel_display(self.player, n)
-                bits.append("%s（%s，%s %+d/信赖%+d%s）"
-                            % (n, "醒着" if a.get("awake", True) else "睡着",
+                sp_tag = species_mod.npc_species_tag(self, n, a)
+                ab_snip = abilities_mod.npc_ability_snippet(n, a)
+                ab_part = ("｜能力:%s" % ab_snip) if ab_snip else ""
+                bits.append("%s（%s%s，%s，%s %+d/信赖%+d%s）"
+                            % (n, sp_tag, ab_part, "醒着" if a.get("awake", True) else "睡着",
                                disp, v, tr, tag_txt))
             lines.append("同房间里：" + "、".join(bits))
         else:

@@ -143,15 +143,30 @@ def context(world, tpl):
         hp_mul *= 1.08
         bullet_mul *= 1.10
         notes.append("%s 动了真格" % enemy)
+    from core import species as species_mod
+    my_prof = species_mod.classify_species(world.player, me)
     body = int(me.get("body") or 0)
-    if 0 < body < 40:
+    if 0 < body < 40 and not my_prof["hourai"]:
         lives = 2
         notes.append("你身上还带着伤")
     hour = world.fmt()[1]
-    race = str((actors.get(enemy) or {}).get("race") or "")
+    en_actor = actors.get(enemy) or {}
+    race = species_mod.resolve_race(enemy, en_actor)
+    en_prof = species_mod.classify_species(enemy, en_actor)
     if (hour >= 21 or hour < 5) and any(k in race for k in ("妖", "灵", "鬼")):
         hp_mul *= 1.05
         notes.append("入夜后的 %s 更精神" % enemy)
+    if en_prof["full_moon_form"] and species_mod.is_full_moon_night(world):
+        hp_mul *= 1.10
+        bullet_mul *= 1.08
+        notes.append("满月激发了 %s 的%s" % (enemy, en_prof["full_moon_form"]))
+    if en_prof["key"] == "vampire":
+        haz = species_mod.vampire_hazard(world, en_actor, name=enemy,
+                                         place=tpl.get("place") or me.get("place"),
+                                         sub=me.get("sub"))
+        if haz["sunlight"] >= 2 or haz["running_water"] >= 2 or haz["rain"] >= 2:
+            hp_mul *= 0.90
+            notes.append("日光或流水削弱了 %s" % enemy)
     return hp_mul, bullet_mul, lives, notes
 
 

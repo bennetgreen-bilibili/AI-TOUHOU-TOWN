@@ -300,18 +300,24 @@ class TermGame(object):
             "  %s 气血 %d/%d　灵力 %d　势头 %s" % (
                 st["player"], st["p_hp"], st["p_hp_max"], st["p_spirit"], stars),
         ]
+        if st.get("player_passive"):
+            lines.append("  ✦ 能力被动：%s" % st["player_passive"])
         tg = st.get("telegraph")
         if isinstance(tg, dict):
-            if tg.get("line"):
-                lines.append("  ▸ " + tg["line"])
-            if tg.get("label"):
-                lines.append("    征兆：【%s】%s" % (tg["label"], tg.get("hint", "")))
+            scene_line = tg.get("scene") or tg.get("line")
+            if scene_line:
+                lines.append("  ▸ " + scene_line)
+            lbl = tg.get("intent_label") or tg.get("label")
+            if lbl:
+                lines.append("    征兆：【%s】%s" % (lbl, tg.get("hint", "")))
         elif tg:
             lines.append("  ▸ 征兆：%s" % tg)
         lines.append("  " + "·" * 56)
-        for o in st.get("options") or []:
+        opts = st.get("options") or []
+        for o in opts:
             lines.append("    %s) %s" % (o["key"], o["label"]))
-        lines.append("    （输入 1-4，或直接打一句话施展自由奇招；输入 退出 可收手）")
+        max_k = opts[-1]["key"] if opts else "4"
+        lines.append("    （输入 1-%s，或直接打一句话施展自由奇招；输入 退出 可收手）" % max_k)
         lines.append(" 符卡对决 > ")
         return "\n".join(lines)
 
@@ -403,16 +409,12 @@ class TermGame(object):
         if self.mode == "duel":
             d = self.ctx["duel"]
             r = self.ctx["resolved"]
-            opts = d.options()
-            key_map = {"1": "graze", "2": "spell", "3": "guard"}
-            if raw in key_map:
-                act, free = key_map[raw], ""
-            elif raw == "4":
-                act, free = opts[3]["action"], ""
-            elif low in ("quit", "escape", "退出", "撤退", "认输", "0"):
+            if low == "0":
                 act, free = "quit", ""
             else:
-                act, free = "free", raw
+                act, free = d.parse_input(raw)
+                if not act:
+                    act, free = "free", raw
             out = d.step(act, free_text=free, ai_judge=lambda st, t: gm_mod.judge_duel_move(self.cfg, st, t))
             txt = "\n" + "\n".join("  " + ln for ln in out["lines"]) + "\n"
             if out["finished"]:

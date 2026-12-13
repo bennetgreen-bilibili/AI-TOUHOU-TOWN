@@ -1121,10 +1121,9 @@ def show_quests(world, ui):
 
 
 def _run_text_duel(spec, world, ui, cfg=None, interactive=True):
-    """在文字界面无缝展开东方「符卡规则」回合博弈（零弹窗、支持自由奇招）。"""
+    """在文字界面无缝展开东方「符卡规则」回合博弈（零弹窗、支持多符卡与自由奇招）。"""
     d = duel_mod.SpellDuel(spec, world=world, seed=int(spec.get("seed", 17)))
     ai_judge = (lambda st, txt: gm.judge_duel_move(cfg, st, txt)) if cfg else None
-    key_map = {"1": "graze", "2": "spell", "3": "guard"}
 
     while d.state == "running":
         st = d.status_summary()
@@ -1137,12 +1136,15 @@ def _run_text_duel(spec, world, ui, cfg=None, interactive=True):
         print("  %s 气血 %d/%d　灵力 %d　势头 %s" % (
             st["player"], st["p_hp"], st["p_hp_max"], st["p_spirit"],
             "★" * st["momentum"] + "☆" * (3 - st["momentum"])))
+        if st.get("player_passive"):
+            print("  ✦ 能力被动：%s" % st["player_passive"])
         print("  ▸ %s" % tel["scene"])
         print("    征兆：【%s】%s" % (tel["intent_label"], tel["hint"]))
         print("  " + "·" * 56)
         opts = st["options"]
         for opt in opts:
             print("    %s) %s" % (opt["key"], opt["label"]))
+        max_k = opts[-1]["key"] if opts else "4"
         print("    （或直接输入一句话施展自由奇招；输入 退出 可收手）")
 
         if not interactive:
@@ -1151,17 +1153,12 @@ def _run_text_duel(spec, world, ui, cfg=None, interactive=True):
             act = counter if (counter != "spell" or d.p_spirit >= duel_mod.SPELL_COST) else "graze"
             free = ""
         else:
-            raw = ui.ask_raw("  出招 [1-4 或自由输入]: ").strip()
+            raw = ui.ask_raw("  出招 [1-%s 或自由输入]: " % max_k).strip()
             if not raw:
                 continue
-            if raw in key_map:
-                act, free = key_map[raw], ""
-            elif raw == "4":
-                act, free = opts[3]["action"], ""
-            elif raw in ("退出", "撤退", "认输", "q", "quit"):
-                act, free = "quit", ""
-            else:
-                act, free = "free", raw
+            act, free = d.parse_input(raw)
+            if not act:
+                continue
 
         out = d.step(act, free_text=free, ai_judge=ai_judge)
         for ln in out["lines"]:

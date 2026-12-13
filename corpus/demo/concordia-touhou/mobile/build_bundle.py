@@ -18,6 +18,7 @@ INCLUDE_FILES = [
     "ui.py",
     "world.py",
     "playdata_world.json",
+    "spellcards.json",
 ]
 
 INCLUDE_DIRS = [

@@ -644,6 +644,8 @@ def main():
     for nm, a in actors.items():
         if "aff" not in a:
             a["aff"] = {}
+        from core import species as species_mod
+        species_mod.apply_species_defaults(nm, a)
     seed_relations(actors)
     pairs = {}
     for a in actors:

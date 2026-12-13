@@ -1104,15 +1104,25 @@ def build_spec(tpl, world=None):
     enemy_name = r.get("enemy") or "???"
     spell_name = r.get("spell_name") or ""
     player_spell = ""
+    enemy_spells = []
+    player_spells = []
     if world is not None:
         actors = world.d.get("actors") or {}
-        if not spell_name:
-            esp = (actors.get(enemy_name) or {}).get("spells") or []
-            if esp:
+        esp = list((actors.get(enemy_name) or {}).get("spells") or [])
+        if esp:
+            enemy_spells = list(esp)
+            if not spell_name:
                 spell_name = esp[-1]
-        psp = (actors.get(world.player) or {}).get("spells") or []
+            elif spell_name not in enemy_spells:
+                enemy_spells.append(spell_name)
+        elif spell_name:
+            enemy_spells = [spell_name]
+        psp = list((actors.get(world.player) or {}).get("spells") or [])
         if psp:
+            player_spells = list(psp)
             player_spell = psp[0]
+    elif spell_name:
+        enemy_spells = [spell_name]
     return {
         "seed": base_seed + fought,
         "title": r.get("title") or "弹幕",
@@ -1120,7 +1130,9 @@ def build_spec(tpl, world=None):
         "player": getattr(world, "player", "") if world is not None else "",
         "enemy": enemy_name,
         "spell_name": spell_name,
+        "enemy_spells": enemy_spells,
         "player_spell": player_spell,
+        "player_spells": player_spells,
         "enemy_hp": hp,
         "bombs": max(1, min(4, int(r.get("bombs", 2)) + int(nat.get("bombs_delta", 0)))),
         "lives": lives,

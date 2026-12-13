@@ -4,6 +4,8 @@ import heapq
 import math
 from core._shared import PLACE_ALIAS, _clip, _dw, _fit, _pad
 from core import scene as scene_mod
+from core import species as species_mod
+from core import abilities as abilities_mod
 
 
 class TravelMixin(object):
@@ -208,23 +210,30 @@ class TravelMixin(object):
         if dist is None:
             return None
         tags = me.get("tags", [])
-        if "瞬移" in tags:
+        prof = species_mod.classify_species(self.player, me)
+        ab_prof = abilities_mod.classify_ability(self.player, me)
+        speed = max(0.5, float(me.get("speed") or prof["speed"] or 1.0))
+        if "瞬移" in tags or prof["can_teleport"] or ab_prof["can_blink"]:
             return 1
-        if "飞行" in tags:
-            base = max(1, dist // 8)
+        if "飞行" in tags or prof["can_fly"]:
+            base = max(1, int(dist // (8.0 * speed)))
         else:
-            base = max(1, int(math.ceil(dist * 0.25)))
+            base = max(1, int(math.ceil(dist * 0.25 / speed)))
+        tmul = float(ab_prof.get("travel_mul", 1.0))
+        if tmul < 0.99:
+            base = max(1, int(round(base * tmul)))
         body = int(me.get("body", 100))
         if body < 20:
-            base = max(base, max(1, int(math.ceil(dist * 0.5))))
+            base = max(base, max(1, int(math.ceil(dist * 0.5 / speed))))
         if body < 10:
-            base = max(base, dist)
+            base = max(base, max(1, int(math.ceil(dist / speed))))
         return base
 
     def _drunk_misstep(self, place, sub):
-        """醉得厉害时，本地点里可能拐错到另一扇门。"""
+        """醉得厉害时，本地点里可能拐错到另一扇门（鬼族酒量极深，阈值更高）。"""
         me = self.actor(self.player) or {}
-        if int(me.get("drunk", 0)) < 70:
+        prof = species_mod.classify_species(self.player, me)
+        if int(me.get("drunk", 0)) < prof["drunk_misstep_threshold"]:
             return sub
         cur = (self.actor(self.player) or {}).get("sub")
         cand = [x for x in self.subs(place) if x != cur and self.connected(cur, x)]
