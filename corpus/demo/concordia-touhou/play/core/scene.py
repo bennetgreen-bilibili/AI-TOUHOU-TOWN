@@ -620,8 +620,17 @@ def render_scene(scene, width=92, max_h=20, mode="auto"):
         ideal = max(0, min(colw - _dw(text), target_col))
         write_at(nb, ideal, text)
 
-    # 3. 放置人物（玩家优先，其次同房 NPC）与物体
-    for a in scene.get("actors") or []:
+    # 3. 放置人物（玩家优先，其次同房 NPC；超拥挤房间最多展示 12 位熟人/在场者，避免画布撑爆）与物体
+    all_actors = list(scene.get("actors") or [])
+    p_actors = [a for a in all_actors if a.get("is_player")]
+    npc_actors = [a for a in all_actors if not a.get("is_player")]
+    max_npcs = 12
+    hidden_npcs = 0
+    if len(npc_actors) > max_npcs:
+        npc_actors.sort(key=lambda a: (int(a.get("rel", 0)), 1 if a.get("awake", True) else 0), reverse=True)
+        hidden_npcs = len(npc_actors) - max_npcs
+        npc_actors = npc_actors[:max_npcs]
+    for a in p_actors + npc_actors:
         gy = int(a["y"]) // k
         badge = a.get("badge") or ("★" if a.get("is_player") else "○")
         label = badge + a["name"]
@@ -678,11 +687,12 @@ def render_scene(scene, width=92, max_h=20, mode="auto"):
     rows.append(_make_border_line(bl, hz, br, colw, bot_doors, dl, dr))
 
     # 底部图例：紧凑清晰，保留缩格提示关键字（兼容测试与提示信息）
+    extra_crowd = ("  另%d人在场" % hidden_npcs) if hidden_npcs > 0 else ""
     if compact:
         scale_txt = ("缩格%d×%d" % (k, k)) if k > 1 else "1:1"
-        legend = "★你 ○人 %s物  %s" % (obj_prefix, scale_txt)
+        legend = "★你 ○人 %s物  %s%s" % (obj_prefix, scale_txt, extra_crowd)
     else:
         scale_txt = ("缩格 %d×%d" % (k, k)) if k > 1 else "未缩格"
-        legend = "★你  ○醒着  ◌睡着  %s物件  %s门%s  %s" % (obj_prefix, dl, dr, scale_txt)
+        legend = "★你  ○醒着  ◌睡着  %s物件  %s门%s  %s%s" % (obj_prefix, dl, dr, scale_txt, extra_crowd)
     rows.append(_clip(legend, width))
     return rows

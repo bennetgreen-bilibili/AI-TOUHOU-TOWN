@@ -172,10 +172,17 @@ def build_spell_loadout(name, actor=None, fallback_spells=None):
         raw = list(fallback_spells)
     if not raw:
         ab = str(a.get("ability") or "").strip()
-        if ab:
-            short_ab = ab[:8].rstrip("的，。")
+        ab_clean = ab.replace("程度的能力", "").replace("的能力", "").rstrip("的，。")
+        if ab_clean and len(ab_clean) <= 6:
             raw = [
-                "%s · %s演武" % (name, short_ab),
+                "%s · %s演武" % (name, ab_clean),
+                "%s · 秘传终符" % name,
+            ]
+        elif ab_clean:
+            prof = classify_ability(name, a)
+            plab = prof.get("passive_label") or "秘法"
+            raw = [
+                "%s · %s演武" % (name, plab),
                 "%s · 秘传终符" % name,
             ]
         else:

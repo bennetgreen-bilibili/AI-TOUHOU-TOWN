@@ -194,4 +194,7 @@ def format_rel_display(bond, tier):
         return bond
     if tier in bond or bond == tier:
         return bond
+    # 若结构关系本身已是亲密程度词（如「挚友」），正向一般档位「熟人」不再冗余拼接成「挚友·熟人」
+    if bond in ("挚友", "好友", "密友") and tier in ("熟人", "点头之交"):
+        return bond
     return "%s·%s" % (bond, tier)

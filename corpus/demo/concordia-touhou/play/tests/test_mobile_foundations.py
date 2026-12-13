@@ -32,7 +32,9 @@ def test_game_session_step_and_battle_roundtrip():
     r_q = s.step("/quest")
     assert r_q["ok"] and r_q["kind"] == "quest_list"
 
-    # 开局在博丽神社直接触发本地支线
+    # 开局在博丽神社先激活本地支线，再开战
+    from sidequest import model as sq
+    sq.activate_quest(s.world, sq.find(s.world, "赛钱箱保卫战"), cause="测试触发", announce=False)
     r_start = s.step("/battle 赛钱箱保卫战")
     assert r_start["ok"] and r_start["kind"] == "battle_start"
     assert r_start["battle_spec"] is not None

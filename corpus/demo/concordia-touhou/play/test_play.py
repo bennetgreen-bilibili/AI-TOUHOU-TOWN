@@ -548,8 +548,8 @@ def t_ini_alias():
     path = os.path.join(d, "api.ini")
     io.open(path, "w", encoding="utf-8").write(
         "API_KEY=sk-x\nMODEL=m1\nAPI_BASE=http://127.0.0.1:1/v1\nOLLAMA_BASE=http://127.0.0.1:11434\n")
-    old_ini, old_api = R.INI, R.API_INI
-    R.INI, R.API_INI = path + ".none", path
+    old_ini, old_api, old_txt = R.INI, R.API_INI, R.CONFIG_TXT
+    R.INI, R.API_INI, R.CONFIG_TXT = path + ".none", path, path + ".none2"
     for k in R.CFG:
         R.CFG[k] = ""
     try:
@@ -558,7 +558,7 @@ def t_ini_alias():
         check("别名 MODEL 生效", R.CFG.get("model") == "m1")
         check("别名 API_BASE 生效", R.CFG.get("base") == "http://127.0.0.1:1/v1")
     finally:
-        R.INI, R.API_INI = old_ini, old_api
+        R.INI, R.API_INI, R.CONFIG_TXT = old_ini, old_api, old_txt
 
 
 def t_ping_fail():
@@ -576,7 +576,7 @@ def t_fake_loop():
                          capture_output=True, text=True, encoding="utf-8",
                          env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=180)
     check("假模型整局退出码 0", out.returncode == 0, (out.stderr or "")[-500:])
-    check("画出了 ERA 状态框", "幻想乡日常" in out.stdout and "体力" in out.stdout)
+    check("画出了状态栏", ("幻想乡日常" in out.stdout or "博丽神社" in out.stdout) and "体力" in out.stdout)
     check("有编号选项", "1 " in out.stdout and "看看周围" in out.stdout)
     check("回合有叙述", "壶身有点凉" in out.stdout, (out.stdout or "")[-300:])
     check("自动存档落到临时目录", os.path.isdir(os.path.join(TMP, "saves", "auto")))

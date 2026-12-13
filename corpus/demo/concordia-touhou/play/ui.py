@@ -836,8 +836,12 @@ class UI(object):
             else:
                 half = (len(labels) + 1) // 2
                 cell = max(24, col_w // 2 - 1)
+                left_max = max(12, cell - 2)
                 for r in range(half):
-                    left = pad(labels[r], cell)
+                    lraw = labels[r]
+                    if dwidth(lraw) > left_max:
+                        lraw = fit(lraw, max(4, left_max - 2)) + "…"
+                    left = pad(lraw, left_max) + "  "
                     right = labels[r + half] if r + half < len(labels) else ""
                     out.append("  " + left + right)
         else:

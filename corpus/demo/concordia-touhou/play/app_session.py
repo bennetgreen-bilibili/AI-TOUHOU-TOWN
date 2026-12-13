@@ -685,7 +685,12 @@ class GameSession(object):
         d = ctx["duel"]
         act, free = d.parse_input(text)
         if not act:
-            act, free = "free", text
+            max_k = d.options()[-1]["key"] if d.options() else "4"
+            return {
+                "ok": False, "kind": "duel_invalid", "minutes": 0,
+                "messages": ["请输入 1-%s 对应招式、一句话自由奇招，或输入 0/退出 收手。" % max_k],
+                "errors": [], "battle_spec": None, "view": self.view(),
+            }
 
         ai_judge = lambda st, t: gm_mod.judge_duel_move(self.cfg, st, t)
         out = d.step(act, free_text=free, ai_judge=ai_judge)

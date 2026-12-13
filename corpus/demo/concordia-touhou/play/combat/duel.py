@@ -297,6 +297,8 @@ class SpellDuel(object):
         body = int(me.get("body", 80) or 80)
         self.p_hp = self.p_hp_max if body >= 40 else max(48, body + 28)
         self.p_spirit = int(me.get("spirit", 60) or 60)
+        self._init_spirit = self.p_spirit
+        self._item_spirit_gain = 0
         self.drunk = int(me.get("drunk", 0) or 0)
         self.momentum = int(self.player_ab.get("start_momentum", 0))
         self.graze_count = 0
@@ -410,11 +412,13 @@ class SpellDuel(object):
         txt = str(raw or "").strip()
         if not txt:
             return "", ""
-        if txt.lower() in ("quit", "escape", "run", "q", "退出", "撤退", "认输"):
+        if txt.lower() in ("0", "quit", "escape", "run", "q", "退出", "撤退", "认输"):
             return "quit", ""
         for opt in self.options():
             if txt == opt["key"]:
                 return opt["action"], ""
+        if txt.isdigit():
+            return "", ""
         # 直接输入己方某张符卡的名字（或关键词）也可直接施放
         for idx, card in enumerate(self.player_spells):
             nm = card.get("name") or ""
@@ -532,7 +536,9 @@ class SpellDuel(object):
         if self.world is not None:
             me = self.world.actor(self.world.player)
             if me is not None:
-                me["spirit"] = max(0, min(100, int(self.p_spirit)))
+                # 战内擦弹回灵仅服务于本场对决，不得把世界灵力凭空刷到高于开战前（除非战中服药）
+                cap = min(100, int(self._init_spirit) + int(self._item_spirit_gain))
+                me["spirit"] = max(0, min(cap, int(self.p_spirit)))
 
     def step(self, action, free_text="", ai_judge=None):
         """推进一个回合，返回 {lines, status, finished, result}。"""
@@ -700,6 +706,7 @@ class SpellDuel(object):
                 sp_gain = int(round(18 * heal_mul))
                 self.p_hp = min(self.p_hp_max, self.p_hp + hp_gain)
                 self.p_spirit = min(100, self.p_spirit + sp_gain)
+                self._item_spirit_gain += sp_gain
                 e_dmg = e_base * 0.45
                 tail = ("（还剩 %d 份）" % left) if status_c == "decremented" else ""
                 lines.append("你趁弹幕间隙匆忙咽下「%s」%s，暖意化开，气血 +%d、灵力 +%d！" % (

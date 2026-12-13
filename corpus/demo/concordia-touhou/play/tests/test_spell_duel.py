@@ -73,9 +73,14 @@ def test_duel_free_move_and_food_item_consumption():
 def test_session_text_duel_full_flow_until_settlement():
     """GameSession 默认走文字符卡回合博弈，输入 1-4 或自由奇招即可打完并自动结算。"""
     s = app_session.GameSession(seed=17)
+    sq.activate_quest(s.world, sq.find(s.world, "赛钱箱保卫战"), cause="测试触发", announce=False)
     r0 = s.step("/battle 赛钱箱保卫战")
     assert r0["ok"] and r0["kind"] == "battle_start"
     assert r0["view"]["active_duel"] is not None
+
+    # 越界纯数字键不误当自由奇招
+    r_bad = s.step("9")
+    assert (not r_bad["ok"]) and r_bad["kind"] == "duel_invalid"
 
     settled = False
     for _ in range(12):

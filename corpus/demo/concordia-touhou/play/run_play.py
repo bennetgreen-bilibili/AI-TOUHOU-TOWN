@@ -1142,10 +1142,18 @@ def _run_text_duel(spec, world, ui, cfg=None, interactive=True):
         print("    征兆：【%s】%s" % (tel["intent_label"], tel["hint"]))
         print("  " + "·" * 56)
         opts = st["options"]
-        for opt in opts:
-            print("    %s) %s" % (opt["key"], opt["label"]))
+        basic_opts = [o for o in opts if not str(o.get("action", "")).startswith("spell:")]
+        spell_opts = [o for o in opts if str(o.get("action", "")).startswith("spell:")]
+        if basic_opts:
+            print("    【基础】")
+            for opt in basic_opts:
+                print("      %s) %s" % (opt["key"], opt["label"]))
+        if spell_opts:
+            print("    【符卡】")
+            for opt in spell_opts:
+                print("      %s) %s" % (opt["key"], opt["label"]))
         max_k = opts[-1]["key"] if opts else "4"
-        print("    （或直接输入一句话施展自由奇招；输入 退出 可收手）")
+        print("    （或直接输入一句话施展自由奇招；输入 0 / 退出 可收手）")
 
         if not interactive:
             # 非交互/headless 自动按克制表演示拆招，确保脚本与冒烟顺滑完赛

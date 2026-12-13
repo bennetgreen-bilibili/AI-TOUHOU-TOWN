@@ -189,14 +189,18 @@ class ScheduleMixin(object):
             prof = species_mod.classify_species(name, a)
             asleep = species_mod.is_asleep(a, at, name=name)
             a["awake"] = not asleep
-            if asleep:
+            vampire_exposed = (
+                prof["key"] == "vampire"
+                and name == self.player
+                and (not species_mod.is_indoor(a.get("place"), a.get("sub"))
+                     or species_mod.is_running_water(a.get("place"), a.get("sub")))
+            )
+            if asleep and not vampire_exposed:
                 a["body"] = min(100, a.get("body", 60) + prof["sleep_body_regen"])
             else:
                 # 轻量氛围向：按种族体力消耗；蓬莱人低体力时自愈极快
                 if prof["hourai"] and int(a.get("body", 60)) < 50:
                     a["body"] = min(100, a.get("body", 60) + 4)
-                elif not prof["nocturnal"] or is_night:
-                    a["body"] = max(0, a.get("body", 60) - prof["body_decay"])
                 else:
                     a["body"] = max(0, a.get("body", 60) - prof["body_decay"])
 
@@ -214,8 +218,8 @@ class ScheduleMixin(object):
             if a.get("drunk", 0) > 0:
                 a["drunk"] = max(0, a.get("drunk", 0) - prof["drunk_sober_rate"])
 
-            # 吸血鬼日光与流水（含户外雨幕）影响
-            if prof["key"] == "vampire" and not asleep:
+            # 吸血鬼日光与流水（含户外雨幕）影响：玩家暴露在户外/流水时不受白天作息窗口豁免
+            if prof["key"] == "vampire" and (not asleep or vampire_exposed):
                 haz = species_mod.vampire_hazard(self, a, name=name, at=at)
                 if haz["sunlight"] == 2:
                     a["body"] = max(0, a.get("body", 60) - 4)
@@ -230,6 +234,9 @@ class ScheduleMixin(object):
                     a["mood"] = max(-100, a.get("mood", 0) - 2)
                 elif haz["rain"] == 1:
                     a["body"] = max(0, a.get("body", 60) - 1)
+                if name == self.player and (haz["sunlight"] >= 2 or haz["running_water"] >= 2 or haz["rain"] >= 2):
+                    if haz["reasons"]:
+                        self.narration.append(haz["reasons"][0] + "。")
 
             # 灵力：结合地点灵气、区域繁盛度、天气/月相、种族特性与风味 Buff 恢复
             spirit_bonus = effects_mod.region_spirit_bonus(self, a.get("place"))
