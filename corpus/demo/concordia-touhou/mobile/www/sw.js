@@ -1,4 +1,4 @@
-const CACHE_NAME = "touhou-daily-v1";
+const CACHE_NAME = "touhou-daily-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

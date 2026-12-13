@@ -91,17 +91,15 @@
       <div id="hud-stats" class="stats-strip"></div>
     </header>
 
-    <section id="scene-card" class="scene-card"></section>
-
     <!-- 文字符卡对决面板（开战时自动显示） -->
     <section id="duel-panel" class="duel-panel hidden"></section>
 
-    <!-- 剧情滚动流 -->
+    <!-- ERA 风格剧情滚动流（场景卡 + 回合叙述 + 传闻 + 结算 + 奇遇卡） -->
     <section id="story-feed" class="story-feed"></section>
 
     <!-- 底部输入与功能栏 -->
     <footer class="composer-wrap">
-      <div id="choices-strip" class="choices-strip"></div>
+      <div id="choices-strip" class="choices-grid"></div>
       <form id="input-form" class="input-row">
         <input id="cmd-input" type="text" placeholder="随便说句话或做点什么…" autocomplete="off" />
         <button id="btn-send" type="submit" class="btn btn-primary btn-sm" style="min-height:42px;padding:0 16px;">发送</button>
