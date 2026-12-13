@@ -23,6 +23,36 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+/* 与 play/ui.py 的 dwidth() 保持完全一致的列宽判定 */
+function charCols(cp) {
+  return (
+    (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0xa4cf) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xfe30 && cp <= 0xfe4f) ||
+    (cp >= 0xff00 && cp <= 0xff60) ||
+    (cp >= 0xffe0 && cp <= 0xffe6) ||
+    (cp >= 0x20000 && cp <= 0x3fffd)
+  ) ? 2 : 1;
+}
+
+/* 将单格宽度对齐到 0.5px，确保宽字符 (2 × cell) 无子像素累积偏差 */
+function calcCellMetrics(sz) {
+  const cellPx = Math.ceil(sz * 0.54 * 2) / 2;
+  const rowPx = Math.max(Math.ceil(sz * 1.18), Math.round(sz * 1.25));
+  return { cellPx, rowPx };
+}
+
+function fitMobileFontSize(cols) {
+  const avail = Math.max(260, window.innerWidth - 22);
+  const boxCols = Math.max(64, cols - 2);
+  for (let sz = 12.5; sz >= 7.5; sz -= 0.5) {
+    if (calcCellMetrics(sz).cellPx * boxCols <= avail) return sz;
+  }
+  return 7.5;
+}
+
 function loadJson(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -66,34 +96,104 @@ function pushSave(meta) {
   }
 }
 
-/* ANSI 转义码 → HTML <span>（支持 BOLD/DIM/CYAN/YEL/GRN/RED/MAG） */
-function ansiToHtml(text) {
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const re = /\x1b\[([0-9;]*)m/g;
-  let out = "";
-  let last = 0;
-  let cls = [];
-  let m;
-  const openSpan = () => (cls.length ? `<span class="${cls.join(" ")}">` : "");
-  const closeSpan = () => (cls.length ? "</span>" : "");
+const ANSI_MAP = {
+  1: "a-bold",
+  2: "a-dim",
+  31: "a-red",
+  32: "a-grn",
+  33: "a-yel",
+  35: "a-mag",
+  36: "a-cyan",
+};
 
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) out += openSpan() + esc(text.slice(last, m.index)) + closeSpan();
-    const codes = (m[1] || "0").split(";").map((x) => parseInt(x || "0", 10));
-    codes.forEach((code) => {
-      if (code === 0) cls = [];
-      else if (code === 1) cls.push("a-bold");
-      else if (code === 2) cls.push("a-dim");
-      else if (code === 31) cls.push("a-red");
-      else if (code === 32) cls.push("a-grn");
-      else if (code === 33) cls.push("a-yel");
-      else if (code === 35) cls.push("a-mag");
-      else if (code === 36) cls.push("a-cyan");
-    });
-    last = re.lastIndex;
+const GRID_LINE_RE = /[╔═╗║╠╣╚╝┌─┐│├┤└┘╡╞▀▄█░★○◌◇◎□¤≈·×]| {2,}|\t/;
+
+function escHtml(s) {
+  return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+}
+
+function renderGridSegment(text, colState) {
+  let out = "";
+  let spaces = 0;
+
+  const flushSpaces = () => {
+    if (!spaces) return;
+    const raw = " ".repeat(spaces);
+    out += spaces === 1
+      ? '<i class="c1"> </i>'
+      : `<i class="c1" style="width:calc(var(--cell)*${spaces})">${raw}</i>`;
+    colState.col += spaces;
+    spaces = 0;
+  };
+
+  for (const ch of text) {
+    if (ch === " ") {
+      spaces += 1;
+      continue;
+    }
+    if (ch === "\t") {
+      const nextStop = 4 - ((colState.col + spaces) % 4);
+      spaces += nextStop;
+      continue;
+    }
+    flushSpaces();
+    const cp = ch.codePointAt(0);
+    const w = charCols(cp);
+    colState.col += w;
+    const isBoxOrBlock = cp >= 0x2500 && cp <= 0x259f;
+    const cellCls = w === 2 ? "c2" : (cp >= 0x80 && !isBoxOrBlock ? "c1 cs" : "c1");
+    out += `<i class="${cellCls}">${escHtml(ch)}</i>`;
   }
-  if (last < text.length) out += openSpan() + esc(text.slice(last)) + closeSpan();
+  flushSpaces();
   return out;
+}
+
+/* ANSI 转义码 → HTML（对含框线、符号画或连续空格的行启用逐格定宽） */
+function ansiToHtml(text) {
+  const normalized = String(text).replace(/\r\n?/g, "\n");
+  const lines = normalized.split("\n");
+  const re = /\x1b\[([0-9;]*)m/g;
+  let cls = [];
+
+  return lines.map((line) => {
+    const segs = [];
+    let plain = "";
+    let last = 0;
+    let m;
+    re.lastIndex = 0;
+
+    while ((m = re.exec(line)) !== null) {
+      if (m.index > last) {
+        const chunk = line.slice(last, m.index);
+        segs.push({ cls: cls.slice(), text: chunk });
+        plain += chunk;
+      }
+      const codes = (m[1] || "0").split(";").map((x) => parseInt(x || "0", 10));
+      for (const code of codes) {
+        if (code === 0) {
+          cls = [];
+        } else {
+          const name = ANSI_MAP[code];
+          if (name && !cls.includes(name)) cls.push(name);
+        }
+      }
+      last = re.lastIndex;
+    }
+    if (last < line.length) {
+      const chunk = line.slice(last);
+      segs.push({ cls: cls.slice(), text: chunk });
+      plain += chunk;
+    }
+
+    const isGrid = GRID_LINE_RE.test(plain);
+    const colState = { col: 0 };
+    let rowHtml = "";
+    for (const seg of segs) {
+      const body = isGrid ? renderGridSegment(seg.text, colState) : escHtml(seg.text);
+      rowHtml += seg.cls.length ? `<span class="${seg.cls.join(" ")}">${body}</span>` : body;
+    }
+    return rowHtml;
+  }).join("\n");
 }
 
 function writeTerm(text, clear = false) {
@@ -133,10 +233,16 @@ function initWorker() {
   };
 }
 
-function applyFont(sz) {
-  state.fontSize = Math.max(9.5, Math.min(20, sz));
-  document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
-  localStorage.setItem(STORAGE_FONT, String(state.fontSize));
+function applyFont(sz, persist = true) {
+  state.fontSize = Math.max(7.5, Math.min(20, Math.round(sz * 2) / 2));
+  const { cellPx, rowPx } = calcCellMetrics(state.fontSize);
+  const root = document.documentElement.style;
+  root.setProperty("--font-size", state.fontSize + "px");
+  root.setProperty("--cell", cellPx + "px");
+  root.setProperty("--row-h", rowPx + "px");
+  if (persist) {
+    localStorage.setItem(STORAGE_FONT, String(state.fontSize));
+  }
 }
 
 async function sendInput(text) {
@@ -160,19 +266,22 @@ async function sendInput(text) {
 }
 
 window.addEventListener("DOMContentLoaded", async () => {
-  // 手机窄屏自动微调字号，保证 78~80 列 ASCII 鸟居与表格一屏对齐不折行
+  const cols = window.innerWidth >= 760 ? 96 : 78;
+  // 手机窄屏按实际单格宽度自动缩放，未手动调整时不写死缓存
   if (!localStorage.getItem(STORAGE_FONT) && window.innerWidth < 520) {
-    state.fontSize = Math.max(9.5, Math.min(12.5, (window.innerWidth - 22) / 48));
+    state.fontSize = fitMobileFontSize(cols);
+    applyFont(state.fontSize, false);
+  } else {
+    applyFont(state.fontSize, false);
   }
-  applyFont(state.fontSize);
   syncApiBadge();
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
-  $("btn-font-dec").onclick = () => applyFont(state.fontSize - 1);
-  $("btn-font-inc").onclick = () => applyFont(state.fontSize + 1);
+  $("btn-font-dec").onclick = () => applyFont(state.fontSize - 1, true);
+  $("btn-font-inc").onclick = () => applyFont(state.fontSize + 1, true);
   $("btn-clear").onclick = () => { $("term").innerHTML = ""; };
   $("btn-api").onclick = () => $("api-modal").classList.remove("hidden");
   $("btn-api-close").onclick = () => $("api-modal").classList.add("hidden");
@@ -228,7 +337,6 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   initWorker();
   try {
-    const cols = window.innerWidth >= 760 ? 96 : 78;
     const res = await rpc("boot", { cols, cfg: state.apiCfg, saves: state.saves });
     writeTerm(res.text || "", true);
     $("btn-send").disabled = false;

@@ -11,6 +11,8 @@
   --mag: #D48CE8;
   --accent: #C9463D;
   --font-size: 13.5px;
+  --cell: 7.5px;
+  --row-h: 17px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -111,10 +113,37 @@ html, body {
   margin: 0;
   font-family: inherit;
   font-size: var(--font-size);
-  line-height: 1.5;
+  line-height: var(--row-h);
   white-space: pre;
   color: var(--fg);
   tab-size: 4;
+  font-variant-ligatures: none;
+  font-variant-emoji: text;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 逐格定宽单元格：强制 1 个宽字符 = 2 个半角格 */
+.term-out .c1,
+.term-out .c2 {
+  display: inline-block;
+  font-style: normal;
+  height: var(--row-h);
+  line-height: var(--row-h);
+  text-align: center;
+  vertical-align: top;
+  white-space: pre;
+  overflow: visible;
+}
+
+.term-out .c1 { width: var(--cell); }
+.term-out .c2 { width: calc(var(--cell) * 2); }
+
+/* 非 ASCII 标记符号（★ ○ ◌ ◇ ≈ · × 等）回退为全角字形时略缩，避免挤占邻格 */
+.term-out .cs {
+  transform: scale(0.84);
+  transform-origin: center center;
 }
 
 /* ANSI 颜色类 */
