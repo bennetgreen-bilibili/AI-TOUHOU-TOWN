@@ -1407,6 +1407,7 @@ def handle_command(cmd, host, world, ui, args):
         print("  已读档：%s" % entry.get("ts"))
         if not getattr(args, "box", False):
             ui.show_scene(world)
+            ui.show_map(world)
         return True, host, world
     if c == "/as":
         name = world._actor_name(rest) if rest else ""
@@ -1422,6 +1423,7 @@ def handle_command(cmd, host, world, ui, args):
         print("  已切换扮演：%s（%s·%s）" % (name, a.get("place") or "", a.get("sub") or ""))
         if not getattr(args, "box", False):
             ui.show_scene(world)
+            ui.show_map(world)
         return True, host, world
     if c in ("/info", "/资料", "/who"):
         ui.show_info(world, rest)
@@ -2020,6 +2022,7 @@ def run(args):
             )
             if turn["moved_place"] or turn["moved_sub"]:
                 ui.show_scene(world, same_place=(not turn["moved_place"]))
+                ui.show_map(world)
         if not args.script and not getattr(args, "no_encounter", False):
             tpl = sidequest.encounter(world)
             if tpl:
@@ -2039,6 +2042,7 @@ def run(args):
             ui.frame(world, host)
         else:
             ui.show_scene(world)
+            ui.show_map(world)
             ui.show_prompt(world)
         while True:
             line = ui.ask()

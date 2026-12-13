@@ -195,6 +195,7 @@ class TermGame(object):
             print("  直接说话做事，或输入选项编号；/help 看全部指令。")
             self.ui.make_choices(self.world)
             self.ui.show_scene(self.world)
+            self.ui.show_map(self.world)
             self.ui.show_prompt(self.world)
 
         return self._capture(_emit)
@@ -636,7 +637,7 @@ class TermGame(object):
                 a = w.actor(name)
                 self.ui.hist = []
                 out = "  已切换扮演：%s（%s·%s）\n" % (name, a.get("place", ""), a.get("sub", ""))
-                out += self._capture(lambda: (self.ui.show_scene(w), self.ui.show_prompt(w)))
+                out += self._capture(lambda: (self.ui.show_scene(w), self.ui.show_map(w), self.ui.show_prompt(w)))
                 return {"text": out, "auto_save": self._auto_save_meta("换人:" + name)}
             if c == "/save":
                 meta = self._auto_save_meta(rest or "手动存档")
@@ -683,6 +684,7 @@ class TermGame(object):
                               rumor=rumor, diffs=diffs, rejects=rejects, elapsed=elapsed)
             if moved_place or moved_sub:
                 self.ui.show_scene(w, same_place=(not moved_place))
+                self.ui.show_map(w)
 
         txt = self._capture(_emit_turn)
 
